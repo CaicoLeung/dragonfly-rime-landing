@@ -1,0 +1,36 @@
+---
+import { marked } from "marked";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import { siteConfig } from "@/config/site";
+import termsMarkdown from "@/content/terms.md?raw";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { sitePath } from "@/sitePath";
+
+const htmlContent = await marked.parse(termsMarkdown);
+---
+
+<BaseLayout
+	title={`使用条款（待审核草案）— ${siteConfig.brandName}`}
+	description="蜻蜓输入法正式上架 App Store 前的使用条款待审核草案，说明产品功能边界、开源方案包许可与免责范围。"
+	canonicalPath="/terms-of-service/"
+>
+	<SiteHeader slot="header" currentPath="/terms-of-service/" />
+
+	<article class="legal-page">
+		<div class="container-narrow">
+			<a class="back-link" href={sitePath("/")}>← 返回首页</a>
+
+			<div class="draft-banner" role="note" aria-label="草案状态说明">
+				<p class="draft-banner-title">待审核草案 · 尚未正式生效</p>
+				<p class="draft-banner-text">
+					本页为上架前拟定的产品规则预说明，不构成已生效的正式法律协议，最终条款以正式上架版本为准。
+				</p>
+			</div>
+
+			<div class="legal-prose" set:html={htmlContent} />
+		</div>
+	</article>
+
+	<SiteFooter slot="footer" />
+</BaseLayout>
