@@ -1,0 +1,63 @@
+---
+import { siteConfig } from "@/config/site";
+import { sitePath } from "@/sitePath";
+
+interface Props {
+	currentPath?: string;
+}
+
+const { currentPath = "/" } = Astro.props;
+const isHome = currentPath === "/";
+const navItems = [
+	{
+		label: "特性",
+		href: isHome ? "#layouts" : sitePath("/#layouts"),
+		active: false,
+	},
+	{
+		label: "隐私",
+		href: sitePath("/privacy-policy/"),
+		active: currentPath === "/privacy-policy/",
+	},
+	{
+		label: "条款",
+		href: sitePath("/terms-of-service/"),
+		active: currentPath === "/terms-of-service/",
+	},
+];
+---
+
+<header class="site-header">
+	<div class="container-editorial site-header-inner">
+		<a class="brand-link" href={sitePath("/")} aria-label={`${siteConfig.brandName} 首页`}>
+			<picture class="brand-wing" aria-hidden="true">
+				<source
+					srcset={sitePath("/assets/brand/wing-dark.webp")}
+					media="(prefers-color-scheme: dark)"
+					type="image/webp"
+				/>
+				<img
+					src={sitePath("/assets/brand/wing-light.webp")}
+					alt=""
+					width="540"
+					height="273"
+					loading="eager"
+					decoding="sync"
+				/>
+			</picture>
+			<span>{siteConfig.brandName}</span>
+		</a>
+
+		<nav class="nav-links" aria-label="主导航">
+			{navItems.map((item) => (
+				<a
+					class="nav-link"
+					href={item.href}
+					aria-current={item.active ? "page" : undefined}
+				>
+					{item.label}
+				</a>
+			))}
+		</nav>
+	</div>
+</header>
