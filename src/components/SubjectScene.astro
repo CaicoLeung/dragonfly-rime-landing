@@ -1,7 +1,7 @@
 ---
 import { sitePath } from "@/sitePath";
 
-interface Subject {
+export interface Subject {
 	/** File stem under /assets/subjects/, without `-light`/`-dark` and extension. */
 	name: string;
 	/** Horizontal position of the subject's centre, as a percentage of the scene width. */
@@ -14,7 +14,7 @@ interface Subject {
 	z: number;
 	/** Entrance direction on scroll. */
 	from: "left" | "right" | "down";
-	/** Alt text describing the the product screen. */
+	/** Alt text describing the product screen. */
 	alt: string;
 	width: number;
 	heightPx: number;
@@ -22,6 +22,8 @@ interface Subject {
 	theme?: "light" | "dark";
 	/** Compact (phone-width) overrides. Omitted fields fall back to the desktop value. */
 	compact?: Partial<Pick<Subject, "x" | "bottom" | "height">>;
+	/** Load eagerly (above the fold). Defaults to lazy; the entrance animation does not need the image. */
+	priority?: boolean;
 }
 
 interface Props {
@@ -81,7 +83,6 @@ const placement = (s: Subject) => {
 			const placementVars = placement(subject);
 			const classes = [
 				"subject-scene__item",
-				`subject-scene__item--${subject.from}`,
 				subject.z === maxZ && "subject-scene__item--front",
 			];
 			return (
@@ -99,7 +100,8 @@ const placement = (s: Subject) => {
 						alt={subject.alt}
 						width={subject.width}
 						height={subject.heightPx}
-						loading="eager"
+						loading={subject.priority ? "eager" : "lazy"}
+						fetchpriority={subject.priority ? "high" : "auto"}
 						decoding="async"
 					/>
 				</picture>

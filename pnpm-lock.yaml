@@ -181,9 +181,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@tailwindcss/typography>postcss-selector-parser': ^6.1.5
-
 importers:
 
   .:

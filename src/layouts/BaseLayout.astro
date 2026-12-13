@@ -18,6 +18,11 @@ const {
 const canonicalUrl = Astro.site
 	? new URL(sitePath(canonicalPath), Astro.site).toString()
 	: undefined;
+
+/** Open Graph requires an absolute URL; crawlers do not resolve relative paths. */
+const ogImage = Astro.site
+	? new URL(sitePath("/assets/showcase/hero-light.webp"), Astro.site).toString()
+	: sitePath("/assets/showcase/hero-light.webp");
 ---
 
 <!doctype html>
@@ -37,7 +42,7 @@ const canonicalUrl = Astro.site
 		<meta property="og:locale" content="zh_CN" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={sitePath("/assets/showcase/hero-light.webp")} />
+		<meta property="og:image" content={ogImage} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />

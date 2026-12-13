@@ -2,23 +2,9 @@
 import AppStoreAction from "@/components/AppStoreAction.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
-import SubjectScene from "@/components/SubjectScene.astro";
+import SubjectScene, { type Subject } from "@/components/SubjectScene.astro";
 import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-
-type Subject = {
-	name: string;
-	x: number;
-	bottom: number;
-	height: number;
-	z: number;
-	from: "left" | "right" | "down";
-	alt: string;
-	width: number;
-	heightPx: number;
-	theme?: "light" | "dark";
-	compact?: Partial<Pick<Subject, "x" | "bottom" | "height">>;
-};
 
 /** Placement is in scene units so it tracks the original 1600×1040 composition. */
 const phone = (
@@ -30,6 +16,7 @@ const phone = (
 	from: Subject["from"],
 	alt: string,
 	compact?: Subject["compact"],
+	priority?: boolean,
 ): Subject => ({
 	name,
 	x,
@@ -39,6 +26,7 @@ const phone = (
 	from,
 	alt,
 	compact,
+	priority,
 	width: 899,
 	heightPx: 1680,
 });
@@ -51,6 +39,7 @@ const keyboard = (
 	alt: string,
 	theme?: Subject["theme"],
 	compact?: Subject["compact"],
+	priority?: boolean,
 ): Subject => ({
 	name: "keyboard",
 	x,
@@ -61,6 +50,7 @@ const keyboard = (
 	alt,
 	theme,
 	compact,
+	priority,
 	width: theme === "dark" ? 1260 : 1226,
 	heightPx: theme === "dark" ? 954 : 920,
 });
@@ -72,16 +62,36 @@ const keyboard = (
  * subject is shown large and centred, the back one shrinks into a corner.
  */
 const heroSubjects: Subject[] = [
-	phone("phone-home", 27, 5, 88, 1, "left", "蜻蜓输入法主 App 键盘首页", {
-		x: 50,
-		bottom: 3,
-		height: 92,
-	}),
-	keyboard(66, 9, 60, 0, "right", "蜻蜓主题 26 键键盘与候选栏", undefined, {
-		x: 76,
-		bottom: 56,
-		height: 40,
-	}),
+	phone(
+		"phone-home",
+		27,
+		5,
+		88,
+		1,
+		"left",
+		"蜻蜓输入法主 App 键盘首页",
+		{
+			x: 50,
+			bottom: 3,
+			height: 92,
+		},
+		true,
+	),
+	keyboard(
+		66,
+		9,
+		60,
+		0,
+		"right",
+		"蜻蜓主题 26 键键盘与候选栏",
+		undefined,
+		{
+			x: 76,
+			bottom: 56,
+			height: 40,
+		},
+		true,
+	),
 ];
 
 const showcases = [

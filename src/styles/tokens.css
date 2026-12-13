@@ -50,6 +50,8 @@
 	--scene-wing-opacity: 0.16;
 	--scene-shadow-contact: rgba(92, 30, 24, 0.16);
 	--scene-shadow-ambient: rgba(92, 30, 24, 0.14);
+	--scene-shadow-contact-front: rgba(92, 30, 24, 0.24);
+	--scene-shadow-ambient-front: rgba(92, 30, 24, 0.2);
 
 	/* Radii & spacing scale (Apple HIG / tokens.md) */
 	--radius-sm: 10px;
@@ -117,6 +119,8 @@
 		--scene-wing-opacity: 0.2;
 		--scene-shadow-contact: rgba(0, 0, 0, 0.5);
 		--scene-shadow-ambient: rgba(0, 0, 0, 0.45);
+		--scene-shadow-contact-front: rgba(0, 0, 0, 0.62);
+		--scene-shadow-ambient-front: rgba(0, 0, 0, 0.55);
 	}
 }
 

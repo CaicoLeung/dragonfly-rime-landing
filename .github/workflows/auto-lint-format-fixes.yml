@@ -35,7 +35,7 @@ jobs:
       - name: Verify Biome
         run: pnpm exec biome check .
 
-      - name: Type-check Astro and React
+      - name: Type-check Astro
         run: pnpm check
 
       - name: Build static site

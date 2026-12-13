@@ -329,6 +329,14 @@ a.cta-button:active {
 	will-change: transform;
 }
 
+/* The front subject is nearer the viewer: a tighter, darker contact shadow and a longer throw
+   separate it from the back subject, which carries the lighter default above. */
+.subject-scene__item--front {
+	filter:
+		drop-shadow(0 14px 18px var(--scene-shadow-contact-front))
+		drop-shadow(0 44px 72px var(--scene-shadow-ambient-front));
+}
+
 .subject-scene__item img {
 	display: block;
 	height: 100%;
@@ -357,6 +365,12 @@ a.cta-button:active {
 		filter:
 			drop-shadow(0 6px 10px var(--scene-shadow-contact))
 			drop-shadow(0 20px 36px var(--scene-shadow-ambient));
+	}
+
+	.subject-scene__item--front {
+		filter:
+			drop-shadow(0 8px 12px var(--scene-shadow-contact-front))
+			drop-shadow(0 26px 42px var(--scene-shadow-ambient-front));
 	}
 }
 
