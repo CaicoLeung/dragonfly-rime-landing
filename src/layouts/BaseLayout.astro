@@ -1,0 +1,53 @@
+---
+import "@/styles/global.css";
+import { siteConfig } from "@/config/site";
+import { sitePath } from "@/sitePath";
+
+interface Props {
+	title?: string;
+	description?: string;
+	canonicalPath?: string;
+}
+
+const {
+	title = siteConfig.title,
+	description = siteConfig.description,
+	canonicalPath = "/",
+} = Astro.props;
+
+const canonicalUrl = Astro.site
+	? new URL(sitePath(canonicalPath), Astro.site).toString()
+	: undefined;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-motion-pending>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#FFFBFB" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#14100F" media="(prefers-color-scheme: dark)" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+		<link rel="icon" type="image/svg+xml" href={sitePath("/favicon.svg")} />
+		<link rel="manifest" href={sitePath("/manifest.json")} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="zh_CN" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={sitePath("/assets/showcase/hero-light.webp")} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">跳至正文</a>
+		<slot name="header" />
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+		<slot name="footer" />
+	</body>
+</html>
