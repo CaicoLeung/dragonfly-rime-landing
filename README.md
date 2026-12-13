@@ -1,24 +1,61 @@
-# 蜻蜓输入法官网（Dragonfly Landing）
+<p align="center">
+  <img src="docs/app-icon.png" alt="蜻蜓输入法 App 图标" width="128" height="128">
+</p>
 
-面向 iPhone 与 iPad 的本地离线 Rime 中文输入法「蜻蜓输入法（Dragonfly）」静态官网，基于 Astro 7.5、Tailwind CSS 4 与 GSAP 构建，支持系统浅色 / 深色外观自适应、减少动态效果、减少透明度与高对比度偏好。
+<h1 align="center">蜻蜓输入法 · Dragonfly</h1>
 
-## 本地开发与验证
+<p align="center">为 iPhone 与 iPad 打造的本地离线 Rime 中文输入法。<br>顺手的全拼、双拼与九宫格，装好方案包就能离线打字。</p>
 
-需要 Node 26 与 pnpm：
+<p align="center">
+  <a href="https://caicoleung.github.io/dragonfly-rime-landing/">官网</a> ·
+  <a href="#下载">下载</a> ·
+  <a href="#为谁而做">为谁而做</a> ·
+  <a href="DEVELOPMENT.md">开发文档</a>
+</p>
 
-```bash
-pnpm install
-pnpm dev
-pnpm check
-pnpm exec biome check .
-pnpm build
-BASE_PATH=/dragonfly-rime-landing pnpm build
-```
+<img src="docs/hero.png" alt="蜻蜓输入法主 App 与蜻蜓主题键盘（浅色与深色外观）" width="100%">
 
-## 上架前配置项
+## 它是什么
 
-在 `src/config/site.ts` 中维护以下占位字段：
+蜻蜓输入法把开源的 [Rime](https://rime.im) 输入法引擎搬进了 iOS 键盘。词库装到设备上之后，打字、选词都在本地完成——没有网络也能用，也不需要开启「允许完全访问」。
 
-- `appStoreUrl`：当前为空字符串（`""`），页面展示「App Store 即将上线」；填写真实 `https://apps.apple.com/...` 链接后自动切换为可点击的「前往 App Store 获取」按钮。
-- `supportUrl`：当前为空字符串（`""`），填写公开支持页面链接后将在页脚显示入口。
-- `src/content/privacy.md` 与 `src/content/terms.md`：当前为待审核草案，正式上架前需补充生效日期与正式合规条款。
+它由两部分组成：
+
+- **键盘**：日常打字的地方。26 键全拼与多种双拼、iPhone 九宫格全拼，以及贴合 iOS 原生手感的按键反馈。
+- **主 App**：选方案包、切输入方式、调键盘样式。第一次用跟着引导走完，之后基本不用再打开。
+
+## 为什么是蜻蜓
+
+**装好就能打，不用碰配置文件。**
+雾凇拼音、白霜拼音、万象拼音这些热门方案包，在主 App 里挑一个安装就行。想换输入方式时点一下切换，不用自己折腾 YAML。
+
+**电脑上怎么打，手机上就怎么打。**
+26 键支持自然码、小鹤、微软、搜狗、智能 ABC 等多种双拼，组码原样显示；单手时换成 iPhone 九宫格全拼。两种布局各记各的设置，互不干扰。
+
+**离线，而且是认真的。**
+词库下载完成后，键盘完全在设备本地运行。基础打字不要求「允许完全访问」——触感反馈、按键音这些可选功能才需要，开不开由你决定。
+
+**像原生键盘一样顺手。**
+蜻蜓主题随系统切换浅色与深色，键帽比例、候选高亮和划动符号提示都按 iOS 的手感调过。按下去有回弹，选词有反馈。
+
+**按你的习惯来。**
+26 键字母键的上划、下划符号可以整套换：内置微信、搜狗、百度等预设，也内置了给 Markdown 和终端用的方案。想自己写？方案文件就是普通的 YAML。
+
+## 为谁而做
+
+- **在手机上写 Markdown 的人**——字母键下划直达标题、待办、代码块和粗体。
+- **喜欢 Rime 但嫌配置麻烦的人**——选一个方案包装上，立刻能用。
+- **习惯双拼、偶尔单手打字的人**——双拼和九宫格都在，随时切。
+- **在手机上远程操作终端的人**——后续会推出 Terminal 布局，带方向键、Tab、Ctrl 组合和 Esc。
+
+## 下载
+
+蜻蜓输入法正在准备上架 App Store，支持 iPhone 与 iPad。上架后这里和[官网](https://caicoleung.github.io/dragonfly-rime-landing/)会第一时间更新下载链接。
+
+## 反馈
+
+使用中遇到问题，或者有想要的功能，欢迎到 [Issues](https://github.com/CaicoLeung/dragonfly-rime-landing/issues) 告诉我们。
+
+## 许可
+
+官网代码以 MIT 许可发布，见 [LICENSE](LICENSE)。蜻蜓输入法 App 本身及其中的方案包、词库各自遵循其许可条款。
