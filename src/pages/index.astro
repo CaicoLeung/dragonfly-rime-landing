@@ -1,0 +1,425 @@
+---
+import AppStoreAction from "@/components/AppStoreAction.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SubjectScene, { type Subject } from "@/components/SubjectScene.astro";
+import { siteConfig } from "@/config/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+/** Placement is in scene units so it tracks the original 1600×1040 composition. */
+const phone = (
+	name: string,
+	x: number,
+	bottom: number,
+	height: number,
+	z: number,
+	from: Subject["from"],
+	alt: string,
+	compact?: Subject["compact"],
+	priority?: boolean,
+): Subject => ({
+	name,
+	x,
+	bottom,
+	height,
+	z,
+	from,
+	alt,
+	compact,
+	priority,
+	width: 899,
+	heightPx: 1680,
+});
+const keyboard = (
+	x: number,
+	bottom: number,
+	height: number,
+	z: number,
+	from: Subject["from"],
+	alt: string,
+	theme?: Subject["theme"],
+	compact?: Subject["compact"],
+	priority?: boolean,
+): Subject => ({
+	name: "keyboard",
+	x,
+	bottom,
+	height,
+	z,
+	from,
+	alt,
+	theme,
+	compact,
+	priority,
+	width: theme === "dark" ? 1260 : 1226,
+	heightPx: theme === "dark" ? 954 : 920,
+});
+
+/**
+ * Placement is in scene units. `x` = horizontal centre (% of scene width), `bottom` = offset from the
+ * scene's bottom edge, `height` = rendered height (% of scene height). `compact` overrides those on
+ * phone-width viewports, where two full subjects side by side would be too small to read: the front
+ * subject is shown large and centred, the back one shrinks into a corner.
+ */
+const heroSubjects: Subject[] = [
+	phone(
+		"phone-home",
+		27,
+		5,
+		88,
+		1,
+		"left",
+		"蜻蜓输入法主 App 键盘首页",
+		{
+			x: 50,
+			bottom: 3,
+			height: 92,
+		},
+		true,
+	),
+	keyboard(
+		66,
+		9,
+		60,
+		0,
+		"right",
+		"蜻蜓主题 26 键键盘与候选栏",
+		undefined,
+		{
+			x: 76,
+			bottom: 56,
+			height: 40,
+		},
+		true,
+	),
+];
+
+const showcases = [
+	{
+		id: "layouts",
+		title: "九宫格与 26 键，随手切换。",
+		lead: "单手顺滑的 iPhone 中文九宫格，或 26 键全拼与自然码、小鹤等双拼，按习惯直接开打。",
+		subjects: [
+			phone(
+				"phone-onboarding-layout",
+				30,
+				5,
+				92,
+				1,
+				"left",
+				"选你常用的键盘：九宫格或 26 键",
+				{
+					x: 50,
+					bottom: 3,
+					height: 92,
+				},
+			),
+			phone(
+				"phone-kb-layout-26",
+				70,
+				1,
+				92,
+				0,
+				"right",
+				"键盘设置中的 26 键实时预览",
+				{
+					x: 84,
+					bottom: 40,
+					height: 52,
+				},
+			),
+		],
+		caption: "开发版界面实拍 · 布局选择与 26 键实时预览",
+		tinted: true,
+	},
+	{
+		id: "offline",
+		title: "装好方案包，日常全程离线。",
+		lead: "按需下载雾凇、白霜或万象方案包后，日常打字完全在设备本地完成，无需开启「允许完全访问」。",
+		subjects: [
+			phone(
+				"phone-onboarding-packages",
+				30,
+				1,
+				92,
+				0,
+				"left",
+				"选一个方案包：雾凇、白霜或万象",
+				{
+					x: 16,
+					bottom: 40,
+					height: 52,
+				},
+			),
+			phone("phone-home", 70, 5, 92, 1, "right", "主 App 首页与当前方案包", {
+				x: 50,
+				bottom: 3,
+				height: 92,
+			}),
+		],
+		caption: "开发版界面实拍 · 方案包按需安装，装包后日常离线可用",
+		tinted: false,
+	},
+	{
+		id: "feel",
+		title: "贴近原生的精致键盘手感。",
+		lead: "暖白与深褐自适应的蜻蜓主题、利落的键帽比例与划动符号提示，兼顾效率与轻快手感。",
+		subjects: [
+			keyboard(
+				31,
+				7,
+				58,
+				1,
+				"left",
+				"浅色外观下的蜻蜓主题 26 键键盘",
+				"light",
+				{
+					x: 30,
+					bottom: 5,
+					height: 50,
+				},
+			),
+			keyboard(
+				69,
+				11,
+				58,
+				0,
+				"right",
+				"深色外观下的蜻蜓主题 26 键键盘",
+				"dark",
+				{
+					x: 72,
+					bottom: 55,
+					height: 40,
+				},
+			),
+		],
+		caption: "开发版 26 键蜻蜓主题实拍 · 浅色与深色外观自适应",
+		tinted: true,
+	},
+];
+
+const scenarios = [
+	{
+		audience: "Markdown 文档写作者",
+		title: "手机上写标题、列表和代码块",
+		description:
+			"内置 Markdown 划动方案：字母键下划直达 # 标题、- 待办、代码块与粗体，上划给半角符号。想改，方案文件是普通的 YAML。",
+		tags: ["已内置", "划动符号"],
+		upcoming: false,
+	},
+	{
+		audience: "嫌 Rime 配置太繁琐的人",
+		title: "不碰配置文件，装好就能打",
+		description:
+			"雾凇、白霜、万象方案包在主 App 里选一个安装即可，全拼与多种双拼随手切换。想深入时，再导入自己的配置。",
+		tags: ["已内置", "方案包"],
+		upcoming: false,
+	},
+	{
+		audience: "习惯双拼与单手九宫格的人",
+		title: "电脑上怎么打，手机上就怎么打",
+		description:
+			"26 键支持自然码、小鹤、微软、搜狗等双拼，组码原样显示；单手时换成 iPhone 九宫格全拼，两种布局各记各的设置。",
+		tags: ["已内置", "双拼 · 九宫格"],
+		upcoming: false,
+	},
+	{
+		audience: "在手机上远程操作终端的人",
+		title: "给 SSH 与 TUI Agent 的专用键盘",
+		description:
+			"后续推出 Terminal 布局：方向导航键、Tab、常用 Ctrl 组合与 Esc 一排到位，远程改文件、切换 tmux 窗格不必翻页找键。",
+		tags: ["规划中", "Terminal 布局"],
+		upcoming: true,
+	},
+] as const;
+---
+
+<BaseLayout
+	title={siteConfig.title}
+	description={siteConfig.description}
+	canonicalPath="/"
+>
+	<SiteHeader slot="header" currentPath="/" />
+
+	<section class="hero-section" aria-labelledby="hero-heading">
+		<div class="container-editorial">
+			<div class="hero-copy" data-motion="hero-copy">
+				<p class="hero-eyebrow">{siteConfig.platformLabel}</p>
+				<h1 id="hero-heading" class="hero-title">顺手的 Rime，就该如此轻快。</h1>
+				<p class="hero-subtitle">
+					为 iPhone 与 iPad 打造的本地离线中文输入法，支持九宫格与 26 键全拼、双拼。
+				</p>
+				<AppStoreAction />
+			</div>
+
+			<figure class="hero-figure" data-motion="hero-figure">
+				<div class="showcase-frame">
+					<SubjectScene id="hero" subjects={heroSubjects} />
+				</div>
+				<figcaption class="figure-caption">
+					开发版界面实拍 · 浅色与深色外观随系统自动切换
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	{showcases.map((item) => (
+		<section
+			id={item.id}
+			class:list={["showcase-section", item.tinted && "showcase-section--tinted"]}
+			aria-labelledby={`${item.id}-heading`}
+		>
+			<div class="container-editorial">
+				<div class="chapter-header" data-motion="chapter">
+					<h2 id={`${item.id}-heading`} class="chapter-title">{item.title}</h2>
+					<p class="chapter-lead">{item.lead}</p>
+				</div>
+
+				<figure class="showcase-figure">
+					<div class="showcase-frame">
+						<SubjectScene id={item.id} subjects={item.subjects} />
+					</div>
+					<figcaption class="figure-caption">{item.caption}</figcaption>
+				</figure>
+			</div>
+		</section>
+	))}
+
+	<section id="scenarios" class="scenarios-section" aria-labelledby="scenarios-heading">
+		<div class="container-editorial">
+			<div class="scenarios-header" data-motion="chapter">
+				<span class="scenario-badge">为谁而做</span>
+				<h2 id="scenarios-heading" class="chapter-title">挑一个像你的场景</h2>
+				<p class="scenarios-note">
+					以下按人群整理的使用场景说明，非用户评价或实测背书。
+				</p>
+			</div>
+
+			<ul class="scenarios-grid" data-motion="scenario-stagger">
+				{scenarios.map((scenario) => (
+					<li
+						class:list={["scenario-card", scenario.upcoming && "scenario-card--upcoming"]}
+					>
+						<div class="scenario-tags">
+							{scenario.tags.map((tag) => (
+								<span
+									class:list={[
+										"scenario-tag",
+										scenario.upcoming && tag === "规划中" && "scenario-tag--planned",
+									]}
+								>
+									{tag}
+								</span>
+							))}
+						</div>
+						<p class="scenario-audience">{scenario.audience}</p>
+						<h3 class="scenario-title">{scenario.title}</h3>
+						<p class="scenario-desc">{scenario.description}</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<SiteFooter slot="footer" />
+</BaseLayout>
+
+<script>
+	import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	document.documentElement.removeAttribute("data-motion-pending");
+
+	if (!reducedMotion) {
+		// Per-subject entrance offset by direction; the front subject trails the back one.
+		const offsetFor = (from: string) =>
+			from === "left" ? { x: -90, y: 24 } : from === "right" ? { x: 90, y: 24 } : { x: 0, y: 70 };
+
+		// ---- Hero: copy staggers in, then the two subjects slide in from opposite sides ----
+		gsap.set("[data-motion=\"hero-copy\"] > *", { opacity: 0, y: 18 });
+		gsap.set("[data-motion=\"hero-figure\"] .showcase-frame", { opacity: 0, y: 34 });
+		gsap.utils.toArray<HTMLElement>("[data-motion=\"hero-figure\"] [data-motion=\"subject\"]").forEach((el) => {
+			gsap.set(el, { ...offsetFor(el.dataset.from ?? "down"), opacity: 0 });
+		});
+
+		gsap
+			.timeline({ defaults: { ease: "power3.out", duration: 0.7 } })
+			.to("[data-motion=\"hero-copy\"] > *", { opacity: 1, y: 0, stagger: 0.09 }, 0.12)
+			.to("[data-motion=\"hero-figure\"] .showcase-frame", { opacity: 1, y: 0, duration: 0.9 }, 0.3)
+			.to(
+				"[data-motion=\"hero-figure\"] [data-motion=\"subject\"]",
+				{ opacity: 1, x: 0, y: 0, duration: 1.05, ease: "power3.out", stagger: 0.14 },
+				0.42,
+			);
+
+		// ---- Chapter headers ----
+		for (const chapter of gsap.utils.toArray<HTMLElement>("[data-motion=\"chapter\"]")) {
+			const parts = gsap.utils.toArray<HTMLElement>(":scope > *", chapter);
+			gsap.set(parts, { opacity: 0, y: 22 });
+			gsap
+				.timeline({
+					scrollTrigger: { trigger: chapter, start: "top 86%", once: true },
+					defaults: { ease: "power3.out", duration: 0.7 },
+				})
+				.to(parts, { opacity: 1, y: 0, stagger: 0.1 }, 0);
+		}
+
+		// ---- Scenario cards ----
+		const cards = gsap.utils.toArray<HTMLElement>("[data-motion=\"scenario-stagger\"] > *");
+		gsap.set(cards, { opacity: 0, y: 26 });
+		gsap.to(cards, {
+			opacity: 1,
+			y: 0,
+			duration: 0.7,
+			ease: "power3.out",
+			stagger: { each: 0.09, from: "start", grid: [2, 2], axis: "x" },
+			scrollTrigger: { trigger: "[data-motion=\"scenario-stagger\"]", start: "top 84%", once: true },
+		});
+
+		// ---- Showcase scenes: subjects enter from their own side, scrubbed by scroll ----
+		for (const scene of gsap.utils.toArray<HTMLElement>(".showcase-figure [data-motion=\"subject-scene\"]")) {
+			const frame = scene.closest<HTMLElement>(".showcase-frame");
+			const subjects = gsap.utils.toArray<HTMLElement>("[data-motion=\"subject\"]", scene);
+			if (!frame) continue;
+
+			gsap.set(frame, { opacity: 0, y: 44 });
+			subjects.forEach((el, i) => {
+				const base = offsetFor(el.dataset.from ?? "down");
+				// back subject travels a little further so it reads as deeper in the scene
+				const depth = i === 0 ? 1.25 : 1;
+				gsap.set(el, { x: base.x * depth, y: base.y * depth, opacity: 0 });
+			});
+
+			gsap
+				.timeline({
+					scrollTrigger: { trigger: frame, start: "top 82%", once: true },
+					defaults: { ease: "power3.out" },
+				})
+				.to(frame, { opacity: 1, y: 0, duration: 0.85 }, 0)
+				.to(
+					subjects,
+					{ x: 0, y: 0, opacity: 1, duration: 1.1, stagger: { each: 0.16, from: "end" } },
+					0.08,
+				);
+
+			// Gentle depth drift after the entrance: front subject floats a touch faster than the back one.
+			subjects.forEach((el, i) => {
+				gsap.to(el, {
+					y: i === 0 ? -26 : -14,
+					ease: "none",
+					scrollTrigger: {
+						trigger: frame,
+						start: "top bottom",
+						end: "bottom top",
+						scrub: 0.8,
+					},
+				});
+			});
+		}
+	}
+</script>

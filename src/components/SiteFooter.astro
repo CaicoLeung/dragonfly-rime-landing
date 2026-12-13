@@ -1,0 +1,49 @@
+---
+import { hasLiveAppStoreUrl, siteConfig } from "@/config/site";
+import { sitePath } from "@/sitePath";
+---
+
+<footer class="site-footer">
+	<div class="container-editorial site-footer-inner">
+		<div class="footer-brand">
+			<div class="footer-brand-row">
+				<picture class="brand-wing" aria-hidden="true">
+					<source
+						srcset={sitePath("/assets/brand/wing-dark.webp")}
+						media="(prefers-color-scheme: dark)"
+						type="image/webp"
+					/>
+					<img
+						src={sitePath("/assets/brand/wing-light.webp")}
+						alt=""
+						width="540"
+						height="273"
+						loading="eager"
+						decoding="async"
+					/>
+				</picture>
+				<span>{siteConfig.brandName} · {siteConfig.brandEnglish}</span>
+			</div>
+			<p class="footer-meta">
+				{hasLiveAppStoreUrl
+					? "适用于 iPhone 与 iPad · 本地离线 Rime 中文输入法"
+					: "适用于 iPhone 与 iPad · 尚未正式上架 App Store"}
+			</p>
+		</div>
+
+		<nav class="footer-links" aria-label="法律与说明草案">
+			<a class="footer-link" href={sitePath("/privacy-policy/")}>隐私政策（草案）</a>
+			<a class="footer-link" href={sitePath("/terms-of-service/")}>使用条款（草案）</a>
+			{siteConfig.supportUrl && (
+				<a
+					class="footer-link"
+					href={siteConfig.supportUrl}
+					rel="noopener noreferrer"
+					target="_blank"
+				>
+					支持与反馈
+				</a>
+			)}
+		</nav>
+	</div>
+</footer>

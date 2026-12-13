@@ -26,14 +26,22 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version-file: ".nvmrc"
           cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Verify Biome
-        run: npx biome check .
+        run: pnpm exec biome check .
+
+      - name: Type-check Astro
+        run: pnpm check
+
+      - name: Build static site
+        run: pnpm build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
 
   lint-format-and-pr:
     if: github.event_name == 'push' && github.ref_name == 'main'
@@ -52,17 +60,17 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version-file: ".nvmrc"
           cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Apply Biome fixes
-        run: npx biome check --write .
+        run: pnpm exec biome check --write .
 
       - name: Verify Biome
-        run: npx biome check .
+        run: pnpm exec biome check .
 
       - name: Create pull request with auto-fixes
         uses: peter-evans/create-pull-request@v8
@@ -74,8 +82,8 @@ jobs:
             This pull request was created automatically after a push to a protected branch.
 
             It includes the following automated updates:
-            - Biome auto-fixes via `npx biome check --write .`
-            - Re-validation with `npx biome check .`
+            - Biome auto-fixes via `pnpm exec biome check --write .`
+            - Re-validation with `pnpm exec biome check .`
           branch: "chore/auto-lint-format-fixes"
           delete-branch: true
           labels: |

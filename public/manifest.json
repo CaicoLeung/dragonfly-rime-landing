@@ -1,20 +1,25 @@
 {
-	"name": "Your App Name",
-	"short_name": "YourApp",
-	"description": "Here you can write a brief description of your application. Tell users about its main features and benefits in 1-2 sentences.",
-	"start_url": "/",
+	"name": "蜻蜓输入法（Dragonfly）",
+	"short_name": "蜻蜓输入法",
+	"description": "面向 iPhone 与 iPad 的离线 Rime 中文输入法，支持 26 键全拼/双拼、iPhone 九宫格与按需方案包管理。",
+	"start_url": "./",
 	"display": "standalone",
-	"background_color": "#ffffff",
-	"theme_color": "#6d28d9",
+	"background_color": "#FFFBFB",
+	"theme_color": "#A4342B",
 	"orientation": "portrait-primary",
-	"scope": "/",
-	"lang": "en",
+	"scope": "./",
+	"lang": "zh-CN",
 	"categories": ["productivity", "utilities"],
 	"icons": [
 		{
-			"src": "/favicon.svg",
+			"src": "favicon.svg",
 			"sizes": "any",
 			"type": "image/svg+xml"
+		},
+		{
+			"src": "assets/brand/mark.png",
+			"sizes": "825x457",
+			"type": "image/png"
 		}
 	]
 }

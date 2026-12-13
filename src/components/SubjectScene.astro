@@ -1,0 +1,111 @@
+---
+import { sitePath } from "@/sitePath";
+
+export interface Subject {
+	/** File stem under /assets/subjects/, without `-light`/`-dark` and extension. */
+	name: string;
+	/** Horizontal position of the subject's centre, as a percentage of the scene width. */
+	x: number;
+	/** Vertical offset from the scene's bottom edge, as a percentage of the scene height. */
+	bottom: number;
+	/** Rendered height as a percentage of the scene height. */
+	height: number;
+	/** Stacking order; higher sits in front. */
+	z: number;
+	/** Entrance direction on scroll. */
+	from: "left" | "right" | "down";
+	/** Alt text describing the product screen. */
+	alt: string;
+	width: number;
+	heightPx: number;
+	/** Pin the light/dark asset regardless of the visitor's theme, for side-by-side showcases. */
+	theme?: "light" | "dark";
+	/** Compact (phone-width) overrides. Omitted fields fall back to the desktop value. */
+	compact?: Partial<Pick<Subject, "x" | "bottom" | "height">>;
+	/** Load eagerly (above the fold). Defaults to lazy; the entrance animation does not need the image. */
+	priority?: boolean;
+}
+
+interface Props {
+	id: string;
+	subjects: Subject[];
+	class?: string;
+}
+
+const { id, subjects, class: className = "" } = Astro.props;
+
+/** Scene canvas aspect ratios; must match `.subject-scene { aspect-ratio }` in global.css. */
+const SCENE_AR = { desktop: 1600 / 1040, compact: 1600 / 1240 };
+
+const maxZ = Math.max(...subjects.map((s) => s.z));
+
+const assets = (s: Subject) => ({
+	light: sitePath(`/assets/subjects/${s.name}-light.webp`),
+	dark: sitePath(`/assets/subjects/${s.name}-dark.webp`),
+});
+
+/**
+ * Emit placement vars. `--x` is the LEFT edge (centre − half width) as a % of scene width, where
+ * the width is derived from the height % and the image's aspect ratio. Widths depend on the scene's
+ * aspect ratio, so desktop and compact are computed against their own canvas.
+ */
+const placement = (s: Subject) => {
+	const ar = s.width / s.heightPx;
+	const left = (x: number, h: number, sceneAr: number) =>
+		x - (h * ar) / sceneAr / 2;
+	const vars = [
+		`--ar:${ar.toFixed(5)}`,
+		`--x:${left(s.x, s.height, SCENE_AR.desktop).toFixed(3)}%`,
+		`--bottom:${s.bottom}%`,
+		`--h:${s.height}%`,
+	];
+	if (s.compact) {
+		const cx = s.compact.x ?? s.x;
+		const ch = s.compact.height ?? s.height;
+		vars.push(`--c-x:${left(cx, ch, SCENE_AR.compact).toFixed(3)}%`);
+		if (s.compact.bottom !== undefined)
+			vars.push(`--c-bottom:${s.compact.bottom}%`);
+		if (s.compact.height !== undefined) vars.push(`--c-h:${s.compact.height}%`);
+	}
+	return vars.join(";");
+};
+---
+
+<div class:list={["subject-scene", className]} data-motion="subject-scene" data-scene={id}>
+	<div class="subject-scene__wash" aria-hidden="true"></div>
+	<picture class="subject-scene__wing" aria-hidden="true">
+		<source srcset={sitePath("/assets/brand/wing-dark.webp")} media="(prefers-color-scheme: dark)" type="image/webp" />
+		<img src={sitePath("/assets/brand/wing-light.webp")} alt="" width="540" height="273" loading="eager" decoding="async" />
+	</picture>
+	{
+		subjects.map((subject) => {
+			const src = assets(subject);
+			const placementVars = placement(subject);
+			const classes = [
+				"subject-scene__item",
+				subject.z === maxZ && "subject-scene__item--front",
+			];
+			return (
+				<picture
+					class={classes.filter(Boolean).join(" ")}
+					data-motion="subject"
+					data-from={subject.from}
+					style={placementVars}
+				>
+					{subject.theme === undefined && (
+						<source srcset={src.dark} media="(prefers-color-scheme: dark)" type="image/webp" />
+					)}
+					<img
+						src={subject.theme === "dark" ? src.dark : src.light}
+						alt={subject.alt}
+						width={subject.width}
+						height={subject.heightPx}
+						loading={subject.priority ? "eager" : "lazy"}
+						fetchpriority={subject.priority ? "high" : "auto"}
+						decoding="async"
+					/>
+				</picture>
+			);
+		})
+	}
+</div>

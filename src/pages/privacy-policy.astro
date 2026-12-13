@@ -1,0 +1,36 @@
+---
+import { marked } from "marked";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import { siteConfig } from "@/config/site";
+import privacyMarkdown from "@/content/privacy.md?raw";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { sitePath } from "@/sitePath";
+
+const htmlContent = await marked.parse(privacyMarkdown);
+---
+
+<BaseLayout
+	title={`隐私政策（待审核草案）— ${siteConfig.brandName}`}
+	description="蜻蜓输入法正式上架 App Store 前的隐私政策待审核草案，说明本地离线输入与「允许完全访问」权限边界。"
+	canonicalPath="/privacy-policy/"
+>
+	<SiteHeader slot="header" currentPath="/privacy-policy/" />
+
+	<article class="legal-page">
+		<div class="container-narrow">
+			<a class="back-link" href={sitePath("/")}>← 返回首页</a>
+
+			<div class="draft-banner" role="note" aria-label="草案状态说明">
+				<p class="draft-banner-title">待审核草案 · 尚未正式生效</p>
+				<p class="draft-banner-text">
+					本页用于提前说明产品当前的数据与权限边界。正式版本将在上架 App Store 前完成审校并公布生效日期。
+				</p>
+			</div>
+
+			<div class="legal-prose" set:html={htmlContent} />
+		</div>
+	</article>
+
+	<SiteFooter slot="footer" />
+</BaseLayout>

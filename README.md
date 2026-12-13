@@ -1,99 +1,61 @@
-<div align="center">
+<p align="center">
+  <img src="docs/app-icon.png" alt="蜻蜓输入法 App 图标" width="128" height="128">
+</p>
 
-<img src="public/favicon.svg" alt="App Landing" width="96" height="96">
+<h1 align="center">蜻蜓输入法 · Dragonfly</h1>
 
-# app-landing
+<p align="center">为 iPhone 与 iPad 打造的本地离线 Rime 中文输入法。<br>顺手的全拼、双拼与九宫格，装好方案包就能离线打字。</p>
 
-[![Stars](https://img.shields.io/github/stars/bohd4nx/app-landing?style=flat&color=7c3aed&label=Stars)](https://github.com/bohd4nx/app-landing/stargazers)
-[![Forks](https://img.shields.io/github/forks/bohd4nx/app-landing?style=flat&color=7c3aed&label=Forks)](https://github.com/bohd4nx/app-landing/forks)
-[![License](https://img.shields.io/github/license/bohd4nx/app-landing?style=flat&color=7c3aed)](LICENSE)
+<p align="center">
+  <a href="https://caicoleung.github.io/dragonfly-rime-landing/">官网</a> ·
+  <a href="#下载">下载</a> ·
+  <a href="#为谁而做">为谁而做</a> ·
+  <a href="DEVELOPMENT.md">开发文档</a>
+</p>
 
-100% vibe-coded mobile app landing page template — built with Next.js, React, and Tailwind CSS. Drop in your app's content, deploy, done.
+<img src="docs/hero.png" alt="蜻蜓输入法主 App 与蜻蜓主题键盘（浅色与深色外观）" width="100%">
 
-**[Live Demo](https://landing.bohd4n.dev)** · **[Report Bug](https://github.com/bohd4nx/app-landing/issues)**
+## 它是什么
 
-</div>
+蜻蜓输入法把开源的 [Rime](https://rime.im) 输入法引擎搬进了 iOS 键盘。词库装到设备上之后，打字、选词都在本地完成——没有网络也能用，也不需要开启「允许完全访问」。
 
----
+它由两部分组成：
 
-## Features
+- **键盘**：日常打字的地方。26 键全拼与多种双拼、iPhone 九宫格全拼，以及贴合 iOS 原生手感的按键反馈。
+- **主 App**：选方案包、切输入方式、调键盘样式。第一次用跟着引导走完，之后基本不用再打开。
 
-- Hero section with App Store & Google Play buttons, rating, version, and OS info
-- Screenshot gallery with always-visible violet scrollbar
-- Pricing tiers (Free / Pro / Teams) with highlighted card
-- Feature cards, customer reviews with star ratings, and FAQ accordion
-- 4-column desktop footer with Legal, Product, and Follow Us sections
-- Light / Dark / System theme toggle with localStorage persistence
-- Privacy Policy and Terms of Service pages rendered from Markdown
-- Dot grid background via CSS `body::before` pseudo-element
-- Static export (`output: 'export'`) — deploy anywhere, no server needed
-- App Store metadata auto-fetch at build time (optional)
+## 为什么是蜻蜓
 
----
+**装好就能打，不用碰配置文件。**
+雾凇拼音、白霜拼音、万象拼音这些热门方案包，在主 App 里挑一个安装就行。想换输入方式时点一下切换，不用自己折腾 YAML。
 
-## Quick Start
+**电脑上怎么打，手机上就怎么打。**
+26 键支持自然码、小鹤、微软、搜狗、智能 ABC 等多种双拼，组码原样显示；单手时换成 iPhone 九宫格全拼。两种布局各记各的设置，互不干扰。
 
-**Requires:** Node.js 20+, pnpm
+**离线，而且是认真的。**
+词库下载完成后，键盘完全在设备本地运行。基础打字不要求「允许完全访问」——触感反馈、按键音这些可选功能才需要，开不开由你决定。
 
-```bash
-git clone https://github.com/bohd4nx/app-landing.git
-cd app-landing
-pnpm install
-pnpm dev
-```
+**像原生键盘一样顺手。**
+蜻蜓主题随系统切换浅色与深色，键帽比例、候选高亮和划动符号提示都按 iOS 的手感调过。按下去有回弹，选词有反馈。
 
-Open `http://localhost:3000` — live reload included.
+**按你的习惯来。**
+26 键字母键的上划、下划符号可以整套换：内置微信、搜狗、百度等预设，也内置了给 Markdown 和终端用的方案。想自己写？方案文件就是普通的 YAML。
 
-```bash
-pnpm build   # static export → out/
-pnpm lint    # biome check --write
-```
+## 为谁而做
 
----
+- **在手机上写 Markdown 的人**——字母键下划直达标题、待办、代码块和粗体。
+- **喜欢 Rime 但嫌配置麻烦的人**——选一个方案包装上，立刻能用。
+- **习惯双拼、偶尔单手打字的人**——双拼和九宫格都在，随时切。
+- **在手机上远程操作终端的人**——后续会推出 Terminal 布局，带方向键、Tab、Ctrl 组合和 Esc。
 
-## Configuration
+## 下载
 
-Everything is in one file: **`src/config.ts`**
+蜻蜓输入法正在准备上架 App Store，支持 iPhone 与 iPad。上架后这里和[官网](https://caicoleung.github.io/dragonfly-rime-landing/)会第一时间更新下载链接。
 
-```ts
-export const site = {
-  name: "Your App Name",
-  description: "...",
-  logo: "/favicon.svg",
-  storeLinks: { apple: "#", google: "#" },
-  rating: { score: 4.8, count: "1.2K" },
-  version: "1.0.0",
-  minimumOS: "13.0",
-  releaseDate: "Jan 10, 2026",
-  social: [...],
-}
-```
+## 反馈
 
-| Key                         | Description                                                   |
-| --------------------------- | ------------------------------------------------------------- |
-| `site.name`                 | App name shown in header, footer, and tab title               |
-| `site.logo`                 | Path to app icon (used everywhere, SVG recommended)           |
-| `site.storeLinks`           | Apple and Google Play deep links                              |
-| `site.social`               | Social icons in footer — supports any `react-icons` icon      |
-| `storeConfig.fetchRealData` | Set to `true` to pull live data from App Store at build time  |
-| `storeConfig.appStoreAppId` | Numeric App Store ID (from the app URL)                       |
-| `features`                  | Feature cards array — title, description, icon                |
-| `screenshots`               | Array of image paths in `/public/assets/screenshots/`         |
-| `pricingTiers`              | Pricing cards — add `highlighted: true` for the featured tier |
-| `reviews`                   | Customer testimonials with author and star rating             |
-| `faqs`                      | FAQ items — question and answer                               |
+使用中遇到问题，或者有想要的功能，欢迎到 [Issues](https://github.com/CaicoLeung/dragonfly-rime-landing/issues) 告诉我们。
 
----
+## 许可
 
-## Legal Pages
-
-Edit the Markdown files directly — they auto-render on the page:
-
-- **Privacy Policy:** `src/app/privacy-policy/privacy.md`
-- **Terms of Service:** `src/app/terms-of-service/terms.md`
-
----
-
-## License
-
-MIT — see [LICENSE](LICENSE)
+官网代码以 MIT 许可发布，见 [LICENSE](LICENSE)。蜻蜓输入法 App 本身及其中的方案包、词库各自遵循其许可条款。

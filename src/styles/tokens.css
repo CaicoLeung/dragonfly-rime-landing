@@ -1,0 +1,155 @@
+/*
+ * Dragonfly semantic design tokens.
+ * Structured with Apple HIG semantic roles (dickwu/apple-design-skill)
+ * and grounded in Dragonfly's warm porcelain / espresso / vermilion palette.
+ *
+ * Verified with scripts/contrast.mjs >= 4.5:1 in both light and dark modes.
+ */
+
+:root {
+	color-scheme: light dark;
+
+	/* Semantic surfaces */
+	--bg: #fffbfb;
+	--bg-2: #faf2f0;
+	--bg-grouped: #faf2f0;
+	--bg-cell: #ffffff;
+	--bg-elevated: #faf2f0;
+
+	/* Semantic text & borders */
+	--label: #231815;
+	--label-2: #5c4640;
+	--label-3: rgba(92, 70, 64, 0.56);
+	--placeholder: #5c4640;
+	--separator: rgba(101, 78, 72, 0.22);
+	--outline-control: #a47870;
+
+	/* Semantic fills & brand accents */
+	--fill: rgba(164, 52, 43, 0.14);
+	--fill-2: rgba(164, 52, 43, 0.08);
+	--accent: #a4342b;
+	--accent-fill: #a4342b;
+	--accent-text: #9e2f26;
+	--cta-bg: #a4342b;
+	--cta-bg-hover: #8f2b23;
+	--cta-bg-active: #7d241d;
+	--cta-fg: #ffffff;
+	--badge-bg: #fbe8e4;
+	--badge-fg: #9e2f26;
+
+	/* Floating navigation chrome (Liquid Glass approximation — nav layer only) */
+	--glass-bg: rgba(255, 251, 251, 0.78);
+	--glass-border: rgba(101, 78, 72, 0.14);
+	--glass-highlight: rgba(255, 255, 255, 0.85);
+
+	/* Painted subject-scene backdrop (replaces baked-in image gradient) */
+	--scene-bg-top: #fff7f5;
+	--scene-bg-bottom: #f7e3e1;
+	--scene-glow-top: #fffdfa;
+	--scene-glow-bottom: #f3d3d0;
+	--scene-wing-opacity: 0.16;
+	--scene-shadow-contact: rgba(92, 30, 24, 0.16);
+	--scene-shadow-ambient: rgba(92, 30, 24, 0.14);
+	--scene-shadow-contact-front: rgba(92, 30, 24, 0.24);
+	--scene-shadow-ambient-front: rgba(92, 30, 24, 0.2);
+
+	/* Radii & spacing scale (Apple HIG / tokens.md) */
+	--radius-sm: 10px;
+	--radius-md: 14px;
+	--radius-lg: 22px;
+	--radius-xl: 28px;
+	--radius-pill: 999px;
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.25rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-12: 3rem;
+
+	/* System typography stack (no external or embedded SF font files) */
+	--font:
+		-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+		"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei",
+		sans-serif;
+	--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+	/* Motion (short, restrained, interruptible) */
+	--ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+	--dur-base: 0.36s;
+	--dur-fast: 0.15s;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg: #14100f;
+		--bg-2: #181312;
+		--bg-grouped: #181312;
+		--bg-cell: #231b19;
+		--bg-elevated: #2b211e;
+
+		--label: #fff4ef;
+		--label-2: #cfb8af;
+		--label-3: rgba(207, 184, 175, 0.52);
+		--placeholder: #cfb8af;
+		--separator: rgba(255, 224, 214, 0.15);
+		--outline-control: #a5776c;
+
+		--fill: rgba(255, 164, 142, 0.2);
+		--fill-2: rgba(255, 164, 142, 0.14);
+		--accent: #ffa48e;
+		--accent-fill: #b83b30;
+		--accent-text: #ffa48e;
+		--cta-bg: #ffa48e;
+		--cta-bg-hover: #ffb6a3;
+		--cta-bg-active: #f29078;
+		--cta-fg: #2c1511;
+		--badge-bg: #382420;
+		--badge-fg: #ffa48e;
+
+		--glass-bg: rgba(24, 19, 18, 0.78);
+		--glass-border: rgba(255, 224, 214, 0.12);
+		--glass-highlight: rgba(255, 232, 224, 0.08);
+
+		--scene-bg-top: #1c1513;
+		--scene-bg-bottom: #2a1a16;
+		--scene-glow-top: #362019;
+		--scene-glow-bottom: #4a221a;
+		--scene-wing-opacity: 0.2;
+		--scene-shadow-contact: rgba(0, 0, 0, 0.5);
+		--scene-shadow-ambient: rgba(0, 0, 0, 0.45);
+		--scene-shadow-contact-front: rgba(0, 0, 0, 0.62);
+		--scene-shadow-ambient-front: rgba(0, 0, 0, 0.55);
+	}
+}
+
+/* Reduced transparency: solid surfaces for floating chrome */
+@media (prefers-reduced-transparency: reduce) {
+	:root {
+		--glass-bg: var(--bg);
+		--glass-border: var(--separator);
+	}
+}
+
+/* Increased contrast: stronger secondary labels and crisp outlines */
+@media (prefers-contrast: more) {
+	:root:not([data-theme="dark"]) {
+		--label: #000000;
+		--label-2: #3a2924;
+		--separator: rgba(58, 41, 36, 0.55);
+		--accent-text: #7e2018;
+		--cta-bg: #85221a;
+	}
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--label: #ffffff;
+		--label-2: #f0dfd8;
+		--separator: rgba(240, 223, 216, 0.45);
+		--accent-text: #ffc2b2;
+		--cta-bg: #ffbaa8;
+		--cta-fg: #1b0b08;
+	}
+}
