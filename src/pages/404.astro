@@ -1,0 +1,28 @@
+---
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import { siteConfig } from "@/config/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { sitePath } from "@/sitePath";
+---
+
+<BaseLayout
+	title={`页面未找到 — ${siteConfig.brandName}`}
+	description="你访问的页面不存在，可返回蜻蜓输入法官网首页。"
+	canonicalPath="/404/"
+>
+	<SiteHeader slot="header" currentPath="/404/" />
+
+	<section class="hero-section">
+		<div class="container-narrow hero-copy">
+			<p class="hero-eyebrow">404</p>
+			<h1 class="hero-title">未找到此页面</h1>
+			<p class="hero-subtitle">链接可能已调整或不再有效，可返回蜻蜓输入法首页继续浏览。</p>
+			<div class="cta-group">
+				<a class="cta-button" href={sitePath("/")}>返回首页</a>
+			</div>
+		</div>
+	</section>
+
+	<SiteFooter slot="footer" />
+</BaseLayout>
