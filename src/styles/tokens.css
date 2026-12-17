@@ -1,63 +1,88 @@
 /*
  * Dragonfly semantic design tokens.
- * Structured with Apple HIG semantic roles (dickwu/apple-design-skill)
- * and grounded in Dragonfly's warm porcelain / espresso / vermilion palette.
  *
- * Verified with scripts/contrast.mjs >= 4.5:1 in both light and dark modes.
+ * Colour roles are the app's own, value for value, from
+ * dragonfly-rime `app/Sources/DesignSystem/Tokens/ColorPalette.swift` and
+ * `design/redesign/tokens.json` at the commit the screenshots were taken (see DEVELOPMENT.md),
+ * so the site and the app share one palette in light and dark.
+ *
+ * Text on surface combinations are verified >= 4.5:1 by `node tools/contrast.mjs`.
  */
 
 :root {
 	color-scheme: light dark;
 
-	/* Semantic surfaces */
+	/* Surfaces: canvas, cards, recessed bands */
 	--bg: #fffbfb;
-	--bg-2: #faf2f0;
-	--bg-grouped: #faf2f0;
+	--bg-2: #faf1ef;
+	--bg-grouped: #faf1ef;
 	--bg-cell: #ffffff;
-	--bg-elevated: #faf2f0;
+	--bg-elevated: #ffffff;
 
-	/* Semantic text & borders */
-	--label: #231815;
-	--label-2: #5c4640;
-	--label-3: rgba(92, 70, 64, 0.56);
-	--placeholder: #5c4640;
-	--separator: rgba(101, 78, 72, 0.22);
+	/* Text. `-3` is derived so captions keep body contrast on the canvas. */
+	--label: #271c19;
+	--label-2: #654e48;
+	--label-3: color-mix(in srgb, #654e48 88%, #fffbfb);
+	--placeholder: #654e48;
+
+	/* Lines */
+	--separator: #e7d4cf;
 	--outline-control: #a47870;
 
-	/* Semantic fills & brand accents */
+	/* Brand accent: one fill, one wash, one pressed state */
+	--accent: #a4342b;
+	--accent-pressed: #8c2a24;
+	--accent-text: #a4342b;
+	--accent-wash: #fbe8e4;
 	--fill: rgba(164, 52, 43, 0.14);
 	--fill-2: rgba(164, 52, 43, 0.08);
-	--accent: #a4342b;
-	--accent-fill: #a4342b;
-	--accent-text: #9e2f26;
+	--on-accent: #ffffff;
 	--cta-bg: #a4342b;
-	--cta-bg-hover: #8f2b23;
-	--cta-bg-active: #7d241d;
+	--cta-bg-hover: #983028;
+	--cta-bg-active: #8c2a24;
 	--cta-fg: #ffffff;
 	--badge-bg: #fbe8e4;
-	--badge-fg: #9e2f26;
+	--badge-fg: #8c2a24;
 
-	/* Floating navigation chrome (Liquid Glass approximation — nav layer only) */
+	/* Status colours, used only on the status dot of a pill */
+	--success: #296246;
+	--warning: #785120;
+
+	/* Floating navigation chrome (the one translucent layer) */
 	--glass-bg: rgba(255, 251, 251, 0.78);
 	--glass-border: rgba(101, 78, 72, 0.14);
 	--glass-highlight: rgba(255, 255, 255, 0.85);
 
-	/* Painted subject-scene backdrop (replaces baked-in image gradient) */
-	--scene-bg-top: #fff7f5;
-	--scene-bg-bottom: #f7e3e1;
-	--scene-glow-top: #fffdfa;
-	--scene-glow-bottom: #f3d3d0;
-	--scene-wing-opacity: 0.16;
+	/*
+	 * Home atmosphere: the app's page-level warm light field, painted the same way
+	 * (HomeAtmosphere.swift): backdrop gradient, light field, gradient keycap grid under an
+	 * elliptical spotlight, and a soft highlight from the top left.
+	 */
+	--home-top: #fdece8;
+	--home-mid: #fce7e3;
+	--hero-light: #f5b19d;
+	--hero-edge: #fbe6e6;
+	--keycap: #ffffff;
+	--keycap-hot: #f6beb2;
+	--keycap-fill-top: rgba(255, 255, 255, 0.34);
+	--keycap-fill-bottom: rgba(255, 255, 255, 0.05);
+	--keycap-hot-top: rgba(246, 190, 178, 0.48);
+	--keycap-hot-bottom: rgba(246, 190, 178, 0.08);
+	--keycap-stroke: rgba(255, 255, 255, 0.4);
+	--wing-shadow: rgba(164, 52, 43, 0.3);
+	--field-opacity: 0.88;
+	--grid-opacity: 1;
+	--highlight-opacity: 0.22;
 	--scene-shadow-contact: rgba(92, 30, 24, 0.16);
 	--scene-shadow-ambient: rgba(92, 30, 24, 0.14);
 	--scene-shadow-contact-front: rgba(92, 30, 24, 0.24);
 	--scene-shadow-ambient-front: rgba(92, 30, 24, 0.2);
 
-	/* Radii & spacing scale (Apple HIG / tokens.md) */
+	/* Radii and spacing (app layoutPt) */
 	--radius-sm: 10px;
-	--radius-md: 14px;
-	--radius-lg: 22px;
-	--radius-xl: 28px;
+	--radius-md: 14px; /* buttonRadius */
+	--radius-lg: 16px; /* groupRadius */
+	--radius-xl: 24px; /* brandSurfaceRadius */
 	--radius-pill: 999px;
 	--space-1: 0.25rem;
 	--space-2: 0.5rem;
@@ -75,48 +100,71 @@
 		sans-serif;
 	--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-	/* Motion (short, restrained, interruptible) */
+	/*
+	 * Motion (app BrandMotion): the wing enters once in 460 ms, presses answer in 90 ms and
+	 * release in 140 ms, state changes fade in 180 ms. One ease-out curve for all of it.
+	 */
+	--ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 	--ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+	--dur-entry: 460ms;
+	--dur-press: 90ms;
+	--dur-release: 140ms;
+	--dur-state: 180ms;
 	--dur-base: 0.36s;
 	--dur-fast: 0.15s;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
-		--bg: #14100f;
-		--bg-2: #181312;
-		--bg-grouped: #181312;
+		--bg: #181312;
+		--bg-2: #1d1614;
+		--bg-grouped: #1d1614;
 		--bg-cell: #231b19;
-		--bg-elevated: #2b211e;
+		--bg-elevated: #302420;
 
 		--label: #fff4ef;
 		--label-2: #cfb8af;
-		--label-3: rgba(207, 184, 175, 0.52);
+		--label-3: color-mix(in srgb, #cfb8af 80%, #181312);
 		--placeholder: #cfb8af;
-		--separator: rgba(255, 224, 214, 0.15);
+		--separator: #493632;
 		--outline-control: #a5776c;
 
-		--fill: rgba(255, 164, 142, 0.2);
-		--fill-2: rgba(255, 164, 142, 0.14);
 		--accent: #ffa48e;
-		--accent-fill: #b83b30;
+		--accent-pressed: #ffbeac;
 		--accent-text: #ffa48e;
+		--accent-wash: #4a2b24;
+		--fill: rgba(255, 164, 142, 0.2);
+		--fill-2: rgba(255, 164, 142, 0.12);
+		--on-accent: #2c1511;
 		--cta-bg: #ffa48e;
-		--cta-bg-hover: #ffb6a3;
-		--cta-bg-active: #f29078;
+		--cta-bg-hover: #ffb49f;
+		--cta-bg-active: #ffbeac;
 		--cta-fg: #2c1511;
-		--badge-bg: #382420;
+		--badge-bg: #4a2b24;
 		--badge-fg: #ffa48e;
 
+		--success: #a1d6b6;
+		--warning: #f2cd92;
+
 		--glass-bg: rgba(24, 19, 18, 0.78);
-		--glass-border: rgba(255, 224, 214, 0.12);
+		--glass-border: rgba(255, 228, 218, 0.12);
 		--glass-highlight: rgba(255, 232, 224, 0.08);
 
-		--scene-bg-top: #1c1513;
-		--scene-bg-bottom: #2a1a16;
-		--scene-glow-top: #362019;
-		--scene-glow-bottom: #4a221a;
-		--scene-wing-opacity: 0.2;
+		--home-top: #281b18;
+		--home-mid: #221715;
+		--hero-light: #a84334;
+		--hero-edge: #261e1c;
+		--keycap: #fff4ef;
+		--keycap-hot: #ffa48e;
+		--keycap-fill-top: rgba(255, 244, 239, 0.028);
+		--keycap-fill-bottom: rgba(255, 244, 239, 0.004);
+		--keycap-hot-top: rgba(255, 164, 142, 0.1);
+		--keycap-hot-bottom: rgba(255, 164, 142, 0.015);
+		--keycap-stroke: rgba(255, 244, 239, 0.04);
+		--wing-shadow: rgba(0, 0, 0, 0.55);
+		--field-opacity: 0.88;
+		--grid-opacity: 0.6;
+		--highlight-opacity: 0.26;
 		--scene-shadow-contact: rgba(0, 0, 0, 0.5);
 		--scene-shadow-ambient: rgba(0, 0, 0, 0.45);
 		--scene-shadow-contact-front: rgba(0, 0, 0, 0.62);
@@ -124,7 +172,7 @@
 	}
 }
 
-/* Reduced transparency: solid surfaces for floating chrome */
+/* Reduced transparency: solid surfaces for floating chrome, no light field or keycap grid */
 @media (prefers-reduced-transparency: reduce) {
 	:root {
 		--glass-bg: var(--bg);
@@ -137,9 +185,14 @@
 	:root:not([data-theme="dark"]) {
 		--label: #000000;
 		--label-2: #3a2924;
+		--label-3: #3a2924;
 		--separator: rgba(58, 41, 36, 0.55);
 		--accent-text: #7e2018;
 		--cta-bg: #85221a;
+	}
+
+	:root:not([data-theme="light"]) {
+		--separator: rgba(255, 244, 239, 0.45);
 	}
 }
 
@@ -147,6 +200,7 @@
 	:root:not([data-theme="light"]) {
 		--label: #ffffff;
 		--label-2: #f0dfd8;
+		--label-3: #f0dfd8;
 		--separator: rgba(240, 223, 216, 0.45);
 		--accent-text: #ffc2b2;
 		--cta-bg: #ffbaa8;

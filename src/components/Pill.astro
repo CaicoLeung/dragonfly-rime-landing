@@ -1,0 +1,18 @@
+---
+/**
+ * A status pill, the component the app uses to state the current configuration. On the
+ * site it carries one fact at a time.
+ */
+interface Props {
+	/** `warning` swaps the dot to the app's warning colour, for "not there yet" states. */
+	tone?: "success" | "warning";
+	class?: string;
+}
+
+const { tone = "success", class: className } = Astro.props;
+---
+
+<span class:list={["pill", tone === "warning" && "pill--warning", className]}>
+	<span class="pill__dot" aria-hidden="true"></span>
+	<span><slot /></span>
+</span>

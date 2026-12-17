@@ -1,4 +1,5 @@
 ---
+import AppStoreAction from "@/components/AppStoreAction.astro";
 import { siteConfig } from "@/config/site";
 import { sitePath } from "@/sitePath";
 
@@ -8,27 +9,21 @@ interface Props {
 
 const { currentPath = "/" } = Astro.props;
 const isHome = currentPath === "/";
+
+/** Section anchors, in page order. Off the home page they resolve to the home page. */
 const navItems = [
-	{
-		label: "特性",
-		href: isHome ? "#layouts" : sitePath("/#layouts"),
-		active: false,
-	},
-	{
-		label: "隐私",
-		href: sitePath("/privacy-policy/"),
-		active: currentPath === "/privacy-policy/",
-	},
-	{
-		label: "条款",
-		href: sitePath("/terms-of-service/"),
-		active: currentPath === "/terms-of-service/",
-	},
-];
+	{ label: "打开就能打", href: "#start" },
+	{ label: "键盘", href: "#keyboard" },
+	{ label: "划动符号", href: "#swipe" },
+	{ label: "隐私", href: "#privacy" },
+].map((item) => ({
+	...item,
+	href: isHome ? item.href : sitePath(`/}${item.href}`),
+}));
 ---
 
 <header class="site-header">
-	<div class="container-editorial site-header-inner">
+	<div class="container site-header__inner">
 		<a class="brand-link" href={sitePath("/")} aria-label={`${siteConfig.brandName} 首页`}>
 			<picture class="brand-wing" aria-hidden="true">
 				<source
@@ -48,16 +43,10 @@ const navItems = [
 			<span>{siteConfig.brandName}</span>
 		</a>
 
-		<nav class="nav-links" aria-label="主导航">
-			{navItems.map((item) => (
-				<a
-					class="nav-link"
-					href={item.href}
-					aria-current={item.active ? "page" : undefined}
-				>
-					{item.label}
-				</a>
-			))}
+		<nav class="site-nav" aria-label="主导航">
+			{navItems.map((item) => <a class="nav-link" href={item.href}>{item.label}</a>)}
 		</nav>
+
+		<AppStoreAction compact />
 	</div>
 </header>

@@ -1,6 +1,7 @@
 ---
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
+import WingMark from "@/components/WingMark.astro";
 import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { sitePath } from "@/sitePath";
@@ -13,12 +14,13 @@ import { sitePath } from "@/sitePath";
 >
 	<SiteHeader slot="header" currentPath="/404/" />
 
-	<section class="hero-section">
-		<div class="container-narrow hero-copy">
-			<p class="hero-eyebrow">404</p>
-			<h1 class="hero-title">未找到此页面</h1>
-			<p class="hero-subtitle">链接可能已调整或不再有效，可返回蜻蜓输入法首页继续浏览。</p>
-			<div class="cta-group">
+	<section class="atmosphere static-hero">
+		<div class="container-narrow">
+			<WingMark width="112px" />
+			<p class="eyebrow">404</p>
+			<h1 class="static-hero__title">没有这个页面</h1>
+			<p class="static-hero__lead">链接可能写错了，或者页面已经移走。</p>
+			<div class="cta cta--start">
 				<a class="cta-button" href={sitePath("/")}>返回首页</a>
 			</div>
 		</div>

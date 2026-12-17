@@ -1,0 +1,35 @@
+---
+import { sitePath } from "@/sitePath";
+
+interface Props {
+	/** Play the app's first-arrival motion once on load. */
+	enter?: boolean;
+	/** Rendered width. Defaults to the home's 184 pt proportion. */
+	width?: string;
+	class?: string;
+}
+
+const { enter = false, width, class: className } = Astro.props;
+---
+
+<span
+	class:list={["wing", enter && "wing--enter", className]}
+	style={width ? `--wing-width:${width}` : undefined}
+>
+	<span class="wing__shadow" aria-hidden="true"></span>
+	<picture class="wing__mark">
+		<source
+			srcset={sitePath("/assets/brand/wing-dark.webp")}
+			media="(prefers-color-scheme: dark)"
+			type="image/webp"
+		/>
+		<img
+			src={sitePath("/assets/brand/wing-light.webp")}
+			alt=""
+			width="540"
+			height="273"
+			loading="eager"
+			decoding="async"
+		/>
+	</picture>
+</span>

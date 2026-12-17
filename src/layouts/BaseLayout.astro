@@ -32,7 +32,7 @@ const ogImage = Astro.site
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="color-scheme" content="light dark" />
 		<meta name="theme-color" content="#FFFBFB" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#14100F" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#181312" media="(prefers-color-scheme: dark)" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
@@ -40,12 +40,21 @@ const ogImage = Astro.site
 		<link rel="manifest" href={sitePath("/manifest.json")} />
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="zh_CN" />
+		<meta property="og:site_name" content={siteConfig.brandName} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1800" />
+		<meta property="og:image:height" content="1120" />
+		<meta
+			property="og:image:alt"
+			content="蜻蜓输入法首页与键盘：暖色背景上的四翼标识，以及打出「蜻蜓」候选的 26 键键盘"
+		/>
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<slot name="head" />
 	</head>
 	<body>
 		<a class="skip-link" href="#main">跳至正文</a>

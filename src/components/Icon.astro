@@ -1,0 +1,57 @@
+---
+/**
+ * Line icons drawn to sit where the app puts SF Symbols: 36 pt square of accent wash,
+ * current colour stroke, round caps. One path list per name.
+ */
+const ICONS = {
+	box: ["M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z", "M4 7.5 12 12l8-4.5", "M12 12v9"],
+	keyboard: [
+		"M3.5 6.5h17A1.5 1.5 0 0 1 22 8v8a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 16V8a1.5 1.5 0 0 1 1.5-1.5Z",
+		"M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6",
+	],
+	swap: [
+		"M4 8h13",
+		"M14 4.5 17.5 8 14 11.5",
+		"M20 16H7",
+		"M10 12.5 6.5 16 10 19.5",
+	],
+	swipe: [
+		"M7 5 3.5 8.5 7 12",
+		"M3.5 8.5H17",
+		"M17 12l3.5 3.5L17 19",
+		"M20.5 15.5H7",
+	],
+	wave: ["M3 12h2l2-5 3 10 3-12 3 10 2-3h3"],
+	lock: [
+		"M7 10.5V8a5 5 0 0 1 10 0v2.5",
+		"M5.5 10.5h13a1 1 0 0 1 1 1V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19v-7.5a1 1 0 0 1 1-1Z",
+	],
+	grid: [
+		"M4.5 4.5h4v4h-4ZM10 4.5h4v4h-4ZM15.5 4.5h4v4h-4ZM4.5 10h4v4h-4ZM10 10h4v4h-4ZM15.5 10h4v4h-4ZM4.5 15.5h4v4h-4ZM10 15.5h4v4h-4ZM15.5 15.5h4v4h-4Z",
+	],
+} as const;
+
+export type IconName = keyof typeof ICONS;
+
+interface Props {
+	name: IconName;
+	class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg
+	class={className}
+	viewBox="0 0 24 24"
+	width="24"
+	height="24"
+	fill="none"
+	stroke="currentColor"
+	stroke-width="1.75"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	aria-hidden="true"
+>
+	{ICONS[name].map((d) => <path d={d} />)}
+</svg>

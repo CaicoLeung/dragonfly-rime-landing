@@ -1,0 +1,131 @@
+---
+import { sitePath } from "@/sitePath";
+
+export interface Subject {
+	/** File stem under /assets/subjects/, without `-light`/`-dark` and extension. */
+	name: string;
+	width: number;
+	height: number;
+	/** Horizontal centre, as a percentage of stage width. */
+	x: number;
+	/** Offset up from the stage's bottom edge, as a percentage of stage height. */
+	bottom: number;
+	/** Rendered height, as a percentage of stage height. Width follows from the image. */
+	h: number;
+	/** Stacking order; higher sits in front and casts the tighter shadow. */
+	z: number;
+	/** Entrance direction. */
+	from?: "left" | "right" | "up";
+	alt: string;
+	/** Pin one appearance regardless of the visitor's theme, for side-by-side pairs. */
+	theme?: "light" | "dark";
+	/** Narrow-viewport overrides. Omitted fields fall back to the desktop value; `hide`
+	    takes the subject off a narrow screen, where two full subjects cannot both read. */
+	compact?: Partial<Pick<Subject, "x" | "bottom" | "h">> & { hide?: boolean };
+	/** Load eagerly (above the fold). Defaults to lazy. */
+	priority?: boolean;
+}
+
+interface Props {
+	id: string;
+	subjects: Subject[];
+	/** Accessible name of the whole picture; the subjects inside are decorative to AT. */
+	label: string;
+	/** Stage aspect ratios, wide and narrow. */
+	ar?: string;
+	arCompact?: string;
+	class?: string;
+}
+
+const DEFAULT_AR = "1600 / 1000";
+const DEFAULT_AR_COMPACT = "1600 / 1240";
+
+const {
+	id,
+	subjects,
+	label,
+	ar = DEFAULT_AR,
+	arCompact = DEFAULT_AR_COMPACT,
+	class: className,
+} = Astro.props;
+
+const maxZ = Math.max(...subjects.map((subject) => subject.z));
+
+/** `--x` is the LEFT edge: the centre minus half the width, where the width as a
+    percentage of stage width follows from the height percentage and the image's ratio. */
+/** "1600 / 1000" → 1.6 */
+const parseAr = (value: string) => {
+	const [width, height] = value.split("/").map(Number);
+	return width / height;
+};
+
+const left = (x: number, h: number, stageAr: number, ratio: number) =>
+	x - (h * ratio) / stageAr / 2;
+
+const placement = (subject: Subject) => {
+	const ratio = subject.width / subject.height;
+	const [wide, narrow] = [ar, arCompact].map(parseAr);
+	const vars = [
+		`--sar:${ratio.toFixed(5)}`,
+		`--x:${left(subject.x, subject.h, wide, ratio).toFixed(3)}%`,
+		`--bottom:${subject.bottom}%`,
+		`--h:${subject.h}%`,
+	];
+	if (subject.compact) {
+		const cx = subject.compact.x ?? subject.x;
+		const ch = subject.compact.h ?? subject.h;
+		vars.push(`--c-x:${left(cx, ch, narrow, ratio).toFixed(3)}%`);
+		if (subject.compact.bottom !== undefined)
+			vars.push(`--c-bottom:${subject.compact.bottom}%`);
+		if (subject.compact.h !== undefined)
+			vars.push(`--c-h:${subject.compact.h}%`);
+	}
+	return vars.join(";");
+};
+
+const src = (subject: Subject, appearance: "light" | "dark") =>
+	sitePath(`/assets/subjects/${subject.name}-${appearance}.webp`);
+---
+
+<figure class:list={["figure", className]}>
+	<div
+		class:list={["stage", "atmosphere"]}
+		data-motion="stage"
+		data-scene={id}
+		style={`--ar:${ar};--ar-c:${arCompact}`}
+		role="img"
+		aria-label={label}
+	>
+		<div class="stage__highlight" aria-hidden="true"></div>
+		<div class="stage__grid" aria-hidden="true"></div>
+		{
+			subjects.map((subject) => (
+				<picture
+					class:list={[
+						"stage__item",
+						subject.z === maxZ && "stage__item--front",
+						subject.compact?.hide && "stage__item--compact-hidden",
+					]}
+					data-motion="subject"
+					data-from={subject.from ?? "up"}
+					style={placement(subject)}
+					aria-hidden="true"
+				>
+					{subject.theme === undefined && (
+						<source srcset={src(subject, "dark")} media="(prefers-color-scheme: dark)" type="image/webp" />
+					)}
+					<img
+						src={src(subject, subject.theme === "dark" ? "dark" : "light")}
+						alt=""
+						width={subject.width}
+						height={subject.height}
+						loading={subject.priority ? "eager" : "lazy"}
+						fetchpriority={subject.priority ? "high" : "auto"}
+						decoding="async"
+					/>
+				</picture>
+			))
+		}
+	</div>
+	{Astro.slots.has("caption") && <figcaption class="figure-caption"><slot name="caption" /></figcaption>}
+</figure>

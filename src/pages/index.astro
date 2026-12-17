@@ -1,329 +1,574 @@
 ---
 import AppStoreAction from "@/components/AppStoreAction.astro";
+import Icon, { type IconName } from "@/components/Icon.astro";
+import Pill from "@/components/Pill.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
-import SubjectScene, { type Subject } from "@/components/SubjectScene.astro";
+import Stage, { type Subject } from "@/components/Stage.astro";
+import WingMark from "@/components/WingMark.astro";
 import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { sitePath } from "@/sitePath";
 
-/** Placement is in scene units so it tracks the original 1600×1040 composition. */
+/* Subject geometry. Simulator screenshots are framed by tools/shoot/compose.py. */
+const PHONE = { width: 824, height: 1768 } as const;
+const KEYCARD = { width: 740, height: 608 } as const;
+
 const phone = (
 	name: string,
 	x: number,
 	bottom: number,
-	height: number,
+	h: number,
 	z: number,
 	from: Subject["from"],
 	alt: string,
-	compact?: Subject["compact"],
-	priority?: boolean,
-): Subject => ({
-	name,
-	x,
-	bottom,
-	height,
-	z,
-	from,
-	alt,
-	compact,
-	priority,
-	width: 899,
-	heightPx: 1680,
-});
-const keyboard = (
-	x: number,
-	bottom: number,
-	height: number,
-	z: number,
-	from: Subject["from"],
-	alt: string,
-	theme?: Subject["theme"],
-	compact?: Subject["compact"],
-	priority?: boolean,
-): Subject => ({
-	name: "keyboard",
-	x,
-	bottom,
-	height,
-	z,
-	from,
-	alt,
-	theme,
-	compact,
-	priority,
-	width: theme === "dark" ? 1260 : 1226,
-	heightPx: theme === "dark" ? 954 : 920,
-});
+	extra: Partial<Pick<Subject, "theme" | "compact" | "priority">> = {},
+): Subject => ({ name, x, bottom, h, z, from, alt, ...PHONE, ...extra });
 
-/**
- * Placement is in scene units. `x` = horizontal centre (% of scene width), `bottom` = offset from the
- * scene's bottom edge, `height` = rendered height (% of scene height). `compact` overrides those on
- * phone-width viewports, where two full subjects side by side would be too small to read: the front
- * subject is shown large and centred, the back one shrinks into a corner.
- */
 const heroSubjects: Subject[] = [
 	phone(
-		"phone-home",
-		27,
+		"phone-input",
+		26,
 		5,
-		88,
-		1,
-		"left",
-		"蜻蜓输入法主 App 键盘首页",
-		{
-			x: 50,
-			bottom: 3,
-			height: 92,
-		},
-		true,
-	),
-	keyboard(
-		66,
-		9,
-		60,
+		80,
 		0,
-		"right",
-		"蜻蜓主题 26 键键盘与候选栏",
-		undefined,
+		"left",
+		"首启的输入方式演示：全拼 8 键、双拼 4 键打出「蜻蜓」",
 		{
-			x: 76,
-			bottom: 56,
-			height: 40,
+			priority: true,
+			compact: { x: 14, bottom: 6, h: 62 },
 		},
-		true,
+	),
+	phone(
+		"phone-try",
+		50,
+		1,
+		94,
+		2,
+		"up",
+		"首页试打：小鹤双拼敲 qk'tk，候选栏首选「蜻蜓」",
+		{
+			priority: true,
+			compact: { x: 52, bottom: 2, h: 96 },
+		},
+	),
+	phone(
+		"phone-appearance",
+		74,
+		5,
+		80,
+		1,
+		"right",
+		"「外观与输入」：真实键盘预览与四项行内设置",
+		{
+			priority: true,
+			compact: { hide: true },
+		},
 	),
 ];
 
-const showcases = [
+const overview: { icon: IconName; title: string; detail: string }[] = [
 	{
-		id: "layouts",
-		title: "九宫格与 26 键，随手切换。",
-		lead: "单手顺滑的 iPhone 中文九宫格，或 26 键全拼与自然码、小鹤等双拼，按习惯直接开打。",
-		subjects: [
-			phone(
-				"phone-onboarding-layout",
-				30,
-				5,
-				92,
-				1,
-				"left",
-				"选你常用的键盘：九宫格或 26 键",
-				{
-					x: 50,
-					bottom: 3,
-					height: 92,
-				},
-			),
-			phone(
-				"phone-kb-layout-26",
-				70,
-				1,
-				92,
-				0,
-				"right",
-				"键盘设置中的 26 键实时预览",
-				{
-					x: 84,
-					bottom: 40,
-					height: 52,
-				},
-			),
-		],
-		caption: "开发版界面实拍 · 布局选择与 26 键实时预览",
-		tinted: true,
+		icon: "box",
+		title: "方案包",
+		detail:
+			"万象标准版随 App 自带，打开就有。雾凇拼音、白霜拼音、万象 Pro 在 App 里下载。",
 	},
 	{
-		id: "offline",
-		title: "装好方案包，日常全程离线。",
-		lead: "按需下载雾凇、白霜或万象方案包后，日常打字完全在设备本地完成，无需开启「允许完全访问」。",
-		subjects: [
-			phone(
-				"phone-onboarding-packages",
-				30,
-				1,
-				92,
-				0,
-				"left",
-				"选一个方案包：雾凇、白霜或万象",
-				{
-					x: 16,
-					bottom: 40,
-					height: 52,
-				},
-			),
-			phone("phone-home", 70, 5, 92, 1, "right", "主 App 首页与当前方案包", {
-				x: 50,
-				bottom: 3,
-				height: 92,
-			}),
-		],
-		caption: "开发版界面实拍 · 方案包按需安装，装包后日常离线可用",
-		tinted: false,
+		icon: "swap",
+		title: "输入方式",
+		detail:
+			"26 键：全拼，外加自然码、小鹤、微软、搜狗等 9 种双拼。九宫格：全拼。",
 	},
 	{
-		id: "feel",
-		title: "贴近原生的精致键盘手感。",
-		lead: "暖白与深褐自适应的蜻蜓主题、利落的键帽比例与划动符号提示，兼顾效率与轻快手感。",
-		subjects: [
-			keyboard(
-				31,
-				7,
-				58,
-				1,
-				"left",
-				"浅色外观下的蜻蜓主题 26 键键盘",
-				"light",
-				{
-					x: 30,
-					bottom: 5,
-					height: 50,
-				},
-			),
-			keyboard(
-				69,
-				11,
-				58,
-				0,
-				"right",
-				"深色外观下的蜻蜓主题 26 键键盘",
-				"dark",
-				{
-					x: 72,
-					bottom: 55,
-					height: 40,
-				},
-			),
-		],
-		caption: "开发版 26 键蜻蜓主题实拍 · 浅色与深色外观自适应",
-		tinted: true,
+		icon: "keyboard",
+		title: "键盘",
+		detail:
+			"26 键和九宫格，各记各的设置。主题「蜻蜓」或「经典」，高度五档。iPad 只有 26 键。",
+	},
+	{
+		icon: "swipe",
+		title: "划动符号",
+		detail:
+			"26 个字母键，每个键四个方向可绑符号。7 套预设，也能在 App 里自己编。",
+	},
+	{
+		icon: "wave",
+		title: "按键音与触感",
+		detail: "10 套机械键盘实录采样，四档音量。触感四档。",
+	},
+	{
+		icon: "lock",
+		title: "隐私",
+		detail: "键盘没有网络权限，输入内容不离开本机。",
 	},
 ];
 
-const scenarios = [
+const steps = [
 	{
-		audience: "Markdown 文档写作者",
-		title: "手机上写标题、列表和代码块",
-		description:
-			"内置 Markdown 划动方案：字母键下划直达 # 标题、- 待办、代码块与粗体，上划给半角符号。想改，方案文件是普通的 YAML。",
-		tags: ["已内置", "划动符号"],
-		upcoming: false,
+		shot: "phone-welcome",
+		n: "1",
+		title: "欢迎",
+		detail: "四枚胶囊预告后面的步骤。不想现在配，点「稍后设置」。",
 	},
 	{
-		audience: "嫌 Rime 配置太繁琐的人",
-		title: "不碰配置文件，装好就能打",
-		description:
-			"雾凇、白霜、万象方案包在主 App 里选一个安装即可，全拼与多种双拼随手切换。想深入时，再导入自己的配置。",
-		tags: ["已内置", "方案包"],
-		upcoming: false,
+		shot: "phone-layout",
+		n: "2",
+		title: "选键盘",
+		detail: "九宫格或 26 键，键面跟着变。iPad 跳过这一屏。",
 	},
 	{
-		audience: "习惯双拼与单手九宫格的人",
-		title: "电脑上怎么打，手机上就怎么打",
-		description:
-			"26 键支持自然码、小鹤、微软、搜狗等双拼，组码原样显示；单手时换成 iPhone 九宫格全拼，两种布局各记各的设置。",
-		tags: ["已内置", "双拼 · 九宫格"],
-		upcoming: false,
+		shot: "phone-input",
+		n: "3",
+		title: "输入方式",
+		detail: "打字演示：全拼 8 键，双拼 4 键。只有 26 键才有这一屏。",
 	},
 	{
-		audience: "在手机上远程操作终端的人",
-		title: "给 SSH 与 TUI Agent 的专用键盘",
-		description:
-			"后续推出 Terminal 布局：方向导航键、Tab、常用 Ctrl 组合与 Esc 一排到位，远程改文件、切换 tmux 窗格不必翻页找键。",
-		tags: ["规划中", "Terminal 布局"],
-		upcoming: true,
+		shot: "phone-enable",
+		n: "4",
+		title: "加进系统",
+		detail: "添加蜻蜓和「允许完全访问」在同一次设置里完成。完全访问是可选的。",
 	},
-] as const;
+	{
+		shot: "phone-feel",
+		n: "5",
+		title: "手感与声音",
+		detail: "震感和按键音各四档，点卡片即试，马上生效。",
+	},
+	{
+		shot: "phone-try-typing",
+		n: "6",
+		title: "试打",
+		detail: "切到蜻蜓打一行。在这里打的字不会离开本机。",
+	},
+];
+
+const keycards = [
+	{
+		light: sitePath("/assets/subjects/keyboard-26-light.webp"),
+		dark: sitePath("/assets/subjects/keyboard-26-dark.webp"),
+		caption: "26 键，小鹤双拼",
+	},
+	{
+		light: sitePath("/assets/subjects/keyboard-ninekey-light.webp"),
+		dark: sitePath("/assets/subjects/keyboard-ninekey-dark.webp"),
+		caption: "九宫格，全拼，侧栏分词",
+	},
+];
+
+const ninekeyRows = [
+	{ title: "九宫格布局", value: "顶栏分词 · 侧栏分词" },
+	{ title: "键帽风格", value: "数字优先 · 字母优先" },
+	{ title: "选字母方式", value: "划动 · 长按横条" },
+];
+
+const keyBehaviours = [
+	{ key: "双击空格", does: "句号，再加一个空格" },
+	{ key: "长按空格", does: "移动光标" },
+	{ key: "数字后按标点", does: "标点直接入屏" },
+	{ key: "退格长按", does: "连续删除" },
+	{ key: "退格上划", does: "清空光标前的内容" },
+	{ key: "退格下划", does: "逐步撤回刚删掉的" },
+	{ key: "空格上划、下划", does: "选第 2、第 3 个候选" },
+	{ key: "字母键上划、下划", does: "输入角标上的符号" },
+];
+
+const appearanceRows = [
+	{ title: "键盘主题", value: "蜻蜓 · 经典" },
+	{ title: "键盘高度", value: "最矮、偏矮、标准、偏高、最高" },
+	{ title: "默认语言", value: "中文 · 英文" },
+	{ title: "编码显示", value: "输入框内 · 候选区" },
+];
+
+const structuredData = JSON.stringify({
+	"@context": "https://schema.org",
+	"@type": "MobileApplication",
+	name: siteConfig.brandName,
+	alternateName: siteConfig.brandEnglish,
+	operatingSystem: "iOS",
+	applicationCategory: "UtilitiesApplication",
+	inLanguage: "zh-CN",
+	description: siteConfig.description,
+});
 ---
 
-<BaseLayout
-	title={siteConfig.title}
-	description={siteConfig.description}
-	canonicalPath="/"
->
+<BaseLayout title={siteConfig.title} description={siteConfig.description} canonicalPath="/">
+	<script is:inline type="application/ld+json" set:html={structuredData} slot="head" />
 	<SiteHeader slot="header" currentPath="/" />
 
-	<section class="hero-section" aria-labelledby="hero-heading">
-		<div class="container-editorial">
-			<div class="hero-copy" data-motion="hero-copy">
-				<p class="hero-eyebrow">{siteConfig.platformLabel}</p>
-				<h1 id="hero-heading" class="hero-title">顺手的 Rime，就该如此轻快。</h1>
-				<p class="hero-subtitle">
-					为 iPhone 与 iPad 打造的本地离线中文输入法，支持九宫格与 26 键全拼、双拼。
-				</p>
-				<AppStoreAction />
+	<section class="hero atmosphere" aria-labelledby="hero-heading">
+		<div class="atmosphere__field" aria-hidden="true"></div>
+		<div class="atmosphere__highlight" aria-hidden="true"></div>
+
+		<div class="container hero__inner">
+			<div class="hero__stage">
+				<div class="keycap-grid" aria-hidden="true"></div>
+				<WingMark enter />
 			</div>
 
-			<figure class="hero-figure" data-motion="hero-figure">
-				<div class="showcase-frame">
-					<SubjectScene id="hero" subjects={heroSubjects} />
-				</div>
-				<figcaption class="figure-caption">
-					开发版界面实拍 · 浅色与深色外观随系统自动切换
-				</figcaption>
-			</figure>
+			<h1 class="hero__title" id="hero-heading">
+				<span class="visually-hidden">{siteConfig.brandName}：</span>你好，蜻蜓
+			</h1>
+			<Pill class="hero__pill">{siteConfig.platformLabel}</Pill>
+			<p class="hero__lead">
+				蜻蜓输入法把开源的 Rime 引擎装进了 iOS 键盘。<br />
+				引擎跑在键盘里，键盘不联网。打开就能打字，不用先配置。
+			</p>
+			<AppStoreAction />
+		</div>
+
+		<div class="container hero__figure">
+			<Stage
+				id="hero"
+				arCompact="1600 / 1500"
+				subjects={heroSubjects}
+				label="三台 iPhone：中间是蜻蜓首页的试打，小鹤双拼敲出 qk'tk，候选栏首选「蜻蜓」；左边是首启的输入方式演示，右边是「外观与输入」的键盘预览。"
+			>
+				<Fragment slot="caption">
+					开发版界面。中间是首页的「试打」：小鹤双拼敲 qk'tk，首选就是「蜻蜓」。
+				</Fragment>
+			</Stage>
 		</div>
 	</section>
 
-	{showcases.map((item) => (
-		<section
-			id={item.id}
-			class:list={["showcase-section", item.tinted && "showcase-section--tinted"]}
-			aria-labelledby={`${item.id}-heading`}
-		>
-			<div class="container-editorial">
-				<div class="chapter-header" data-motion="chapter">
-					<h2 id={`${item.id}-heading`} class="chapter-title">{item.title}</h2>
-					<p class="chapter-lead">{item.lead}</p>
-				</div>
-
-				<figure class="showcase-figure">
-					<div class="showcase-frame">
-						<SubjectScene id={item.id} subjects={item.subjects} />
-					</div>
-					<figcaption class="figure-caption">{item.caption}</figcaption>
-				</figure>
+	<section class="section section--tight" aria-labelledby="overview-heading">
+		<div class="container">
+			<div class="section__head" data-motion="chapter">
+				<p class="eyebrow">它是什么</p>
+				<h2 class="section__title" id="overview-heading">装上之后有什么</h2>
 			</div>
-		</section>
-	))}
+			<ul class="rows" data-motion="rise">
+				{
+					overview.map((item) => (
+						<li class="row">
+							<span class="row__icon" aria-hidden="true">
+								<Icon name={item.icon} />
+							</span>
+							<span>
+								<span class="row__title">{item.title}</span>
+								<span class="row__detail">{item.detail}</span>
+							</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
 
-	<section id="scenarios" class="scenarios-section" aria-labelledby="scenarios-heading">
-		<div class="container-editorial">
-			<div class="scenarios-header" data-motion="chapter">
-				<span class="scenario-badge">为谁而做</span>
-				<h2 id="scenarios-heading" class="chapter-title">挑一个像你的场景</h2>
-				<p class="scenarios-note">
-					以下按人群整理的使用场景说明，非用户评价或实测背书。
+	<section id="start" class="section" aria-labelledby="start-heading">
+		<div class="container feature">
+			<div class="feature__head section__head" data-motion="chapter">
+				<p class="eyebrow">方案包</p>
+				<h2 class="section__title" id="start-heading">打开就能打。</h2>
+				<p class="section__lead">
+					万象标准版随 App 自带，第一次打开时自动就位。不用下载，不用联网，也不用碰配置文件。
+				</p>
+				<ul class="points points--section">
+					<li>想换方案，雾凇拼音（约 47 MB）、白霜拼音（约 44 MB）和万象 Pro 在 App 里下载。装过的都留着，来回切不用重装。</li>
+					<li>全拼和 9 种双拼已经预编译好，切换只需几秒，不用等编译。</li>
+					<li>万象 Pro 带辅助码，只用于 26 键。</li>
+					<li>候选排序还能再加一层万象语法模型，391 MB，可选。</li>
+				</ul>
+			</div>
+			<div class="feature__figure" data-motion="rise">
+				<Stage
+					id="packages"
+					ar="1250 / 1000"
+					arCompact="1400 / 1000"
+					label="「方案包」页列着使用中的万象标准版，以及可下载的雾凇拼音、白霜拼音和万象 Pro。前面是「输入方式」选单：全拼与 9 种双拼，小鹤双拼已选中，并写着切换只需几秒。"
+					subjects={[
+						phone("phone-packages", 28, 8, 84, 0, "left", "方案包页面：万象标准版使用中，雾凇、白霜、万象 Pro 可下载"),
+						phone("phone-input-methods", 72, 2, 92, 1, "right", "输入方式选单：全拼与 9 种双拼，小鹤双拼已选中", {
+							compact: { x: 50, bottom: 2, h: 96 },
+						}),
+					]}
+				/>
+			</div>
+		</div>
+	</section>
+
+	<section id="setup" class="section" aria-labelledby="setup-heading">
+		<div class="container">
+			<div class="section__head" data-motion="chapter">
+				<p class="eyebrow">首次打开</p>
+				<h2 class="section__title" id="setup-heading">六屏，配好你的中文键盘。</h2>
+				<p class="section__lead">
+					先选顺手的键盘，再选输入方式，中间只去一趟系统设置。震感和按键音点一下卡片就能试，最后直接打一行字。哪一步都可以稍后再说，首页会接着提醒。
+				</p>
+			</div>
+			<ol class="strip" data-motion="stagger">
+				{
+					steps.map((step) => (
+						<li class="step">
+							<picture class="step__frame">
+								<source
+									srcset={sitePath(`/assets/subjects/${step.shot}-dark.webp`)}
+									media="(prefers-color-scheme: dark)"
+									type="image/webp"
+								/>
+								<img
+									src={sitePath(`/assets/subjects/${step.shot}-light.webp`)}
+									alt=""
+									width={PHONE.width}
+									height={PHONE.height}
+									loading="lazy"
+									decoding="async"
+								/>
+							</picture>
+							<div class="step__meta">
+								<span class="step__n">{step.n}</span>
+								<span class="step__title">{step.title}</span>
+								<p class="step__detail">{step.detail}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section id="keyboard" class="section" aria-labelledby="keyboard-heading">
+		<div class="container">
+			<div class="section__head" data-motion="chapter">
+				<p class="eyebrow">键盘</p>
+				<h2 class="section__title" id="keyboard-heading">26 键，或九宫格。</h2>
+				<p class="section__lead">
+					26 键有全拼和 9 种双拼，双拼码原样显示。九宫格是全拼，有「侧栏分词」和「顶栏分词」两套布局。两种键盘各记各的设置，在「键盘」页一键切换。
 				</p>
 			</div>
 
-			<ul class="scenarios-grid" data-motion="scenario-stagger">
-				{scenarios.map((scenario) => (
-					<li
-						class:list={["scenario-card", scenario.upcoming && "scenario-card--upcoming"]}
-					>
-						<div class="scenario-tags">
-							{scenario.tags.map((tag) => (
-								<span
-									class:list={[
-										"scenario-tag",
-										scenario.upcoming && tag === "规划中" && "scenario-tag--planned",
-									]}
-								>
-									{tag}
-								</span>
-							))}
+			<Stage
+				id="layouts"
+				ar="1600 / 1000"
+				arCompact="1500 / 1000"
+				label="首页试打的两种键盘。左：26 键小鹤双拼，敲 qk'tk，候选栏是蜻蜓、倾听、清廷。右：九宫格全拼，敲 64426，左侧竖排拼音分词，候选栏是你好。"
+				subjects={[
+					phone("phone-try", 34, 3, 92, 0, "left", "26 键键盘，小鹤双拼敲 qk'tk，候选栏首选「蜻蜓」", {
+						compact: { x: 50, bottom: 3, h: 96 },
+					}),
+					phone("phone-try-ninekey", 66, 0, 96, 1, "right", "九宫格键盘，敲 64426，候选栏首选「你好」", {
+						compact: { hide: true },
+					}),
+				]}
+			/>
+
+			<h3 class="subsection-title" data-motion="chapter">26 键照系统键盘的行为做</h3>
+			<dl class="kv" data-motion="rise">
+				{
+					keyBehaviours.map((item) => (
+						<div class="kv__item">
+							<dt>{item.key}</dt>
+							<dd>{item.does}</dd>
 						</div>
-						<p class="scenario-audience">{scenario.audience}</p>
-						<h3 class="scenario-title">{scenario.title}</h3>
-						<p class="scenario-desc">{scenario.description}</p>
+					))
+				}
+			</dl>
+
+			<div class="figure-row">
+				{
+					keycards.map((card) => (
+						<figure class="figure" data-motion="rise">
+							<picture class="card">
+								<source srcset={card.dark} media="(prefers-color-scheme: dark)" type="image/webp" />
+								<img src={card.light} alt="" width={KEYCARD.width} height={KEYCARD.height} loading="lazy" decoding="async" />
+							</picture>
+							<figcaption class="figure-caption">{card.caption}</figcaption>
+						</figure>
+					))
+				}
+			</div>
+
+			<h3 class="subsection-title" data-motion="chapter">两套九宫格布局</h3>
+			<p class="section__lead section__lead--tight">
+				「侧栏分词」左侧是一条竖滑的拼音栏，照微信九宫格的样子。「顶栏分词」在顶栏分词，带「选拼音」键，照 iOS 原生十键。定字母默认从键上划一下，也能换成长按出横条。
+			</p>
+			<Stage
+				id="ninekey-layouts"
+				class="figure--section"
+				ar="1600 / 1000"
+				arCompact="1500 / 1000"
+				label="九宫格的两套布局，都在打 ni hao。左：侧栏分词，拼音分词竖排在左侧。右：顶栏分词，拼音分词横排在顶部，左下角是「选拼音」键。候选栏首选都是「你好」。"
+				subjects={[
+					phone("phone-try-ninekey", 34, 3, 92, 0, "left", "九宫格侧栏分词布局，首选「你好」", {
+						compact: { x: 50, bottom: 3, h: 96 },
+					}),
+					phone("phone-try-ninekey-topbar", 66, 0, 96, 1, "right", "九宫格顶栏分词布局，带「选拼音」键，首选「你好」", {
+						compact: { hide: true },
+					}),
+				]}
+			/>
+		</div>
+	</section>
+
+	<section class="section section--tight" aria-labelledby="appearance-heading">
+		<div class="container feature">
+			<div class="feature__figure" data-motion="rise">
+				<Stage
+					id="appearance"
+					ar="1250 / 1000"
+					arCompact="1400 / 1000"
+					label="「外观与输入」页。前面是 26 键预览，加键盘主题、键盘高度、默认语言和编码显示四行控件。后面的九宫格预览下还有九宫格布局、键帽风格和选字母方式三行。"
+					subjects={[
+						phone("phone-ninekey-settings", 28, 8, 84, 0, "left", "外观与输入：九宫格预览，下方是九宫格布局、键帽风格、选字母方式三行", {
+							compact: { hide: true },
+						}),
+						phone("phone-appearance", 72, 2, 92, 1, "right", "外观与输入：26 键预览，键盘主题、高度、默认语言、编码显示四行控件", {
+							compact: { x: 50, bottom: 2, h: 96 },
+						}),
+					]}
+				/>
+			</div>
+			<div class="feature__head section__head" data-motion="chapter">
+				<p class="eyebrow">外观与输入</p>
+				<h2 class="section__title" id="appearance-heading">边看边调。</h2>
+				<p class="section__lead">
+					「外观与输入」顶部是一块真实键盘预览。改哪项，预览立刻变。
+				</p>
+				<ul class="rows rows--section">
+					{
+						appearanceRows.map((row) => (
+							<li class="row row--kv">
+								<span class="row__title">{row.title}</span>
+								<span class="row__value">{row.value}</span>
+							</li>
+						))
+					}
+				</ul>
+				<p class="note note--section">
+					这些调整作用于全部布局。预览上方的切换只用来对比，不改变正在使用的键盘。
+				</p>
+				<h3 class="subsection-title subsection-title--group">只在九宫格下出现的三行</h3>
+				<ul class="rows">
+					{
+						ninekeyRows.map((row) => (
+							<li class="row row--kv">
+								<span class="row__title">{row.title}</span>
+								<span class="row__value">{row.value}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section id="swipe" class="section" aria-labelledby="swipe-heading">
+		<div class="container feature feature--flip">
+			<div class="feature__figure" data-motion="rise">
+				<Stage
+					id="swipe"
+					ar="1250 / 1000"
+					arCompact="1400 / 1000"
+					label="「划动符号」页。前面是划动方案选单，列出微信输入法、搜狗输入法、百度输入法、讯飞输入法、万象拼音、Terminal 和 Markdown 七套预设。后面是深色的 Terminal 预设预览，键帽角标上是 @、$、tab 这类符号。"
+					subjects={[
+						phone("phone-swipe-terminal", 27, 9, 82, 0, "left", "Terminal 划动预设的键盘预览，角标是 @、$、tab 等终端符号", {
+							theme: "dark",
+							compact: { hide: true },
+						}),
+						phone("phone-swipe-schemes", 73, 2, 92, 1, "right", "划动方案选单：七套内置预设与自定义方案入口", {
+							compact: { x: 50, bottom: 2, h: 96 },
+						}),
+					]}
+				/>
+			</div>
+			<div class="feature__head section__head" data-motion="chapter">
+				<p class="eyebrow">划动符号</p>
+				<h2 class="section__title" id="swipe-heading">每个键，四个方向。</h2>
+				<p class="section__lead">
+					26 个字母键，每个都能往上、下、左、右绑符号。7 套预设一键切换：微信、搜狗、百度、讯飞、万象拼音、Terminal、Markdown。
+				</p>
+				<ul class="points points--section">
+					<li>写 Markdown，下划直接出 <code># </code> 标题、<code>- [ ]</code> 待办和代码块。</li>
+					<li>用终端，下划出 <code>&&</code>、<code>./</code>、<code>/exit</code> 这类高频片段。</li>
+					<li>不用预设也行。在 App 里点选着改，成对符号自动连体，不用碰 YAML；要备份或分享，导出成 YAML。</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section id="feel" class="section" aria-labelledby="feel-heading">
+		<div class="container feature">
+			<div class="feature__head section__head" data-motion="chapter">
+				<p class="eyebrow">手感</p>
+				<h2 class="section__title" id="feel-heading">10 套按键音，四档触感。</h2>
+				<p class="section__lead">
+					按键音是机械键盘的实录采样，默认 Oreo classic，音量四档。触感四档，和声音在同一点触发。
+				</p>
+				<ul class="points points--section">
+					<li>首启就能试：点一下卡片，震感和按键音当场响，档位直接保存。</li>
+					<li>之后在「按键与手势」里随时改。</li>
+				</ul>
+				<p class="note note--section">按键音和触感需要允许完全访问。不开也照常打字。</p>
+			</div>
+			<div class="feature__figure" data-motion="rise">
+				<Stage
+					id="haptics"
+					ar="1250 / 1000"
+					arCompact="1400 / 1000"
+					label="首启第四步「给键盘一点手感」：震感与按键音两张卡片，各四档，下面一行是按键音色 Oreo classic。后面是「按键与手势」页，同样的四档控件。"
+					subjects={[
+						phone("phone-keys", 28, 8, 84, 0, "left", "按键与手势：按键触感反馈与按键音各四档，按键音色 Oreo classic", {
+							compact: { hide: true },
+						}),
+						phone("phone-feel", 72, 2, 92, 1, "right", "首启「给键盘一点手感」：点卡片试震感和按键音", {
+							compact: { x: 50, bottom: 2, h: 96 },
+						}),
+					]}
+				/>
+			</div>
+		</div>
+	</section>
+
+	<section id="privacy" class="section" aria-labelledby="privacy-heading">
+		<div class="container feature feature--flip">
+			<div class="feature__figure" data-motion="rise">
+				<Stage
+					id="settings"
+					ar="1100 / 1000"
+					arCompact="1400 / 1000"
+					label="「设置」页：完全访问一行的状态是已允许，备注按键音、触感、词典学习与统计；输入统计一行的说明是只在本机记录，不上传。"
+					subjects={[
+						phone("phone-settings", 50, 3, 94, 0, "up", "设置页：完全访问、隐私、存储占用、输入统计只在本机记录、不上传", {
+							compact: { x: 50, bottom: 3, h: 96 },
+						}),
+					]}
+				/>
+			</div>
+			<div class="feature__head section__head" data-motion="chapter">
+				<p class="eyebrow">隐私</p>
+				<h2 class="section__title" id="privacy-heading">键盘不联网。</h2>
+				<p class="section__lead">
+					引擎在设备上运行。键盘没有网络权限，你打的字不离开本机。
+				</p>
+				<ul class="points points--section">
+					<li>主 App 只在下载方案包、语法模型和检查更新时联网。</li>
+					<li>
+						不开「允许完全访问」也能完整打字。开启后多出来的是按键触感反馈、按键音、用户词典持久学习和输入统计。
 					</li>
-				))}
-			</ul>
+					<li>输入统计只在本机记录，不上传。</li>
+					<li>方案包是上游的开源方案：雾凇拼音、白霜拼音、万象拼音。App 里有署名和许可。</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="band atmosphere" aria-labelledby="band-heading">
+		<div class="atmosphere__field" aria-hidden="true"></div>
+		<div class="atmosphere__highlight" aria-hidden="true"></div>
+		<div class="container band__inner">
+			<div class="band__stage">
+				<div class="keycap-grid" style="--grid-scale: 0.8;" aria-hidden="true"></div>
+				<WingMark width="150px" />
+			</div>
+			<h2 class="band__title" id="band-heading">你好，蜻蜓。</h2>
+			<p class="band__lead">打开就能打，键盘不联网。</p>
+			<AppStoreAction />
 		</div>
 	</section>
 
 	<SiteFooter slot="footer" />
 </BaseLayout>
+
 
 <script>
 	import { gsap } from "gsap";
@@ -332,92 +577,72 @@ const scenarios = [
 	gsap.registerPlugin(ScrollTrigger);
 
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
+	// Until this runs, CSS shows everything in place; take over from here.
 	document.documentElement.removeAttribute("data-motion-pending");
 
 	if (!reducedMotion) {
-		// Per-subject entrance offset by direction; the front subject trails the back one.
+		// The app's BrandMotion ease-out, cubic-bezier(0.22, 1, 0.36, 1), in GSAP's terms.
+		const EASE = "power4.out";
+		const DURATION = 0.8;
+
+		// ---- Hero: the wing arrives on its own (CSS, 460 ms); the copy follows it in. ----
+		const copy = gsap.utils.toArray<HTMLElement>(".hero__title, .hero__pill, .hero__lead, .hero .cta");
+		gsap.set(copy, { opacity: 0, y: 18 });
+		gsap.to(copy, { opacity: 1, y: 0, duration: DURATION, ease: EASE, stagger: 0.08, delay: 0.34 });
+
+		// Subjects enter from their own side; the back ones lead, the front one trails.
 		const offsetFor = (from: string) =>
-			from === "left" ? { x: -90, y: 24 } : from === "right" ? { x: 90, y: 24 } : { x: 0, y: 70 };
-
-		// ---- Hero: copy staggers in, then the two subjects slide in from opposite sides ----
-		gsap.set("[data-motion=\"hero-copy\"] > *", { opacity: 0, y: 18 });
-		gsap.set("[data-motion=\"hero-figure\"] .showcase-frame", { opacity: 0, y: 34 });
-		gsap.utils.toArray<HTMLElement>("[data-motion=\"hero-figure\"] [data-motion=\"subject\"]").forEach((el) => {
-			gsap.set(el, { ...offsetFor(el.dataset.from ?? "down"), opacity: 0 });
-		});
-
+			from === "left" ? { x: -60, y: 14 } : from === "right" ? { x: 60, y: 14 } : { x: 0, y: 48 };
+		const heroStage = document.querySelector<HTMLElement>(".hero .stage");
+		const heroSubjects = gsap.utils.toArray<HTMLElement>(".hero .stage [data-motion='subject']");
+		if (heroStage) gsap.set(heroStage, { opacity: 0, y: 24 });
+		for (const subject of heroSubjects) {
+			gsap.set(subject, { ...offsetFor(subject.dataset.from ?? "up"), opacity: 0 });
+		}
 		gsap
-			.timeline({ defaults: { ease: "power3.out", duration: 0.7 } })
-			.to("[data-motion=\"hero-copy\"] > *", { opacity: 1, y: 0, stagger: 0.09 }, 0.12)
-			.to("[data-motion=\"hero-figure\"] .showcase-frame", { opacity: 1, y: 0, duration: 0.9 }, 0.3)
-			.to(
-				"[data-motion=\"hero-figure\"] [data-motion=\"subject\"]",
-				{ opacity: 1, x: 0, y: 0, duration: 1.05, ease: "power3.out", stagger: 0.14 },
-				0.42,
-			);
+			.timeline({ defaults: { ease: EASE, duration: 1 } })
+			.to(heroStage, { opacity: 1, y: 0 }, 0.5)
+			.to(heroSubjects, { opacity: 1, x: 0, y: 0, stagger: 0.12 }, 0.62);
 
-		// ---- Chapter headers ----
-		for (const chapter of gsap.utils.toArray<HTMLElement>("[data-motion=\"chapter\"]")) {
-			const parts = gsap.utils.toArray<HTMLElement>(":scope > *", chapter);
-			gsap.set(parts, { opacity: 0, y: 22 });
-			gsap
-				.timeline({
-					scrollTrigger: { trigger: chapter, start: "top 86%", once: true },
-					defaults: { ease: "power3.out", duration: 0.7 },
-				})
-				.to(parts, { opacity: 1, y: 0, stagger: 0.1 }, 0);
+		// ---- Everything below rises once, as it comes into view. ----
+		// A stage inside a `[data-motion='rise']` wrapper moves with the wrapper; one that
+		// sits directly in a section rises on its own.
+		const rise = gsap.utils
+			.toArray<HTMLElement>("[data-motion='chapter'], [data-motion='rise'], .stage")
+			.filter((element) => !element.closest(".hero"))
+			.filter((element) => !element.matches(".stage") || !element.closest("[data-motion='rise']"));
+		for (const element of rise) {
+			gsap.set(element, { opacity: 0, y: 22 });
+			gsap.to(element, {
+				opacity: 1,
+				y: 0,
+				duration: DURATION,
+				ease: EASE,
+				scrollTrigger: { trigger: element, start: "top 88%", once: true },
+			});
 		}
 
-		// ---- Scenario cards ----
-		const cards = gsap.utils.toArray<HTMLElement>("[data-motion=\"scenario-stagger\"] > *");
-		gsap.set(cards, { opacity: 0, y: 26 });
-		gsap.to(cards, {
-			opacity: 1,
-			y: 0,
-			duration: 0.7,
-			ease: "power3.out",
-			stagger: { each: 0.09, from: "start", grid: [2, 2], axis: "x" },
-			scrollTrigger: { trigger: "[data-motion=\"scenario-stagger\"]", start: "top 84%", once: true },
+		gsap.utils.toArray<HTMLElement>("[data-motion='stagger'] > *").forEach((element, index) => {
+			gsap.set(element, { opacity: 0, y: 18 });
+			gsap.to(element, {
+				opacity: 1,
+				y: 0,
+				duration: 0.7,
+				ease: EASE,
+				delay: (index % 6) * 0.06,
+				scrollTrigger: { trigger: element.parentElement, start: "top 86%", once: true },
+			});
 		});
 
-		// ---- Showcase scenes: subjects enter from their own side, scrubbed by scroll ----
-		for (const scene of gsap.utils.toArray<HTMLElement>(".showcase-figure [data-motion=\"subject-scene\"]")) {
-			const frame = scene.closest<HTMLElement>(".showcase-frame");
-			const subjects = gsap.utils.toArray<HTMLElement>("[data-motion=\"subject\"]", scene);
-			if (!frame) continue;
-
-			gsap.set(frame, { opacity: 0, y: 44 });
-			subjects.forEach((el, i) => {
-				const base = offsetFor(el.dataset.from ?? "down");
-				// back subject travels a little further so it reads as deeper in the scene
-				const depth = i === 0 ? 1.25 : 1;
-				gsap.set(el, { x: base.x * depth, y: base.y * depth, opacity: 0 });
-			});
-
-			gsap
-				.timeline({
-					scrollTrigger: { trigger: frame, start: "top 82%", once: true },
-					defaults: { ease: "power3.out" },
-				})
-				.to(frame, { opacity: 1, y: 0, duration: 0.85 }, 0)
-				.to(
-					subjects,
-					{ x: 0, y: 0, opacity: 1, duration: 1.1, stagger: { each: 0.16, from: "end" } },
-					0.08,
-				);
-
-			// Gentle depth drift after the entrance: front subject floats a touch faster than the back one.
-			subjects.forEach((el, i) => {
-				gsap.to(el, {
-					y: i === 0 ? -26 : -14,
+		// ---- Depth: on the way past a stage, the front subject drifts a little more. ----
+		for (const stage of gsap.utils.toArray<HTMLElement>(".stage")) {
+			const subjects = stage.querySelectorAll<HTMLElement>("[data-motion='subject']");
+			if (stage.closest(".hero") || subjects.length < 2) continue;
+			subjects.forEach((subject, index) => {
+				gsap.to(subject, {
+					y: index === subjects.length - 1 ? -14 : -8,
 					ease: "none",
-					scrollTrigger: {
-						trigger: frame,
-						start: "top bottom",
-						end: "bottom top",
-						scrub: 0.8,
-					},
+					scrollTrigger: { trigger: stage, start: "top bottom", end: "bottom top", scrub: 0.8 },
 				});
 			});
 		}
