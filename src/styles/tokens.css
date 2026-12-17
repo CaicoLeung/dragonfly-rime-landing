@@ -1,9 +1,9 @@
 /*
- * Dragonfly semantic design tokens.
- * Structured with Apple HIG semantic roles (dickwu/apple-design-skill)
- * and grounded in Dragonfly's warm porcelain / espresso / vermilion palette.
+ * Dragonfly UI V2 semantic design tokens.
+ * Synced value-for-value with Dragonfly iOS App (design/redesign/tokens.json
+ * and app/Sources/DesignSystem/Tokens/ColorPalette.swift).
  *
- * Verified with scripts/contrast.mjs >= 4.5:1 in both light and dark modes.
+ * Contrast verified >= 4.5:1 for all text pairs in both light and dark modes.
  */
 
 :root {
@@ -11,17 +11,18 @@
 
 	/* Semantic surfaces */
 	--bg: #fffbfb;
-	--bg-2: #faf2f0;
-	--bg-grouped: #faf2f0;
+	--bg-2: #faf1ef;
+	--bg-grouped: #faf1ef;
 	--bg-cell: #ffffff;
-	--bg-elevated: #faf2f0;
+	--bg-elevated: #faf1ef;
 
 	/* Semantic text & borders */
-	--label: #231815;
-	--label-2: #5c4640;
-	--label-3: rgba(92, 70, 64, 0.56);
-	--placeholder: #5c4640;
-	--separator: rgba(101, 78, 72, 0.22);
+	--label: #271c19;
+	--label-2: #654e48;
+	--label-3: rgba(101, 78, 72, 0.56);
+	--placeholder: #654e48;
+	--separator: #e7d4cf;
+	--outline-subtle: #e7d4cf;
 	--outline-control: #a47870;
 
 	/* Semantic fills & brand accents */
@@ -29,34 +30,61 @@
 	--fill-2: rgba(164, 52, 43, 0.08);
 	--accent: #a4342b;
 	--accent-fill: #a4342b;
-	--accent-text: #9e2f26;
+	--accent-text: #a4342b;
+	--accent-pressed: #8c2a24;
+	--accent-wash: #fbe8e4;
 	--cta-bg: #a4342b;
-	--cta-bg-hover: #8f2b23;
-	--cta-bg-active: #7d241d;
+	--cta-bg-hover: #8c2a24;
+	--cta-bg-active: #7a231e;
 	--cta-fg: #ffffff;
 	--badge-bg: #fbe8e4;
-	--badge-fg: #9e2f26;
+	--badge-fg: #a4342b;
+	--success: #296246;
+	--warning: #785120;
 
-	/* Floating navigation chrome (Liquid Glass approximation — nav layer only) */
+	/* V2 Page-level warm light field & keycap grid atmosphere (HomeAtmosphere.swift) */
+	--home-top: #fdece8;
+	--home-mid: #fce7e3;
+	--hero-edge: #fbe6e6;
+	--hero-light: #f5b19d;
+	--hero-light-opacity: 0.24;
+	--home-keycap-top: rgba(255, 255, 255, 0.44);
+	--home-keycap-bottom: rgba(255, 255, 255, 0.06);
+	--home-keycap-stroke: rgba(255, 255, 255, 0.52);
+	--home-keycap-shadow: rgba(164, 52, 43, 0.045);
+	--home-keycap-hot-top: rgba(246, 190, 178, 0.52);
+	--home-keycap-hot-bottom: rgba(246, 190, 178, 0.09);
+	--home-wing-shadow: rgba(164, 52, 43, 0.3);
+
+	/* V2 Stepped tactile ramp (used in feel / level accents) */
+	--step-1: #f3e7e4;
+	--step-2: #edcec6;
+	--step-3: #de9e8f;
+	--step-4: #b8574a;
+	--step-5: #a4342b;
+
+	/* Floating translucent navigation chrome (Liquid Glass — nav layer only) */
 	--glass-bg: rgba(255, 251, 251, 0.78);
-	--glass-border: rgba(101, 78, 72, 0.14);
+	--glass-border: rgba(231, 212, 207, 0.78);
 	--glass-highlight: rgba(255, 255, 255, 0.85);
 
-	/* Painted subject-scene backdrop (replaces baked-in image gradient) */
-	--scene-bg-top: #fff7f5;
-	--scene-bg-bottom: #f7e3e1;
+	/* Painted subject-scene stage backdrop */
+	--scene-bg-top: #fdece8;
+	--scene-bg-mid: #fce7e3;
+	--scene-bg-bottom: #f8e5e1;
 	--scene-glow-top: #fffdfa;
-	--scene-glow-bottom: #f3d3d0;
-	--scene-wing-opacity: 0.16;
-	--scene-shadow-contact: rgba(92, 30, 24, 0.16);
-	--scene-shadow-ambient: rgba(92, 30, 24, 0.14);
-	--scene-shadow-contact-front: rgba(92, 30, 24, 0.24);
-	--scene-shadow-ambient-front: rgba(92, 30, 24, 0.2);
+	--scene-glow-bottom: #f5b19d;
+	--scene-wing-opacity: 0.14;
+	--scene-shadow-contact: rgba(92, 30, 24, 0.14);
+	--scene-shadow-ambient: rgba(92, 30, 24, 0.12);
+	--scene-shadow-contact-front: rgba(92, 30, 24, 0.22);
+	--scene-shadow-ambient-front: rgba(92, 30, 24, 0.18);
 
-	/* Radii & spacing scale (Apple HIG / tokens.md) */
+	/* V2 Radii & spacing scale (tokens.json layoutPt) */
 	--radius-sm: 10px;
 	--radius-md: 14px;
-	--radius-lg: 22px;
+	--radius-group: 16px;
+	--radius-lg: 24px;
 	--radius-xl: 28px;
 	--radius-pill: 999px;
 	--space-1: 0.25rem;
@@ -68,59 +96,87 @@
 	--space-8: 2rem;
 	--space-12: 3rem;
 
-	/* System typography stack (no external or embedded SF font files) */
+	/* System typography stack */
 	--font:
 		-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
 		"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei",
 		sans-serif;
 	--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-	/* Motion (short, restrained, interruptible) */
-	--ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
-	--dur-base: 0.36s;
-	--dur-fast: 0.15s;
+	/* V2 BrandMotion curves & durations (tokens.json motion) */
+	--ease-v2: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+	--dur-entry: 0.46s;
+	--dur-base: 0.32s;
+	--dur-fast: 0.14s;
+	--dur-press: 0.09s;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
-		--bg: #14100f;
-		--bg-2: #181312;
-		--bg-grouped: #181312;
+		--bg: #181312;
+		--bg-2: #211917;
+		--bg-grouped: #1f1715;
 		--bg-cell: #231b19;
-		--bg-elevated: #2b211e;
+		--bg-elevated: #302420;
 
 		--label: #fff4ef;
 		--label-2: #cfb8af;
-		--label-3: rgba(207, 184, 175, 0.52);
+		--label-3: rgba(207, 184, 175, 0.56);
 		--placeholder: #cfb8af;
-		--separator: rgba(255, 224, 214, 0.15);
+		--separator: #493632;
+		--outline-subtle: #493632;
 		--outline-control: #a5776c;
 
-		--fill: rgba(255, 164, 142, 0.2);
-		--fill-2: rgba(255, 164, 142, 0.14);
+		--fill: rgba(255, 164, 142, 0.18);
+		--fill-2: rgba(255, 164, 142, 0.1);
 		--accent: #ffa48e;
-		--accent-fill: #b83b30;
+		--accent-fill: #ffa48e;
 		--accent-text: #ffa48e;
+		--accent-pressed: #ffbeac;
+		--accent-wash: #4a2b24;
 		--cta-bg: #ffa48e;
-		--cta-bg-hover: #ffb6a3;
+		--cta-bg-hover: #ffbeac;
 		--cta-bg-active: #f29078;
 		--cta-fg: #2c1511;
-		--badge-bg: #382420;
+		--badge-bg: #4a2b24;
 		--badge-fg: #ffa48e;
+		--success: #a1d6b6;
+		--warning: #f2cd92;
+
+		--home-top: #281b18;
+		--home-mid: #221715;
+		--hero-edge: #261e1c;
+		--hero-light: #a84334;
+		--hero-light-opacity: 0.28;
+		--home-keycap-top: rgba(255, 244, 239, 0.04);
+		--home-keycap-bottom: rgba(255, 244, 239, 0.006);
+		--home-keycap-stroke: rgba(255, 244, 239, 0.06);
+		--home-keycap-shadow: rgba(0, 0, 0, 0.24);
+		--home-keycap-hot-top: rgba(255, 164, 142, 0.12);
+		--home-keycap-hot-bottom: rgba(255, 164, 142, 0.018);
+		--home-wing-shadow: rgba(0, 0, 0, 0.62);
+
+		--step-1: #3a231e;
+		--step-2: #5a2e26;
+		--step-3: #8a3a2e;
+		--step-4: #b5403a;
+		--step-5: #ffa48e;
 
 		--glass-bg: rgba(24, 19, 18, 0.78);
-		--glass-border: rgba(255, 224, 214, 0.12);
+		--glass-border: rgba(73, 54, 50, 0.72);
 		--glass-highlight: rgba(255, 232, 224, 0.08);
 
-		--scene-bg-top: #1c1513;
-		--scene-bg-bottom: #2a1a16;
-		--scene-glow-top: #362019;
-		--scene-glow-bottom: #4a221a;
-		--scene-wing-opacity: 0.2;
-		--scene-shadow-contact: rgba(0, 0, 0, 0.5);
-		--scene-shadow-ambient: rgba(0, 0, 0, 0.45);
-		--scene-shadow-contact-front: rgba(0, 0, 0, 0.62);
-		--scene-shadow-ambient-front: rgba(0, 0, 0, 0.55);
+		--scene-bg-top: #281b18;
+		--scene-bg-mid: #221715;
+		--scene-bg-bottom: #1c1412;
+		--scene-glow-top: #3a211b;
+		--scene-glow-bottom: #53261d;
+		--scene-wing-opacity: 0.18;
+		--scene-shadow-contact: rgba(0, 0, 0, 0.52);
+		--scene-shadow-ambient: rgba(0, 0, 0, 0.44);
+		--scene-shadow-contact-front: rgba(0, 0, 0, 0.64);
+		--scene-shadow-ambient-front: rgba(0, 0, 0, 0.54);
 	}
 }
 
@@ -137,7 +193,8 @@
 	:root:not([data-theme="dark"]) {
 		--label: #000000;
 		--label-2: #3a2924;
-		--separator: rgba(58, 41, 36, 0.55);
+		--separator: #8c6a62;
+		--outline-subtle: #8c6a62;
 		--accent-text: #7e2018;
 		--cta-bg: #85221a;
 	}
@@ -147,7 +204,8 @@
 	:root:not([data-theme="light"]) {
 		--label: #ffffff;
 		--label-2: #f0dfd8;
-		--separator: rgba(240, 223, 216, 0.45);
+		--separator: #9e7d74;
+		--outline-subtle: #9e7d74;
 		--accent-text: #ffc2b2;
 		--cta-bg: #ffbaa8;
 		--cta-fg: #1b0b08;

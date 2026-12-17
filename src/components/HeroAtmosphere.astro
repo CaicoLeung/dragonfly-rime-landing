@@ -1,0 +1,48 @@
+---
+import { sitePath } from "@/sitePath";
+
+/**
+ * Page-level warm light field + gradient keycap grid atmosphere.
+ * Mirrors Dragonfly iOS App V2 `HomeAtmosphere.swift`:
+ * 1. Warm vertical gradient (homeTop -> homeMid -> canvas)
+ * 2. Official light-field texture gently faded downward
+ * 3. 9×6 gradient keycap grid with central elliptical spotlight mask & warm blush keycaps
+ * 4. Top-left (30%, 18%) warm radial highlight
+ */
+const cols = 9;
+const rows = 6;
+const total = cols * rows;
+// Indices flanking the central hero brand stage (echoing HomeAtmosphereMetrics.hotKeyIndices)
+const hotIndices = new Set([11, 15, 29, 34]);
+const cells = Array.from({ length: total }, (_, i) => hotIndices.has(i));
+---
+
+<div class="hero-atmosphere" aria-hidden="true">
+	<div class="hero-atmosphere__backdrop"></div>
+
+	<picture class="hero-atmosphere__light-field">
+		<source
+			srcset={sitePath("/assets/brand/light-field-dark.webp")}
+			media="(prefers-color-scheme: dark)"
+			type="image/webp"
+		/>
+		<img
+			src={sitePath("/assets/brand/light-field-light.webp")}
+			alt=""
+			width="760"
+			height="440"
+			loading="eager"
+			decoding="async"
+		/>
+	</picture>
+
+	<div class="hero-atmosphere__grid-wrap" data-motion="hero-grid">
+		<div class="hero-atmosphere__grid">
+			{cells.map((isHot) => (
+				<span class:list={["hero-keycap", isHot && "hero-keycap--hot"]} />
+			))}
+		</div>
+	</div>
+
+	<div class="hero-atmosphere__highlight"></div>
+</div>

@@ -1,4 +1,5 @@
 ---
+import WingMark from "@/components/WingMark.astro";
 import { siteConfig } from "@/config/site";
 import { sitePath } from "@/sitePath";
 
@@ -8,43 +9,20 @@ interface Props {
 
 const { currentPath = "/" } = Astro.props;
 const isHome = currentPath === "/";
+const anchor = (hash: string) => (isHome ? hash : sitePath(`/${hash}`));
+
 const navItems = [
-	{
-		label: "特性",
-		href: isHome ? "#layouts" : sitePath("/#layouts"),
-		active: false,
-	},
-	{
-		label: "隐私",
-		href: sitePath("/privacy-policy/"),
-		active: currentPath === "/privacy-policy/",
-	},
-	{
-		label: "条款",
-		href: sitePath("/terms-of-service/"),
-		active: currentPath === "/terms-of-service/",
-	},
+	{ label: "词库", href: anchor("#packages"), active: false },
+	{ label: "布局", href: anchor("#layouts"), active: false },
+	{ label: "手感", href: anchor("#feel"), active: false },
+	{ label: "划动", href: anchor("#swipe"), active: false },
 ];
 ---
 
 <header class="site-header">
 	<div class="container-editorial site-header-inner">
 		<a class="brand-link" href={sitePath("/")} aria-label={`${siteConfig.brandName} 首页`}>
-			<picture class="brand-wing" aria-hidden="true">
-				<source
-					srcset={sitePath("/assets/brand/wing-dark.webp")}
-					media="(prefers-color-scheme: dark)"
-					type="image/webp"
-				/>
-				<img
-					src={sitePath("/assets/brand/wing-light.webp")}
-					alt=""
-					width="540"
-					height="273"
-					loading="eager"
-					decoding="sync"
-				/>
-			</picture>
+			<WingMark class="brand-wing" eager sync />
 			<span>{siteConfig.brandName}</span>
 		</a>
 

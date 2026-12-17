@@ -1,13 +1,41 @@
 ---
-import { hasLiveAppStoreUrl, siteConfig } from "@/config/site";
+import {
+	hasLiveAppStoreUrl,
+	hasLiveTestFlightUrl,
+	siteConfig,
+} from "@/config/site";
 ---
 
 <div class="cta-group">
 	{hasLiveAppStoreUrl ? (
+		<a
+			class="cta-button"
+			href={siteConfig.appStoreUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<svg
+				width="18"
+				height="18"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M12 3v12" />
+				<path d="m7 10 5 5 5-5" />
+				<path d="M5 21h14" />
+			</svg>
+			<span>{siteConfig.appStoreReadyLabel}</span>
+		</a>
+	) : hasLiveTestFlightUrl ? (
 		<>
 			<a
 				class="cta-button"
-				href={siteConfig.appStoreUrl}
+				href={siteConfig.testFlightUrl}
 				target="_blank"
 				rel="noopener noreferrer"
 			>
@@ -26,30 +54,27 @@ import { hasLiveAppStoreUrl, siteConfig } from "@/config/site";
 					<path d="m7 10 5 5 5-5" />
 					<path d="M5 21h14" />
 				</svg>
-				<span>{siteConfig.appStoreReadyLabel}</span>
+				<span>{siteConfig.testFlightReadyLabel}</span>
 			</a>
-			<p class="cta-note">支持 iPhone 与 iPad</p>
+			<p class="cta-note">{siteConfig.testFlightNote}</p>
 		</>
 	) : (
-		<>
-			<span class="cta-button cta-button--pending" role="status" aria-live="polite">
-				<svg
-					width="18"
-					height="18"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<rect x="5" y="2" width="14" height="20" rx="3" />
-					<path d="M12 18h.01" />
-				</svg>
-				<span>{siteConfig.appStorePendingLabel}</span>
-			</span>
-			<p class="cta-note">{siteConfig.appStorePendingNote}</p>
-		</>
+		<span class="cta-button cta-button--pending" role="status" aria-live="polite">
+			<svg
+				width="18"
+				height="18"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<rect x="5" y="2" width="14" height="20" rx="3" />
+				<path d="M12 18h.01" />
+			</svg>
+			<span>{siteConfig.appStorePendingLabel}</span>
+		</span>
 	)}
 </div>

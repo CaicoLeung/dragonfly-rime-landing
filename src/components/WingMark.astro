@@ -1,0 +1,27 @@
+---
+import { sitePath } from "@/sitePath";
+
+interface Props {
+	class?: string;
+	eager?: boolean;
+	sync?: boolean;
+}
+
+const { class: className = "", eager = true, sync = false } = Astro.props;
+---
+
+<picture class={className} aria-hidden="true">
+	<source
+		srcset={sitePath("/assets/brand/wing-dark.webp")}
+		media="(prefers-color-scheme: dark)"
+		type="image/webp"
+	/>
+	<img
+		src={sitePath("/assets/brand/wing-light.webp")}
+		alt=""
+		width="540"
+		height="273"
+		loading={eager ? "eager" : "lazy"}
+		decoding={sync ? "sync" : "async"}
+	/>
+</picture>

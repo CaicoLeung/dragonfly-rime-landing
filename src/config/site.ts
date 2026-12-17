@@ -1,19 +1,21 @@
 /**
  * Dragonfly landing site configuration.
  *
- * Placeholder fields to update before App Store launch:
- * - `appStoreUrl`: Set to the live `https://apps.apple.com/...` product URL once published.
- *   While empty (`""`), the site renders a non-interactive "App Store 即将上线" state
- *   with no fake links, dates, or subscription traps.
- * - `supportUrl`: Optional public support or feedback URL once available (`""` hides link).
+ * Update before App Store launch:
+ * - `appStoreUrl`: Set to the live `https://apps.apple.com/...` URL once published.
+ *   Takes priority over `testFlightUrl`.
+ * - `testFlightUrl`: Public TestFlight join URL shown before App Store launch.
+ *   When both `appStoreUrl` and `testFlightUrl` are empty (`""`), the site renders
+ *   a non-interactive "App Store 即将上线" pill.
+ * - `supportUrl`: Optional public support or feedback URL (`""` hides the footer link).
  */
 export const siteConfig = {
 	brandName: "蜻蜓输入法",
 	brandEnglish: "Dragonfly",
 	title: "蜻蜓输入法 — 顺手的 iPhone 与 iPad 本地离线 Rime 中文输入法",
 	description:
-		"为 iPhone 与 iPad 打造的本地离线 Rime 中文输入法，支持九宫格与 26 键全拼、双拼，装好方案包即可离线顺畅输入。",
-	platformLabel: "iPhone 与 iPad 中文输入法",
+		"内置万象标准版词库的 iPhone 与 iPad 本地离线 Rime 中文输入法，支持九宫格、26 键全拼与 9 种双拼、10 款轴体按键音及 7 套划动符号预设。",
+	statusLabel: "iPhone 与 iPad · 本地离线 Rime",
 
 	/**
 	 * PLACEHOLDER: Replace with real App Store URL when live.
@@ -22,7 +24,11 @@ export const siteConfig = {
 	appStoreUrl: "",
 	appStoreReadyLabel: "前往 App Store 获取",
 	appStorePendingLabel: "App Store 即将上线",
-	appStorePendingNote: "支持 iPhone 与 iPad · 敬请期待",
+
+	/** Public TestFlight beta invite link shown while App Store release is pending. */
+	testFlightUrl: "https://testflight.apple.com/join/P8RJbdAt",
+	testFlightReadyLabel: "加入 TestFlight 公测",
+	testFlightNote: "通过 Apple TestFlight 体验 · 正式版即将上架 App Store",
 
 	/**
 	 * PLACEHOLDER: Optional public support URL once available.
@@ -31,3 +37,4 @@ export const siteConfig = {
 } as const;
 
 export const hasLiveAppStoreUrl = siteConfig.appStoreUrl.trim().length > 0;
+export const hasLiveTestFlightUrl = siteConfig.testFlightUrl.trim().length > 0;
