@@ -1,5 +1,5 @@
 ---
-import { sitePath } from "@/sitePath";
+import { getLightFieldMedia } from "@/media";
 
 /**
  * Page-level warm light field + gradient keycap grid atmosphere.
@@ -15,6 +15,7 @@ const total = cols * rows;
 // Indices flanking the central hero brand stage (echoing HomeAtmosphereMetrics.hotKeyIndices)
 const hotIndices = new Set([11, 15, 29, 34]);
 const cells = Array.from({ length: total }, (_, i) => hotIndices.has(i));
+const lightField = await getLightFieldMedia();
 ---
 
 <div class="hero-atmosphere" aria-hidden="true">
@@ -22,15 +23,15 @@ const cells = Array.from({ length: total }, (_, i) => hotIndices.has(i));
 
 	<picture class="hero-atmosphere__light-field">
 		<source
-			srcset={sitePath("/assets/brand/light-field-dark.webp")}
+			srcset={lightField.darkWebp.src}
 			media="(prefers-color-scheme: dark)"
 			type="image/webp"
 		/>
 		<img
-			src={sitePath("/assets/brand/light-field-light.webp")}
+			src={lightField.lightWebp.src}
 			alt=""
-			width="760"
-			height="440"
+			width={lightField.width}
+			height={lightField.height}
 			loading="eager"
 			decoding="async"
 		/>

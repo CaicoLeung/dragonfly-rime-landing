@@ -1,0 +1,325 @@
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import lightFieldDark from "./assets/brand/light-field-dark.webp";
+import lightFieldLight from "./assets/brand/light-field-light.webp";
+import wingDark from "./assets/brand/wing-dark.webp";
+import wingLight from "./assets/brand/wing-light.webp";
+import keyboard26Dark from "./assets/subjects/keyboard-26-dark.webp";
+import keyboard26Light from "./assets/subjects/keyboard-26-light.webp";
+import keyboardNinekeyDark from "./assets/subjects/keyboard-ninekey-dark.webp";
+import keyboardNinekeyLight from "./assets/subjects/keyboard-ninekey-light.webp";
+import phoneAppearanceDark from "./assets/subjects/phone-appearance-dark.webp";
+import phoneAppearanceLight from "./assets/subjects/phone-appearance-light.webp";
+import phoneFeelDark from "./assets/subjects/phone-feel-dark.webp";
+import phoneFeelLight from "./assets/subjects/phone-feel-light.webp";
+import phoneHomeDark from "./assets/subjects/phone-home-dark.webp";
+import phoneHomeLight from "./assets/subjects/phone-home-light.webp";
+import phoneKeyboardTabDark from "./assets/subjects/phone-keyboard-tab-dark.webp";
+import phoneKeyboardTabLight from "./assets/subjects/phone-keyboard-tab-light.webp";
+import phonePackagesDark from "./assets/subjects/phone-packages-dark.webp";
+import phonePackagesLight from "./assets/subjects/phone-packages-light.webp";
+import phoneSwipeMarkdownDark from "./assets/subjects/phone-swipe-markdown-dark.webp";
+import phoneSwipeMarkdownLight from "./assets/subjects/phone-swipe-markdown-light.webp";
+import phoneSwipePickerDark from "./assets/subjects/phone-swipe-picker-dark.webp";
+import phoneSwipePickerLight from "./assets/subjects/phone-swipe-picker-light.webp";
+
+export type SubjectName =
+	| "phone-home"
+	| "keyboard-26"
+	| "phone-packages"
+	| "phone-keyboard-tab"
+	| "keyboard-ninekey"
+	| "phone-appearance"
+	| "phone-feel"
+	| "phone-swipe-markdown"
+	| "phone-swipe-picker";
+
+export type SceneVariant = "wide" | "portrait" | "duo";
+
+export interface Subject {
+	/** Subject asset stem under `src/assets/subjects/`, without `-light`/`-dark` and extension. */
+	name: SubjectName;
+	/** Horizontal position of the subject's centre, as a percentage of the scene width. */
+	x: number;
+	/** Vertical offset from the scene's bottom edge, as a percentage of the scene height. */
+	bottom: number;
+	/** Rendered height as a percentage of the scene height. */
+	height: number;
+	/** Stacking order; higher sits in front. */
+	z: number;
+	/** Entrance direction on scroll. */
+	from: "left" | "right" | "down";
+	/** Alt text describing the product screen. */
+	alt: string;
+	width: number;
+	heightPx: number;
+	/** Pin the light/dark asset regardless of the visitor's theme, for side-by-side showcases. */
+	theme?: "light" | "dark";
+	/** Compact (phone-width) overrides. Omitted fields fall back to the desktop value. */
+	compact?: Partial<Pick<Subject, "x" | "bottom" | "height">>;
+	/** Load eagerly (above the fold). */
+	priority?: boolean;
+}
+
+export interface PreloadImage {
+	href?: string;
+	imagesrcset?: string;
+	imagesizes?: string;
+	type?: string;
+	media?: string;
+	fetchpriority?: "high" | "low" | "auto";
+}
+
+export interface SubjectMedia {
+	lightAvifSrcSet: string;
+	darkAvifSrcSet: string;
+	lightWebpSrc: string;
+	lightWebpSrcSet: string;
+	darkWebpSrc: string;
+	darkWebpSrcSet: string;
+}
+
+/** Scene canvas aspect ratios; must match `.subject-scene*` in global.css. */
+export const SCENE_AR: Record<
+	SceneVariant,
+	{ desktop: number; compact: number }
+> = {
+	wide: { desktop: 1600 / 1020, compact: 1600 / 1260 },
+	portrait: { desktop: 1080 / 1180, compact: 1080 / 1240 },
+	duo: { desktop: 1600 / 740, compact: 1600 / 1080 },
+};
+
+const AVIF_QUALITY = 65;
+const WEBP_QUALITY = 82;
+const LIGHT_FIELD_WEBP_QUALITY = 80;
+const PHONE_WIDTHS = [420, 600, 860];
+const KEYBOARD_WIDTHS = [500, 1000, 1220];
+const WING_WIDTH = 320;
+const WING_HEIGHT = 162;
+const LIGHT_FIELD_WIDTH = 760;
+const LIGHT_FIELD_HEIGHT = 440;
+
+const SUBJECT_ASSETS: Record<
+	SubjectName,
+	{ light: ImageMetadata; dark: ImageMetadata }
+> = {
+	"phone-home": { light: phoneHomeLight, dark: phoneHomeDark },
+	"keyboard-26": { light: keyboard26Light, dark: keyboard26Dark },
+	"phone-packages": { light: phonePackagesLight, dark: phonePackagesDark },
+	"phone-keyboard-tab": {
+		light: phoneKeyboardTabLight,
+		dark: phoneKeyboardTabDark,
+	},
+	"keyboard-ninekey": {
+		light: keyboardNinekeyLight,
+		dark: keyboardNinekeyDark,
+	},
+	"phone-appearance": {
+		light: phoneAppearanceLight,
+		dark: phoneAppearanceDark,
+	},
+	"phone-feel": { light: phoneFeelLight, dark: phoneFeelDark },
+	"phone-swipe-markdown": {
+		light: phoneSwipeMarkdownLight,
+		dark: phoneSwipeMarkdownDark,
+	},
+	"phone-swipe-picker": {
+		light: phoneSwipePickerLight,
+		dark: phoneSwipePickerDark,
+	},
+};
+
+/** Compute the responsive `sizes` attribute matching `.subject-scene` CSS geometry. */
+export function computeSubjectSizes(s: Subject, variant: SceneVariant): string {
+	const arSpec = SCENE_AR[variant];
+	const ar = s.width / s.heightPx;
+	const ch = s.compact?.height ?? s.height;
+	const compactVw = Math.ceil((92 * (ch / 100) * ar) / arSpec.compact);
+	const desktopRatio = ((s.height / 100) * ar) / arSpec.desktop;
+	const midVw = Math.ceil(92 * desktopRatio);
+	if (variant === "portrait") {
+		const desktopPx = Math.ceil(472 * desktopRatio);
+		return `(max-width: 759px) ${compactVw}vw, (max-width: 879px) ${midVw}vw, ${desktopPx}px`;
+	}
+	const desktopPx = Math.ceil(1024 * desktopRatio);
+	return `(max-width: 759px) ${compactVw}vw, (max-width: 1104px) ${midVw}vw, ${desktopPx}px`;
+}
+
+/** Resolve optimized AVIF and WebP variants for the shared adaptive wing mark. */
+export async function getWingMedia() {
+	const [lightAvif, lightWebp, darkAvif, darkWebp] = await Promise.all([
+		getImage({
+			src: wingLight,
+			width: WING_WIDTH,
+			format: "avif",
+			quality: AVIF_QUALITY,
+		}),
+		getImage({
+			src: wingLight,
+			width: WING_WIDTH,
+			format: "webp",
+			quality: WEBP_QUALITY,
+		}),
+		getImage({
+			src: wingDark,
+			width: WING_WIDTH,
+			format: "avif",
+			quality: AVIF_QUALITY,
+		}),
+		getImage({
+			src: wingDark,
+			width: WING_WIDTH,
+			format: "webp",
+			quality: WEBP_QUALITY,
+		}),
+	]);
+
+	return {
+		lightAvif,
+		lightWebp,
+		darkAvif,
+		darkWebp,
+		width: WING_WIDTH,
+		height: WING_HEIGHT,
+	};
+}
+
+/** Resolve content-hashed WebP light-field textures for Hero and SubjectScene backdrops. */
+export async function getLightFieldMedia() {
+	const [lightWebp, darkWebp] = await Promise.all([
+		getImage({
+			src: lightFieldLight,
+			width: LIGHT_FIELD_WIDTH,
+			format: "webp",
+			quality: LIGHT_FIELD_WEBP_QUALITY,
+		}),
+		getImage({
+			src: lightFieldDark,
+			width: LIGHT_FIELD_WIDTH,
+			format: "webp",
+			quality: LIGHT_FIELD_WEBP_QUALITY,
+		}),
+	]);
+
+	return {
+		lightWebp,
+		darkWebp,
+		width: LIGHT_FIELD_WIDTH,
+		height: LIGHT_FIELD_HEIGHT,
+	};
+}
+
+/** Resolve responsive AVIF and WebP srcsets for a light/dark subject pair. */
+export async function getSubjectMedia(
+	name: SubjectName,
+): Promise<SubjectMedia> {
+	const { light, dark } = SUBJECT_ASSETS[name];
+	const widths = light.width < light.height ? PHONE_WIDTHS : KEYBOARD_WIDTHS;
+	const maxWidth = widths[widths.length - 1];
+
+	const [lightAvif, darkAvif, lightWebp, darkWebp] = await Promise.all([
+		getImage({
+			src: light,
+			widths,
+			format: "avif",
+			quality: AVIF_QUALITY,
+		}),
+		getImage({
+			src: dark,
+			widths,
+			format: "avif",
+			quality: AVIF_QUALITY,
+		}),
+		getImage({
+			src: light,
+			width: maxWidth,
+			widths,
+			format: "webp",
+			quality: WEBP_QUALITY,
+		}),
+		getImage({
+			src: dark,
+			width: maxWidth,
+			widths,
+			format: "webp",
+			quality: WEBP_QUALITY,
+		}),
+	]);
+
+	return {
+		lightAvifSrcSet: lightAvif.srcSet.attribute,
+		darkAvifSrcSet: darkAvif.srcSet.attribute,
+		lightWebpSrc: lightWebp.src,
+		lightWebpSrcSet: lightWebp.srcSet.attribute,
+		darkWebpSrc: darkWebp.src,
+		darkWebpSrcSet: darkWebp.srcSet.attribute,
+	};
+}
+
+/** Build theme-matched AVIF preload descriptors for the header and hero wing mark. */
+export async function getWingPreloads(): Promise<PreloadImage[]> {
+	const wing = await getWingMedia();
+	return [
+		{
+			href: wing.lightAvif.src,
+			type: "image/avif",
+			media: "(prefers-color-scheme: light)",
+			fetchpriority: "high",
+		},
+		{
+			href: wing.darkAvif.src,
+			type: "image/avif",
+			media: "(prefers-color-scheme: dark)",
+			fetchpriority: "high",
+		},
+	];
+}
+
+/** Build theme-matched responsive AVIF preload descriptors for priority hero subjects. */
+export async function getHeroSubjectPreloads(
+	subjects: Subject[],
+	variant: SceneVariant = "wide",
+): Promise<PreloadImage[]> {
+	const prioritySubjects = subjects.filter((subject) => subject.priority);
+	const resolved = await Promise.all(
+		prioritySubjects.map(async (subject) => ({
+			subject,
+			media: await getSubjectMedia(subject.name),
+			sizes: computeSubjectSizes(subject, variant),
+		})),
+	);
+
+	const preloads: PreloadImage[] = [];
+	for (const { subject, media, sizes } of resolved) {
+		if (subject.theme !== undefined) {
+			preloads.push({
+				imagesrcset:
+					subject.theme === "dark"
+						? media.darkAvifSrcSet
+						: media.lightAvifSrcSet,
+				imagesizes: sizes,
+				type: "image/avif",
+				fetchpriority: "high",
+			});
+			continue;
+		}
+
+		preloads.push(
+			{
+				imagesrcset: media.lightAvifSrcSet,
+				imagesizes: sizes,
+				type: "image/avif",
+				media: "(prefers-color-scheme: light)",
+				fetchpriority: "high",
+			},
+			{
+				imagesrcset: media.darkAvifSrcSet,
+				imagesizes: sizes,
+				type: "image/avif",
+				media: "(prefers-color-scheme: dark)",
+				fetchpriority: "high",
+			},
+		);
+	}
+	return preloads;
+}

@@ -1,18 +1,21 @@
 ---
 import "@/styles/global.css";
 import { siteConfig } from "@/config/site";
+import { getWingPreloads, type PreloadImage } from "@/media";
 import { sitePath } from "@/sitePath";
 
 interface Props {
 	title?: string;
 	description?: string;
 	canonicalPath?: string;
+	preloadImages?: PreloadImage[];
 }
 
 const {
 	title = siteConfig.title,
 	description = siteConfig.description,
 	canonicalPath = "/",
+	preloadImages = [],
 } = Astro.props;
 
 const canonicalUrl = Astro.site
@@ -23,6 +26,11 @@ const canonicalUrl = Astro.site
 const ogImage = Astro.site
 	? new URL(sitePath("/assets/showcase/hero-light.webp"), Astro.site).toString()
 	: sitePath("/assets/showcase/hero-light.webp");
+
+const allPreloads: PreloadImage[] = [
+	...(await getWingPreloads()),
+	...preloadImages,
+];
 ---
 
 <!doctype html>
@@ -38,6 +46,18 @@ const ogImage = Astro.site
 		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 		<link rel="icon" type="image/svg+xml" href={sitePath("/favicon.svg")} />
 		<link rel="manifest" href={sitePath("/manifest.json")} />
+		{allPreloads.map((item) => (
+			<link
+				rel="preload"
+				as="image"
+				href={item.href}
+				imagesrcset={item.imagesrcset}
+				imagesizes={item.imagesizes}
+				type={item.type}
+				media={item.media}
+				fetchpriority={item.fetchpriority}
+			/>
+		))}
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="zh_CN" />
 		<meta property="og:title" content={title} />

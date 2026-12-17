@@ -1,5 +1,5 @@
 ---
-import { sitePath } from "@/sitePath";
+import { getWingMedia } from "@/media";
 
 interface Props {
 	class?: string;
@@ -8,19 +8,26 @@ interface Props {
 }
 
 const { class: className = "", eager = true, sync = false } = Astro.props;
+const wing = await getWingMedia();
 ---
 
 <picture class={className} aria-hidden="true">
 	<source
-		srcset={sitePath("/assets/brand/wing-dark.webp")}
+		srcset={wing.darkAvif.src}
+		media="(prefers-color-scheme: dark)"
+		type="image/avif"
+	/>
+	<source
+		srcset={wing.darkWebp.src}
 		media="(prefers-color-scheme: dark)"
 		type="image/webp"
 	/>
+	<source srcset={wing.lightAvif.src} type="image/avif" />
 	<img
-		src={sitePath("/assets/brand/wing-light.webp")}
+		src={wing.lightWebp.src}
 		alt=""
-		width="540"
-		height="273"
+		width={wing.width}
+		height={wing.height}
 		loading={eager ? "eager" : "lazy"}
 		decoding={sync ? "sync" : "async"}
 	/>
