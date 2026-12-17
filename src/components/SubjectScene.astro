@@ -1,4 +1,5 @@
 ---
+import WingMark from "@/components/WingMark.astro";
 import { sitePath } from "@/sitePath";
 
 export interface Subject {
@@ -22,21 +23,29 @@ export interface Subject {
 	theme?: "light" | "dark";
 	/** Compact (phone-width) overrides. Omitted fields fall back to the desktop value. */
 	compact?: Partial<Pick<Subject, "x" | "bottom" | "height">>;
-	/** Load eagerly (above the fold). Defaults to lazy; the entrance animation does not need the image. */
+	/** Load eagerly (above the fold). */
 	priority?: boolean;
 }
+
+export type SceneVariant = "wide" | "portrait" | "duo";
 
 interface Props {
 	id: string;
 	subjects: Subject[];
+	variant?: SceneVariant;
 	class?: string;
 }
 
-const { id, subjects, class: className = "" } = Astro.props;
+const { id, subjects, variant = "wide", class: className = "" } = Astro.props;
 
-/** Scene canvas aspect ratios; must match `.subject-scene { aspect-ratio }` in global.css. */
-const SCENE_AR = { desktop: 1600 / 1040, compact: 1600 / 1240 };
+/** Scene canvas aspect ratios; must match `.subject-scene*` in global.css. */
+const SCENE_AR: Record<SceneVariant, { desktop: number; compact: number }> = {
+	wide: { desktop: 1600 / 1020, compact: 1600 / 1260 },
+	portrait: { desktop: 1080 / 1180, compact: 1080 / 1240 },
+	duo: { desktop: 1600 / 740, compact: 1600 / 1080 },
+};
 
+const arSpec = SCENE_AR[variant];
 const maxZ = Math.max(...subjects.map((s) => s.z));
 
 const assets = (s: Subject) => ({
@@ -46,37 +55,57 @@ const assets = (s: Subject) => ({
 
 /**
  * Emit placement vars. `--x` is the LEFT edge (centre − half width) as a % of scene width, where
- * the width is derived from the height % and the image's aspect ratio. Widths depend on the scene's
- * aspect ratio, so desktop and compact are computed against their own canvas.
+ * the width is derived from the height % and the image's aspect ratio. `transform` stays free for GSAP.
  */
 const placement = (s: Subject) => {
 	const ar = s.width / s.heightPx;
 	const left = (x: number, h: number, sceneAr: number) =>
 		x - (h * ar) / sceneAr / 2;
+	const cx = s.compact?.x ?? s.x;
+	const ch = s.compact?.height ?? s.height;
 	const vars = [
 		`--ar:${ar.toFixed(5)}`,
-		`--x:${left(s.x, s.height, SCENE_AR.desktop).toFixed(3)}%`,
+		`--x:${left(s.x, s.height, arSpec.desktop).toFixed(3)}%`,
+		`--c-x:${left(cx, ch, arSpec.compact).toFixed(3)}%`,
 		`--bottom:${s.bottom}%`,
 		`--h:${s.height}%`,
+		`--z:${s.z}`,
 	];
-	if (s.compact) {
-		const cx = s.compact.x ?? s.x;
-		const ch = s.compact.height ?? s.height;
-		vars.push(`--c-x:${left(cx, ch, SCENE_AR.compact).toFixed(3)}%`);
-		if (s.compact.bottom !== undefined)
-			vars.push(`--c-bottom:${s.compact.bottom}%`);
-		if (s.compact.height !== undefined) vars.push(`--c-h:${s.compact.height}%`);
-	}
+	if (s.compact?.bottom !== undefined)
+		vars.push(`--c-bottom:${s.compact.bottom}%`);
+	if (s.compact?.height !== undefined) vars.push(`--c-h:${s.compact.height}%`);
 	return vars.join(";");
 };
 ---
 
-<div class:list={["subject-scene", className]} data-motion="subject-scene" data-scene={id}>
-	<div class="subject-scene__wash" aria-hidden="true"></div>
-	<picture class="subject-scene__wing" aria-hidden="true">
-		<source srcset={sitePath("/assets/brand/wing-dark.webp")} media="(prefers-color-scheme: dark)" type="image/webp" />
-		<img src={sitePath("/assets/brand/wing-light.webp")} alt="" width="540" height="273" loading="eager" decoding="async" />
+<div
+	class:list={[
+		"subject-scene",
+		variant === "portrait" && "subject-scene--portrait",
+		variant === "duo" && "subject-scene--duo",
+		className,
+	]}
+	data-motion="subject-scene"
+	data-scene={id}
+>
+	<picture class="subject-scene__light-field" aria-hidden="true">
+		<source
+			srcset={sitePath("/assets/brand/light-field-dark.webp")}
+			media="(prefers-color-scheme: dark)"
+			type="image/webp"
+		/>
+		<img
+			src={sitePath("/assets/brand/light-field-light.webp")}
+			alt=""
+			width="760"
+			height="440"
+			loading="lazy"
+			decoding="async"
+		/>
 	</picture>
+	<div class="subject-scene__grid" aria-hidden="true"></div>
+	<div class="subject-scene__wash" aria-hidden="true"></div>
+	<WingMark class="subject-scene__wing" eager={false} />
 	{
 		subjects.map((subject) => {
 			const src = assets(subject);
@@ -93,7 +122,11 @@ const placement = (s: Subject) => {
 					style={placementVars}
 				>
 					{subject.theme === undefined && (
-						<source srcset={src.dark} media="(prefers-color-scheme: dark)" type="image/webp" />
+						<source
+							srcset={src.dark}
+							media="(prefers-color-scheme: dark)"
+							type="image/webp"
+						/>
 					)}
 					<img
 						src={subject.theme === "dark" ? src.dark : src.light}

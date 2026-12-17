@@ -1,7 +1,7 @@
 {
 	"name": "蜻蜓输入法（Dragonfly）",
 	"short_name": "蜻蜓输入法",
-	"description": "面向 iPhone 与 iPad 的离线 Rime 中文输入法，支持 26 键全拼/双拼、iPhone 九宫格与按需方案包管理。",
+	"description": "内置万象标准版词库的 iPhone 与 iPad 本地离线 Rime 中文输入法，支持九宫格、26 键全拼与 9 种双拼、10 款轴体按键音及 7 套划动符号预设。",
 	"start_url": "./",
 	"display": "standalone",
 	"background_color": "#FFFBFB",

@@ -31,19 +31,21 @@ src/
     robots.txt.ts             sitemap.xml / robots.txt 以路由生成，自动带 base
     sitemap.xml.ts
   components/
-    SubjectScene.astro        一个章节的「背景 + 若干主体」容器
+    HeroAtmosphere.astro      V2 页面级暖光场、光场底图与渐变键帽方格背景
+    WingMark.astro            明暗自适应四翼标识
+    SubjectScene.astro        一个章节的「V2 暖色舞台 + 若干主体」容器（支持 wide / portrait / duo）
     SiteHeader.astro          浮动导航（唯一使用毛玻璃的层）
     SiteFooter.astro
-    AppStoreAction.astro      根据 appStoreUrl 是否为空切换两种状态
+    AppStoreAction.astro      按 appStoreUrl → testFlightUrl → 即将上线三态自动切换
   content/                    隐私政策、服务条款（待审核草案）
   styles/
-    tokens.css                语义化设计变量：颜色、圆角、字体、动效曲线
-    global.css                组件样式与场景布局
+    tokens.css                与 App UI V2 tokens.json 逐值对齐的设计变量
+    global.css                V2 组件样式、暖光场与场景布局
 public/assets/
-  subjects/                   透明底产品主体（手机、键盘卡片），明暗各一套
-  brand/                      四翼标识、favicon
+  subjects/                   透明底产品主体（手机、26 键与九宫格键盘卡片），明暗各一套
+  brand/                      四翼标识、V2 光场底图（light-field）、favicon
   showcase/hero-light.webp    仅用于 og:image
-docs/                         README 配图
+docs/                         README 配图（V2 hero.png 与 App 图标）
 ```
 
 ## 本地开发
@@ -110,7 +112,7 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 
 为什么是有损：主体是 UI 截图，有大量纯色和锐利文字，`q=88` 下 PSNR 约 44 dB，放大 2 倍目视无损失，体积只有无损的 1/3。色带只发生在渐变上，而渐变已经不在图里了。
 
-**这些图对应 iOS App 的 PR #276（`9306483d`）**。键盘主题或 UI 大改后需要重新出图。
+**这些图对应 iOS App UI V2 主线（`5673c86c`）**。键盘主题或 UI 大改后需要重新出图。
 
 ### 动效
 
@@ -118,7 +120,7 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 
 - 首屏：文案逐条入场，两个主体从左右滑入。
 - 章节标题、场景卡片：滚动到视口 86% 时入场，`once: true`。
-- 章节主体：从各自方向滑入，后面的主体位移更大以形成纵深；入场后随滚动有轻微视差漂移（`scrub`）。
+- 章节主体：容器从各自方向滑入，后面的主体位移更大以形成纵深；内层图片随滚动做按比例的轻微视差漂移（`scrub`），与容器入场位移分离互不冲突。
 
 无障碍：
 
@@ -130,16 +132,17 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 
 ### 为什么不用 React
 
-第一版用了 React islands 做交互式键盘演示。后来方向改为「让访客去装 App 体验」，页面上不再有任何客户端状态，React、Motion、react-icons 全部移除。好处是构建产物只有 GSAP 一个依赖，首页 JS 约 113 KB（含 GSAP 与 ScrollTrigger），CSS 约 20 KB。
+第一版用了 React islands 做交互式键盘演示。后来方向改为「让访客去装 App 体验」，页面上不再有任何客户端状态，React、Motion、react-icons 全部移除。好处是构建产物只有 GSAP 一个依赖，首页 JS 约 116 KB（含 GSAP 与 ScrollTrigger），CSS 约 31 KB。
 
 ## 上架前要改的地方
 
 全部集中在 `src/config/site.ts`：
 
-| 字段          | 现在                                 | 上架后                                                  |
-| ------------- | ------------------------------------ | ------------------------------------------------------- |
-| `appStoreUrl` | `""`，页面显示「App Store 即将上线」 | 填 `https://apps.apple.com/...`，入口自动变为可点击按钮 |
-| `supportUrl`  | `""`，页脚不显示                     | 填公开支持页，页脚出现入口                              |
+| 字段            | 现在                                                     | 上架后                                                |
+| --------------- | -------------------------------------------------------- | ----------------------------------------------------- |
+| `appStoreUrl`   | `""`，未填时优先回退到 `testFlightUrl`                   | 填 `https://apps.apple.com/...`，主按钮切为 App Store |
+| `testFlightUrl` | `https://testflight.apple.com/join/P8RJbdAt`（公测入口） | 填了 `appStoreUrl` 后自动让位；清空则显示即将上线     |
+| `supportUrl`    | `""`，页脚不显示                                         | 填公开支持页，页脚出现入口                            |
 
 法律文本：
 

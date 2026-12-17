@@ -1,4 +1,5 @@
 ---
+import HeroAtmosphere from "@/components/HeroAtmosphere.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import { siteConfig } from "@/config/site";
@@ -14,8 +15,9 @@ import { sitePath } from "@/sitePath";
 	<SiteHeader slot="header" currentPath="/404/" />
 
 	<section class="hero-section">
+		<HeroAtmosphere />
 		<div class="container-narrow hero-copy">
-			<p class="hero-eyebrow">404</p>
+			<span class="section-eyebrow">404</span>
 			<h1 class="hero-title">未找到此页面</h1>
 			<p class="hero-subtitle">链接可能已调整或不再有效，可返回蜻蜓输入法首页继续浏览。</p>
 			<div class="cta-group">
