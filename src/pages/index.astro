@@ -7,10 +7,11 @@ import SubjectScene, { type Subject } from "@/components/SubjectScene.astro";
 import WingMark from "@/components/WingMark.astro";
 import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getHeroSubjectPreloads, type SubjectName } from "@/media";
 
 /** Framed iPhone 16 (@3x -> 860×1800) transparent subject helper. */
 const phone = (
-	name: string,
+	name: SubjectName,
 	x: number,
 	bottom: number,
 	height: number,
@@ -85,6 +86,8 @@ const heroSubjects: Subject[] = [
 		true,
 	),
 ];
+
+const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 
 const packagesSubjects: Subject[] = [
 	phone(
@@ -269,6 +272,7 @@ const details = [
 	title={siteConfig.title}
 	description={siteConfig.description}
 	canonicalPath="/"
+	preloadImages={heroPreloads}
 >
 	<SiteHeader slot="header" currentPath="/" />
 
@@ -643,5 +647,54 @@ const details = [
 				);
 			});
 		}
+	}
+
+	type NetworkInformation = {
+		saveData?: boolean;
+		effectiveType?: string;
+	};
+
+	type IdleCallbackWindow = Window & {
+		requestIdleCallback?: (
+			callback: () => void,
+			options?: { timeout: number },
+		) => number;
+	};
+
+	const warmBelowFoldImages = () => {
+		const connection = (
+			navigator as Navigator & { connection?: NetworkInformation }
+		).connection;
+		if (
+			connection?.saveData ||
+			connection?.effectiveType === "slow-2g" ||
+			connection?.effectiveType === "2g"
+		) {
+			return;
+		}
+
+		const lazyImgs = document.querySelectorAll<HTMLImageElement>(
+			'[data-motion="subject"] img[loading="lazy"]',
+		);
+		for (const img of lazyImgs) {
+			if (img.complete) continue;
+			img.setAttribute("fetchpriority", "low");
+			img.loading = "eager";
+		}
+	};
+
+	const scheduleWarmup = () => {
+		const ric = (window as IdleCallbackWindow).requestIdleCallback;
+		if (ric) {
+			ric(warmBelowFoldImages, { timeout: 1500 });
+		} else {
+			window.setTimeout(warmBelowFoldImages, 600);
+		}
+	};
+
+	if (document.readyState === "complete") {
+		scheduleWarmup();
+	} else {
+		window.addEventListener("load", scheduleWarmup, { once: true });
 	}
 </script>

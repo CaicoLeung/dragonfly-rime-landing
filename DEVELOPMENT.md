@@ -21,10 +21,14 @@
 astro.config.mjs              站点配置：base 路径、site、Tailwind 插件
 src/
   config/site.ts              品牌名、描述、App Store 链接等唯一配置位
+  media.ts                    统一媒体管道：响应式 AVIF/WebP 尺寸映射、sizes 计算与首屏 preload 描述符
   sitePath.ts                 资源路径助手，自动加 base 前缀
-  layouts/BaseLayout.astro    <head>、跳转链接、主题色
+  assets/
+    subjects/                 透明底产品主体（手机、26 键与九宫格键盘卡片），明暗各一套；构建时由 Sharp 编译为响应式 AVIF/WebP（/_astro/）
+    brand/                    四翼标识与 V2 光场底图（wing-*、light-field-*），由 Sharp 编译为带内容哈希的 AVIF/WebP
+  layouts/BaseLayout.astro    <head>、首屏关键图 preload、跳转链接、主题色
   pages/
-    index.astro               首页；章节与主体布局、GSAP 脚本都在这里
+    index.astro               首页；章节与主体布局、GSAP 脚本及空闲低优先级预取都在这里
     privacy-policy.astro      渲染 src/content/privacy.md
     terms-of-service.astro    渲染 src/content/terms.md
     404.astro
@@ -42,8 +46,7 @@ src/
     tokens.css                与 App UI V2 tokens.json 逐值对齐的设计变量
     global.css                V2 组件样式、暖光场与场景布局
 public/assets/
-  subjects/                   透明底产品主体（手机、26 键与九宫格键盘卡片），明暗各一套
-  brand/                      四翼标识、V2 光场底图（light-field）、favicon
+  brand/mark.png              PWA manifest 图标
   showcase/hero-light.webp    仅用于 og:image
 docs/                         README 配图（V2 hero.png 与 App 图标）
 ```
@@ -98,13 +101,13 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 现在拆成两层：
 
 - **背景**：`.subject-scene` 用 `radial-gradient` + `linear-gradient` 绘制，四翼水印是独立的 `<picture>`。颜色全部来自 `tokens.css` 的 `--scene-*` 变量，浅色与深色各一套。任意尺寸、任意 DPR 下都平滑。
-- **主体**：`public/assets/subjects/*.webp` 是透明底 PNG 导出的独立素材，明暗各一套。用 `drop-shadow` 做接触阴影和环境阴影，与背景分层。
+- **主体**：`src/assets/subjects/*.webp` 是透明底 PNG 导出的独立素材，明暗各一套。构建时经 `src/media.ts` 与 Astro Sharp 管道按容器几何尺寸生成多档响应式 **AVIF + WebP**（带内容哈希 `/_astro/` URL），用 `drop-shadow` 做接触阴影和环境阴影，与背景分层。
 
 主体的宽度不写死，由 CSS `aspect-ratio` 从图片自身比例推算——这样无论场景容器是什么形状，主体都不会被拉伸。水平居中用负 margin 而不是 `transform`，因为 `transform` 要留给 GSAP。
 
 ### 主体素材怎么来
 
-`subjects/` 下的图取自 iOS App 的模拟器截图，经以下步骤处理：
+`src/assets/subjects/` 下的图取自 iOS App 的模拟器截图，经以下步骤处理：
 
 1. 从 1179×2556 的 @3x 截图中裁出屏幕区域。
 2. 用 `frame_iphone` 合成机身边框、灵动岛与屏幕；键盘用 `frame_card` 合成圆角卡片。
@@ -149,7 +152,7 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 - `src/content/privacy.md`、`terms.md` 目前是**待审核草案**，页面顶部和页脚都有提示。
 - 合规确认后补生效日期、主体信息，并移除两页 `.astro` 里的 `draft-banner`、`title` 中的「（待审核草案）」，以及 `SiteFooter.astro` 链接文字里的「（草案）」。
 
-正式实机截图出来后，可以替换 `public/assets/subjects/` 下的模拟器截图，出图步骤见上。
+正式实机截图出来后，可以替换 `src/assets/subjects/` 下的模拟器截图，出图步骤见上。
 
 ## 约定
 
