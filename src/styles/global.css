@@ -136,6 +136,7 @@
 	font-size: 0.9375rem;
 	font-weight: 500;
 	color: var(--label-2);
+	white-space: nowrap;
 	transition:
 		color var(--dur-fast) ease-out,
 		background-color var(--dur-fast) ease-out;
@@ -147,16 +148,15 @@
 }
 
 @media (max-width: 480px) {
+	.site-header-inner {
+		gap: 0.5rem;
+	}
+
 	.nav-link {
 		padding: 0 0.45rem;
 		min-width: 38px;
 		font-size: 0.875rem;
 	}
-}
-
-.nav-link[aria-current="page"] {
-	color: var(--accent-text);
-	font-weight: 600;
 }
 
 /* ============================================================================
@@ -239,13 +239,13 @@
 		rgba(0, 0, 0, 0.42) 66%,
 		transparent 94%
 	);
-	will-change: transform;
 }
 
 .hero-atmosphere__grid {
 	display: grid;
 	grid-template-columns: repeat(9, minmax(0, 1fr));
 	gap: clamp(0.875rem, 2.2vw, 1.625rem) clamp(1rem, 2.4vw, 1.875rem);
+	will-change: transform;
 }
 
 .hero-keycap {
@@ -568,6 +568,7 @@ a.cta-button:active {
 	height: 100%;
 	width: auto;
 	max-width: none;
+	will-change: transform;
 }
 
 @media (max-width: 759px) {
@@ -1198,11 +1199,6 @@ a.cta-button:active {
 
 html[data-motion-pending] .hero-figure .showcase-frame {
 	animation: visual-settle 0.46s var(--ease-v2) both;
-}
-
-.showcase-frame picture {
-	display: block;
-	will-change: transform;
 }
 
 @media (prefers-reduced-transparency: reduce) {

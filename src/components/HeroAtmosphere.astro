@@ -36,8 +36,8 @@ const cells = Array.from({ length: total }, (_, i) => hotIndices.has(i));
 		/>
 	</picture>
 
-	<div class="hero-atmosphere__grid-wrap" data-motion="hero-grid">
-		<div class="hero-atmosphere__grid">
+	<div class="hero-atmosphere__grid-wrap">
+		<div class="hero-atmosphere__grid" data-motion="hero-grid">
 			{cells.map((isHot) => (
 				<span class:list={["hero-keycap", isHot && "hero-keycap--hot"]} />
 			))}

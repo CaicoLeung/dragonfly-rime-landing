@@ -95,7 +95,6 @@ const packagesSubjects: Subject[] = [
 		1,
 		"down",
 		"方案包目录：万象标准版使用中，以及雾凇、白霜、万象 Pro 与语法模型",
-		{ x: 50, bottom: 4, height: 91 },
 	),
 ];
 
@@ -260,7 +259,7 @@ const details = [
 	{
 		title: "克制的权限边界",
 		description:
-			"键盘扩展不请求网络，核心中文打字不要求开启「允许完全访问」。震感、按键音与仅存本机的输入统计完全按需决定。",
+			"键盘扩展不请求网络，核心中文打字不要求开启「允许完全访问」。震感、按键音、本地持久词典学习与仅存本机的输入统计完全按需决定。",
 		icon: "shield",
 	},
 ] as const;
@@ -624,18 +623,24 @@ const details = [
 					0.08,
 				);
 
-			// Differential depth parallax on scroll
+			// Differential depth parallax on scroll (on inner <img> to avoid colliding with entrance `y`)
 			subjects.forEach((el, i) => {
-				gsap.to(el, {
-					y: i === 0 ? -24 : -12,
-					ease: "none",
-					scrollTrigger: {
-						trigger: frame,
-						start: "top bottom",
-						end: "bottom top",
-						scrub: 0.75,
+				const img = el.querySelector<HTMLImageElement>("img");
+				if (!img) return;
+				gsap.fromTo(
+					img,
+					{ yPercent: 0 },
+					{
+						yPercent: i === 0 ? -3 : -1.5,
+						ease: "none",
+						scrollTrigger: {
+							trigger: frame,
+							start: "top bottom",
+							end: "bottom top",
+							scrub: 0.75,
+						},
 					},
-				});
+				);
 			});
 		}
 	}

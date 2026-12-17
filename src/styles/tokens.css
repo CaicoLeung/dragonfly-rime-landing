@@ -3,7 +3,8 @@
  * Synced value-for-value with Dragonfly iOS App (design/redesign/tokens.json
  * and app/Sources/DesignSystem/Tokens/ColorPalette.swift).
  *
- * Contrast verified >= 4.5:1 for all text pairs in both light and dark modes.
+ * Contrast verified >= 4.5:1 for all active text pairs in both light and dark modes
+ * (--label-3 is kept for App token parity and falls below 4.5:1 for regular text).
  */
 
 :root {
@@ -182,7 +183,8 @@
 
 /* Reduced transparency: solid surfaces for floating chrome */
 @media (prefers-reduced-transparency: reduce) {
-	:root {
+	:root,
+	:root:not([data-theme="light"]) {
 		--glass-bg: var(--bg);
 		--glass-border: var(--separator);
 	}

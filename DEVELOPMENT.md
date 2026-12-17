@@ -36,7 +36,7 @@ src/
     SubjectScene.astro        一个章节的「V2 暖色舞台 + 若干主体」容器（支持 wide / portrait / duo）
     SiteHeader.astro          浮动导航（唯一使用毛玻璃的层）
     SiteFooter.astro
-    AppStoreAction.astro      根据 appStoreUrl 是否为空切换两种状态
+    AppStoreAction.astro      按 appStoreUrl → testFlightUrl → 即将上线三态自动切换
   content/                    隐私政策、服务条款（待审核草案）
   styles/
     tokens.css                与 App UI V2 tokens.json 逐值对齐的设计变量
@@ -120,7 +120,7 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 
 - 首屏：文案逐条入场，两个主体从左右滑入。
 - 章节标题、场景卡片：滚动到视口 86% 时入场，`once: true`。
-- 章节主体：从各自方向滑入，后面的主体位移更大以形成纵深；入场后随滚动有轻微视差漂移（`scrub`）。
+- 章节主体：容器从各自方向滑入，后面的主体位移更大以形成纵深；内层图片随滚动做按比例的轻微视差漂移（`scrub`），与容器入场位移分离互不冲突。
 
 无障碍：
 
@@ -132,7 +132,7 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 
 ### 为什么不用 React
 
-第一版用了 React islands 做交互式键盘演示。后来方向改为「让访客去装 App 体验」，页面上不再有任何客户端状态，React、Motion、react-icons 全部移除。好处是构建产物只有 GSAP 一个依赖，首页 JS 约 113 KB（含 GSAP 与 ScrollTrigger），CSS 约 20 KB。
+第一版用了 React islands 做交互式键盘演示。后来方向改为「让访客去装 App 体验」，页面上不再有任何客户端状态，React、Motion、react-icons 全部移除。好处是构建产物只有 GSAP 一个依赖，首页 JS 约 116 KB（含 GSAP 与 ScrollTrigger），CSS 约 31 KB。
 
 ## 上架前要改的地方
 

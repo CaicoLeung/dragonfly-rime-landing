@@ -61,21 +61,19 @@ const placement = (s: Subject) => {
 	const ar = s.width / s.heightPx;
 	const left = (x: number, h: number, sceneAr: number) =>
 		x - (h * ar) / sceneAr / 2;
+	const cx = s.compact?.x ?? s.x;
+	const ch = s.compact?.height ?? s.height;
 	const vars = [
 		`--ar:${ar.toFixed(5)}`,
 		`--x:${left(s.x, s.height, arSpec.desktop).toFixed(3)}%`,
+		`--c-x:${left(cx, ch, arSpec.compact).toFixed(3)}%`,
 		`--bottom:${s.bottom}%`,
 		`--h:${s.height}%`,
 		`--z:${s.z}`,
 	];
-	if (s.compact) {
-		const cx = s.compact.x ?? s.x;
-		const ch = s.compact.height ?? s.height;
-		vars.push(`--c-x:${left(cx, ch, arSpec.compact).toFixed(3)}%`);
-		if (s.compact.bottom !== undefined)
-			vars.push(`--c-bottom:${s.compact.bottom}%`);
-		if (s.compact.height !== undefined) vars.push(`--c-h:${s.compact.height}%`);
-	}
+	if (s.compact?.bottom !== undefined)
+		vars.push(`--c-bottom:${s.compact.bottom}%`);
+	if (s.compact?.height !== undefined) vars.push(`--c-h:${s.compact.height}%`);
 	return vars.join(";");
 };
 ---
