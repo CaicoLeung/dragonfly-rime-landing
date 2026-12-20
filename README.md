@@ -51,7 +51,7 @@ iPhone 九宫格支持顶栏分词与侧栏分词两种外形；26 键支持全�
 
 ## 反馈
 
-使用中遇到问题，或者有想要的功能，欢迎到 [Issues](https://github.com/CaicoLeung/dragonfly-rime-landing/issues) 告诉我们。
+使用中遇到问题，或者有想要的功能，欢迎到 [Issues](https://github.com/CaicoLeung/dragonfly-app/issues) 告诉我们。
 
 ## 许可
 
