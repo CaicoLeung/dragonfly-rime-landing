@@ -14,9 +14,19 @@ import { sitePath } from "@/sitePath";
 			<p class="footer-meta">iPhone 与 iPad 本地离线 Rime 中文输入法</p>
 		</div>
 
-		<nav class="footer-links" aria-label="法律与支持">
+		<nav class="footer-links" aria-label="法律与社区">
 			<a class="footer-link" href={sitePath("/privacy-policy/")}>隐私政策（草案）</a>
 			<a class="footer-link" href={sitePath("/terms-of-service/")}>使用条款（草案）</a>
+			{siteConfig.communityLinks.map((item) => (
+				<a
+					class="footer-link"
+					href={item.href}
+					rel="noopener noreferrer"
+					target="_blank"
+				>
+					{item.label}
+				</a>
+			))}
 			{siteConfig.supportUrl && (
 				<a
 					class="footer-link"

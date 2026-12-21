@@ -1,5 +1,11 @@
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import badgeChars1k from "./assets/badges/chars-1k.webp";
+import badgeChars1m from "./assets/badges/chars-1m.webp";
+import badgeChars10k from "./assets/badges/chars-10k.webp";
+import badgeChars50k from "./assets/badges/chars-50k.webp";
+import badgeChars100k from "./assets/badges/chars-100k.webp";
+import badgeStreak100 from "./assets/badges/streak-100.webp";
 import lightFieldDark from "./assets/brand/light-field-dark.webp";
 import lightFieldLight from "./assets/brand/light-field-light.webp";
 import wingDark from "./assets/brand/wing-dark.webp";
@@ -14,8 +20,6 @@ import phoneFeelDark from "./assets/subjects/phone-feel-dark.webp";
 import phoneFeelLight from "./assets/subjects/phone-feel-light.webp";
 import phoneHomeDark from "./assets/subjects/phone-home-dark.webp";
 import phoneHomeLight from "./assets/subjects/phone-home-light.webp";
-import phoneKeyboardTabDark from "./assets/subjects/phone-keyboard-tab-dark.webp";
-import phoneKeyboardTabLight from "./assets/subjects/phone-keyboard-tab-light.webp";
 import phonePackagesDark from "./assets/subjects/phone-packages-dark.webp";
 import phonePackagesLight from "./assets/subjects/phone-packages-light.webp";
 import phoneSwipeMarkdownDark from "./assets/subjects/phone-swipe-markdown-dark.webp";
@@ -27,12 +31,28 @@ export type SubjectName =
 	| "phone-home"
 	| "keyboard-26"
 	| "phone-packages"
-	| "phone-keyboard-tab"
 	| "keyboard-ninekey"
 	| "phone-appearance"
 	| "phone-feel"
 	| "phone-swipe-markdown"
 	| "phone-swipe-picker";
+
+export type YujiBadgeName =
+	| "chars-1k"
+	| "chars-10k"
+	| "chars-50k"
+	| "chars-100k"
+	| "streak-100"
+	| "chars-1m";
+
+export interface YujiBadgeMedia {
+	avifSrcSet: string;
+	webpSrc: string;
+	webpSrcSet: string;
+	sizes: string;
+	width: number;
+	height: number;
+}
 
 export type SceneVariant = "wide" | "portrait" | "duo";
 
@@ -94,10 +114,23 @@ const WEBP_QUALITY = 82;
 const LIGHT_FIELD_WEBP_QUALITY = 80;
 const PHONE_WIDTHS = [420, 600, 860];
 const KEYBOARD_WIDTHS = [500, 1000, 1220];
+const YUJI_BADGE_WIDTHS = [160, 280];
+/** Matches `.yuji-badge__media` CSS `width: clamp(4.25rem, 11vw, 5.25rem)` (68px–84px). */
+export const YUJI_BADGE_SIZES =
+	"(max-width: 618px) 68px, (max-width: 764px) 11vw, 84px";
 const WING_WIDTH = 320;
 const WING_HEIGHT = 162;
 const LIGHT_FIELD_WIDTH = 760;
 const LIGHT_FIELD_HEIGHT = 440;
+
+const YUJI_BADGE_ASSETS: Record<YujiBadgeName, ImageMetadata> = {
+	"chars-1k": badgeChars1k,
+	"chars-10k": badgeChars10k,
+	"chars-50k": badgeChars50k,
+	"chars-100k": badgeChars100k,
+	"streak-100": badgeStreak100,
+	"chars-1m": badgeChars1m,
+};
 
 const SUBJECT_ASSETS: Record<
 	SubjectName,
@@ -106,10 +139,6 @@ const SUBJECT_ASSETS: Record<
 	"phone-home": { light: phoneHomeLight, dark: phoneHomeDark },
 	"keyboard-26": { light: keyboard26Light, dark: keyboard26Dark },
 	"phone-packages": { light: phonePackagesLight, dark: phonePackagesDark },
-	"phone-keyboard-tab": {
-		light: phoneKeyboardTabLight,
-		dark: phoneKeyboardTabDark,
-	},
 	"keyboard-ninekey": {
 		light: keyboardNinekeyLight,
 		dark: keyboardNinekeyDark,
@@ -206,6 +235,38 @@ export async function getLightFieldMedia() {
 		darkWebp,
 		width: LIGHT_FIELD_WIDTH,
 		height: LIGHT_FIELD_HEIGHT,
+	};
+}
+
+/** Resolve responsive AVIF and WebP srcsets for a Yuji badge render. */
+export async function getYujiBadgeMedia(
+	name: YujiBadgeName,
+): Promise<YujiBadgeMedia> {
+	const src = YUJI_BADGE_ASSETS[name];
+	const maxWidth = YUJI_BADGE_WIDTHS[YUJI_BADGE_WIDTHS.length - 1];
+	const [avif, webp] = await Promise.all([
+		getImage({
+			src,
+			widths: YUJI_BADGE_WIDTHS,
+			format: "avif",
+			quality: AVIF_QUALITY,
+		}),
+		getImage({
+			src,
+			width: maxWidth,
+			widths: YUJI_BADGE_WIDTHS,
+			format: "webp",
+			quality: WEBP_QUALITY,
+		}),
+	]);
+
+	return {
+		avifSrcSet: avif.srcSet.attribute,
+		webpSrc: webp.src,
+		webpSrcSet: webp.srcSet.attribute,
+		sizes: YUJI_BADGE_SIZES,
+		width: maxWidth,
+		height: maxWidth,
 	};
 }
 

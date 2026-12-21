@@ -14,7 +14,7 @@ export const siteConfig = {
 	brandEnglish: "Dragonfly",
 	title: "蜻蜓输入法 — 顺手的 iPhone 与 iPad 本地离线 Rime 中文输入法",
 	description:
-		"内置万象标准版词库的 iPhone 与 iPad 本地离线 Rime 中文输入法，支持九宫格、26 键全拼与 9 种双拼、10 款轴体按键音及 7 套划动符号预设。",
+		"内置万象标准版与蜻蜓五笔的 iPhone 与 iPad 本地离线 Rime 中文输入法，覆盖全拼、15 种双拼、九宫格、五笔与笔画，支持时空纠错、离线联想、10 款轴体按键音与 7 套划动符号预设。",
 	statusLabel: "iPhone 与 iPad · 本地离线 Rime",
 
 	/**
@@ -34,6 +34,16 @@ export const siteConfig = {
 	 * PLACEHOLDER: Optional public support URL once available.
 	 */
 	supportUrl: "",
+
+	/** Public community & feedback channels matching App AboutView and README. */
+	communityLinks: [
+		{ label: "小红书", href: "https://xhslink.com/o/A3NlR6Z5CFI" },
+		{ label: "Telegram 交流群", href: "https://t.me/+07hrUwDB_0RkNWE1" },
+		{
+			label: "问题反馈",
+			href: "https://github.com/CaicoLeung/dragonfly-app/issues",
+		},
+	] as const,
 } as const;
 
 export const hasLiveAppStoreUrl = siteConfig.appStoreUrl.trim().length > 0;

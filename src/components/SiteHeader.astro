@@ -12,8 +12,8 @@ const isHome = currentPath === "/";
 const anchor = (hash: string) => (isHome ? hash : sitePath(`/${hash}`));
 
 const navItems = [
+	{ label: "输入", href: anchor("#input") },
 	{ label: "词库", href: anchor("#packages") },
-	{ label: "布局", href: anchor("#layouts") },
 	{ label: "手感", href: anchor("#feel") },
 	{ label: "划动", href: anchor("#swipe") },
 ];

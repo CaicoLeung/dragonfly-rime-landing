@@ -1,0 +1,112 @@
+---
+// Chapter 2: Local Smart Input Engine
+---
+
+<section id="engine" class="editorial-section" aria-labelledby="engine-heading">
+	<div class="container-editorial">
+		<div class="chapter-header" data-motion="chapter">
+			<span class="section-eyebrow">时空纠错 · 离线联想 · 模糊音 · 大字集</span>
+			<h2 id="engine-heading" class="chapter-title">打得准，接得顺，全在本地算。</h2>
+			<p class="chapter-lead">
+				把快打滚键纠偏、触点自校准、上屏联想与模糊音做进本地键盘引擎，日常敲击顺手跟指，输入内容始终留在设备里。
+			</p>
+		</div>
+
+		<ul class="engine-grid" data-motion="card-stagger">
+			<li class="engine-card">
+				<div class="engine-demo" aria-hidden="true">
+					<div class="engine-demo__row">
+						<span class="mini-key">q</span>
+						<span class="mini-key">i</span>
+						<span class="mini-key">n</span>
+						<span class="mini-key">g</span>
+						<span class="engine-demo__arrow">→</span>
+						<span class="mini-cand mini-cand--active">蜻蜓</span>
+					</div>
+					<div class="engine-demo__row">
+						<span class="mini-pill mini-pill--muted">helpo</span>
+						<span class="engine-demo__arrow">→</span>
+						<span class="mini-pill mini-pill--accent">hello</span>
+						<span class="mini-pill">⌫ 撤销</span>
+					</div>
+				</div>
+				<h3 class="engine-card__title">26 键时空概率纠错与双指滚键</h3>
+				<p class="engine-card__desc">
+					显式互斥触摸引擎承接高速双指滚键，减少吞字与乱序；中英文 26 键均支持空间概率纠错，纯英文自动纠错按退格即可一键撤销。
+				</p>
+			</li>
+
+			<li class="engine-card">
+				<div class="engine-demo" aria-hidden="true">
+					<div class="engine-demo__row">
+						<span class="mini-slot">
+							<span class="mini-slot__dot"></span>
+							<span>竖屏触点 · 在线校准</span>
+						</span>
+					</div>
+					<div class="engine-demo__row">
+						<span class="mini-slot">
+							<span class="mini-slot__dot"></span>
+							<span>横屏触点 · 在线校准</span>
+						</span>
+						<span class="mini-pill">仅存本机</span>
+					</div>
+				</div>
+				<h3 class="engine-card__title">横竖屏个性化触点校准</h3>
+				<p class="engine-card__desc">
+					按横竖屏分槽在线学习你的按键偏移习惯，在日常输入中逐步收紧误触范围；数据仅保存在本机，随时可在设置中一键重置。
+				</p>
+			</li>
+
+			<li class="engine-card">
+				<div class="engine-demo" aria-hidden="true">
+					<div class="engine-demo__row">
+						<span class="mini-pill">你好</span>
+						<span class="engine-demo__arrow">→</span>
+						<span class="mini-bar">
+							<span class="mini-cand mini-cand--active">吗</span>
+							<span class="mini-cand">呀</span>
+							<span class="mini-cand">世界</span>
+							<span class="mini-cand">👋</span>
+						</span>
+					</div>
+				</div>
+				<h3 class="engine-card__title">离线联想词与上下文重排</h3>
+				<p class="engine-card__desc">
+					文字上屏后在候选栏即时联想下一词与 Emoji，支持时间衰减学习、负反馈降权与自定义短语联动；装入语法模型后还可结合上下文本地重排。
+				</p>
+			</li>
+
+			<li class="engine-card">
+				<div class="engine-demo" aria-hidden="true">
+					<div class="engine-demo__row">
+						<span class="mini-pill">z = zh</span>
+						<span class="mini-pill">n = l</span>
+						<span class="mini-pill">an = ang</span>
+						<span class="mini-pill">fei = hui</span>
+					</div>
+					<div class="engine-demo__row">
+						<span class="mini-cand mini-cand--active">
+							<!-- U+20974 (CJK Ext B) vector glyph from Jigmo2 (CC0 1.0) -->
+							<svg
+								class="mini-cand__glyph"
+								width="15"
+								height="15"
+								viewBox="0 0 104.4 104.4"
+								fill="currentColor"
+								aria-hidden="true"
+							>
+								<path d="M21.4 96.1L20.2 95.9L18.9 95.6L17.6 94.9L16.6 94L15.8 93L15.1 91.7L14.7 90.5L14.4 89.2L14.4 87.9L14.4 15.5L6 15.5L6 13.3L86.9 13.3L92.1 8.1L98.4 13.3L98.4 15.5L20.6 15.5L20.6 88.5L20.8 89L20.9 89.5L21.1 89.7L21.6 89.8L22.1 89.9L22.8 90L94.2 90L96 91.3L97.3 93.1L96 95.1L94.2 96.3L22.8 96.3ZM89 60.7L86.5 62.3L85.1 62.8L76.8 85.6L69.8 86.3L79.5 60.7L51.4 60.7L51.4 58.6L80.1 58.6L83.2 56ZM38.3 75L39.1 77.8L39.4 80.7L39.5 83.9L38.4 86.1L36.1 86.8L34 85.7L33.2 83.4L33.5 80.8L33.5 78.5L33.3 76.4L33 74.5L32.4 72.7L31.5 71L30.3 69.6L28.9 68.2L27 66.8L24.8 65.8L25.1 64.9L27.7 65.3L30.1 66.1L32.3 67.1L32.8 67.5L33.1 66.7L34.1 64.9L35.2 62.3L36.7 59.2L38.3 55.5L40.2 51.3L42.3 46.5L44.8 41.3L47.6 35.4L48.5 35.8L46.7 42L45 47.6L43.4 52.6L42 57L40.8 60.8L39.8 64L39 66.6L38.4 68.7L38 70.3L37.9 71L37.3 72.8ZM84 48.4L81.3 46L78.8 43.3L76.3 40.5L74.1 37.3L71.9 33.8L70 30.2L68.2 26.3L68.2 26.2L66.9 28.9L64.7 33L62.4 36.7L59.9 40.3L57.3 43.8L54.3 47L51.3 50.1L48.1 53.1L44.6 55.6L43.9 54.9L46.6 51.6L49.2 48.3L51.7 44.9L54 41.4L56.2 37.8L58.1 34.2L60.1 30.4L61.8 26.6L63.3 22.6L65 17.7L70.6 20.6L71.8 22.1L69.9 22.5L69.2 24L70.1 25.2L72.6 28.7L75 31.7L77.5 34.5L79.9 37.2L82.6 39.5L85.1 41.5L87.6 43.4L90.4 45L93 46.3L95.7 47.7L89.9 52.5L86.9 50.5ZM31.8 46.8L31.4 46L30.7 45.2L30 44.4L29 43.5L28.1 42.6L26.9 41.7L25.7 40.9L24.2 40.2L24.5 39.3L26.1 39.7L27.7 39.9L29.2 40.2L30.7 40.6L32.1 41.2L33.3 41.6L34.5 42.2L35.7 43L36.8 43.8L37.7 44.8L38.1 47.1L36.8 49.2L34.4 49.6L32.5 48.3L32.2 47.5ZM79.4 46.8L79.4 48.9L56.8 48.9L56.8 46.8L69.9 46.8L74.2 42ZM38.5 28L38 27.3L37.4 26.5L36.8 25.6L35.9 24.8L34.9 23.9L33.7 23L32.5 22L31 21.2L31.4 20.5L33 20.9L34.6 21.1L36.1 21.5L37.5 21.9L38.8 22.4L40.1 23L41.3 23.6L42.3 24.3L43.4 25L44.3 25.9L44.7 28.3L43.3 30.2L41 30.7L39 29.3L38.8 28.7Z" />
+							</svg>
+						</span>
+						<span class="mini-pill">扩展 B–J</span>
+					</div>
+				</div>
+				<h3 class="engine-card__title">16 组全局模糊音与大字集显示</h3>
+				<p class="engine-card__desc">
+					声母 8 组、韵母 5 组、音节 3 组共 16 组双向规则一次配置，全系拼音方案包的 26 键与九宫格统一生效；内置大字集兜底字体，扩展 B–J 生僻字在候选栏清晰可辨（上屏后显示取决于宿主 App 字体）。
+				</p>
+			</li>
+		</ul>
+	</div>
+</section>

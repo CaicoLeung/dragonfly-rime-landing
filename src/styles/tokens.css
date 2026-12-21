@@ -40,6 +40,8 @@
 	--cta-fg: #ffffff;
 	--badge-bg: #fbe8e4;
 	--badge-fg: #a4342b;
+	--heatmap-empty: #eedad5;
+	--shadow-card: rgba(39, 28, 25, 0.14);
 	--success: #296246;
 	--warning: #785120;
 
@@ -142,6 +144,8 @@
 		--cta-fg: #2c1511;
 		--badge-bg: #4a2b24;
 		--badge-fg: #ffa48e;
+		--heatmap-empty: #302420;
+		--shadow-card: rgba(0, 0, 0, 0.42);
 		--success: #a1d6b6;
 		--warning: #f2cd92;
 
