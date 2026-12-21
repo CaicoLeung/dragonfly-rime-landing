@@ -1,13 +1,17 @@
 import type { Subject, YujiBadgeName } from "@/media";
 
-type PhoneSubjectOptions = Omit<Subject, "width" | "heightPx">;
-type KeyboardSubjectOptions = Omit<Subject, "name" | "width" | "heightPx"> & {
+type PhoneSubjectOptions = Omit<Subject, "width" | "heightPx" | "shape">;
+type KeyboardSubjectOptions = Omit<
+	Subject,
+	"name" | "width" | "heightPx" | "shape"
+> & {
 	name: "keyboard-26" | "keyboard-ninekey";
 };
 
 /** Framed iPhone 16 (@3x -> 860×1800) transparent subject helper. */
 const phoneSubject = (opts: PhoneSubjectOptions): Subject => ({
 	...opts,
+	shape: "phone",
 	width: 860,
 	heightPx: 1800,
 });
@@ -15,6 +19,7 @@ const phoneSubject = (opts: PhoneSubjectOptions): Subject => ({
 /** Standalone floating Dragonfly keyboard card (1220×924) helper. */
 const keyboardSubject = (opts: KeyboardSubjectOptions): Subject => ({
 	...opts,
+	shape: "keyboard",
 	width: 1220,
 	heightPx: 924,
 });
