@@ -21,9 +21,10 @@
 astro.config.mjs              站点配置：base 路径、site、Tailwind 插件
 src/
   config/site.ts              品牌名、描述、App Store 链接等唯一配置位
-  media.ts                    统一媒体管道：响应式 AVIF/WebP 尺寸映射、sizes 计算与首屏 preload 描述符
+  media.ts                    统一媒体管道：响应式 AVIF/WebP 尺寸映射（含主体、羽迹徽章）、sizes 计算与首屏 preload 描述符
   sitePath.ts                 资源路径助手，自动加 base 前缀
   assets/
+    badges/                   羽迹里程碑徽章精选素材（6 枚，512×512 WebP）；构建时由 Sharp 编译为响应式 AVIF/WebP（/_astro/）
     subjects/                 透明底产品主体（手机、26 键与九宫格键盘卡片），明暗各一套；构建时由 Sharp 编译为响应式 AVIF/WebP（/_astro/）
     brand/                    四翼标识与 V2 光场底图（wing-*、light-field-*），由 Sharp 编译为带内容哈希的 AVIF/WebP
   layouts/BaseLayout.astro    <head>、首屏关键图 preload、跳转链接、主题色
@@ -102,6 +103,7 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 
 - **背景**：`.subject-scene` 用 `radial-gradient` + `linear-gradient` 绘制，四翼水印是独立的 `<picture>`。颜色全部来自 `tokens.css` 的 `--scene-*` 变量，浅色与深色各一套。任意尺寸、任意 DPR 下都平滑。
 - **主体**：`src/assets/subjects/*.webp` 是透明底 PNG 导出的独立素材，明暗各一套。构建时经 `src/media.ts` 与 Astro Sharp 管道按容器几何尺寸生成多档响应式 **AVIF + WebP**（带内容哈希 `/_astro/` URL），用 `drop-shadow` 做接触阴影和环境阴影，与背景分层。
+- **羽迹徽章**：`src/assets/badges/*.webp` 为源自 App `YujiBadges` 的 6 枚精选器物徽章（512×512 WebP，无损 alpha），经 `getYujiBadgeMedia()` 编译为 `160` / `280` 两档响应式 AVIF + WebP。
 
 主体的宽度不写死，由 CSS `aspect-ratio` 从图片自身比例推算——这样无论场景容器是什么形状，主体都不会被拉伸。水平居中用负 margin 而不是 `transform`，因为 `transform` 要留给 GSAP。
 

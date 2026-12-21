@@ -7,7 +7,12 @@ import SubjectScene, { type Subject } from "@/components/SubjectScene.astro";
 import WingMark from "@/components/WingMark.astro";
 import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getHeroSubjectPreloads, type SubjectName } from "@/media";
+import {
+	getHeroSubjectPreloads,
+	getYujiBadgeMedia,
+	type SubjectName,
+	type YujiBadgeName,
+} from "@/media";
 
 /** Framed iPhone 16 (@3x -> 860×1800) transparent subject helper. */
 const phone = (
@@ -89,6 +94,31 @@ const heroSubjects: Subject[] = [
 
 const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 
+const nineKeyDuoSubjects: Subject[] = [
+	keyboard(
+		"keyboard-ninekey",
+		30,
+		8,
+		74,
+		1,
+		"left",
+		"浅色外观下的 iPhone 中文九宫格侧栏分词键盘",
+		"light",
+		{ x: 35, bottom: 6, height: 50 },
+	),
+	keyboard(
+		"keyboard-ninekey",
+		70,
+		18,
+		74,
+		0,
+		"right",
+		"深色外观下的 iPhone 中文九宫格侧栏分词键盘",
+		"dark",
+		{ x: 66, bottom: 46, height: 48 },
+	),
+];
+
 const packagesSubjects: Subject[] = [
 	phone(
 		"phone-packages",
@@ -97,31 +127,7 @@ const packagesSubjects: Subject[] = [
 		91,
 		1,
 		"down",
-		"方案包目录：万象标准版使用中，以及雾凇、白霜、万象 Pro 与语法模型",
-	),
-];
-
-const layoutsSubjects: Subject[] = [
-	phone(
-		"phone-keyboard-tab",
-		27,
-		4,
-		90,
-		1,
-		"left",
-		"键盘首页：26 键与九宫格布局展开列表与快捷切换",
-		{ x: 50, bottom: 3, height: 92 },
-	),
-	keyboard(
-		"keyboard-ninekey",
-		68,
-		10,
-		58,
-		0,
-		"right",
-		"iPhone 九宫格侧栏分词键盘与候选栏",
-		undefined,
-		{ x: 75, bottom: 55, height: 39 },
+		"方案包目录：万象标准版使用中，以及雾凇、白霜、万象 Pro 方案包与语法模型",
 	),
 ];
 
@@ -196,34 +202,82 @@ const swipeSubjects: Subject[] = [
 	),
 ];
 
+const layouts = [
+	{
+		title: "拼音 26 键",
+		badge: "全拼 + 15 种双拼",
+		active: true,
+		description:
+			"覆盖自然码、小鹤、微软、搜狗、智能 ABC、紫光、拼音加加、首道、国标、万象、自然龙、汉心龙、乱序17、蓝天、大牛；支持 12 套双拼键位助记、还原全拼显示与 26 键数字九宫格。",
+	},
+	{
+		title: "中文九宫格",
+		badge: "iPhone · 双外形",
+		active: false,
+		description:
+			"提供顶栏分词与侧栏分词两种外形，可选数字优先或字母优先键帽、四向划动或长按横条字母手势，拼音空格上划直接出 0。",
+	},
+	{
+		title: "五笔",
+		badge: "随包内置 · 三版",
+		active: true,
+		description:
+			"内置蜻蜓五笔，86 / 98 / 新世纪三版码表零部署切换；支持五笔拼音混输、z 键拼音反查与万能通配，提供关闭、精简键名、完整字根三档字根键帽。",
+	},
+	{
+		title: "笔画",
+		badge: "iPhone · 内置",
+		active: false,
+		description:
+			"内置笔画输入法，提供标准布局与侧栏大键两种样式，不依赖方案包即可随时切换使用。",
+	},
+] as const;
+
 const packageList = [
 	{
 		name: "万象标准版",
-		summary: "随 App 自带，全拼与 9 种双拼、九宫格全拼开箱即用",
+		summary:
+			"全拼、15 种双拼与九宫格开箱即用，自带斜杠指令、声调筛词、补码反查与大字集常用优先",
+		badge: "随包自带",
+		active: true,
+	},
+	{
+		name: "蜻蜓五笔",
+		summary:
+			"86 / 98 / 新世纪三版码表零部署切换，支持 z 键拼音反查、万能通配与五笔拼音混输",
 		badge: "随包自带",
 		active: true,
 	},
 	{
 		name: "雾凇拼音",
-		summary: "口碑词库，支持全拼、7 种双拼与九宫格全拼",
+		summary: "每日更新现代热词，支持全拼、7 种双拼、九宫格与 uU 拼音拆字反查",
 		badge: "按需安装",
 		active: false,
 	},
 	{
 		name: "白霜拼音",
-		summary: "精调词频，可选墨奇辅助码与拆分注释",
+		summary:
+			"精修长句词频，支持全拼、6 种双拼与九宫格，独有候选栏中英互译与可选墨奇辅助码",
 		badge: "按需安装",
 		active: false,
 	},
 	{
-		name: "万象 Pro",
-		summary: "面向 26 键双拼与全拼，支持直接辅助码提速",
-		badge: "按需安装",
+		name: "万象 Pro 方案包",
+		summary:
+			"面向 26 键进阶，全拼与 15 种双拼可搭配自然码、小鹤、墨奇、虎码等 9 套直接 / 间接辅助码",
+		badge: "9 套辅助码",
+		active: false,
+	},
+	{
+		name: "万象轻量版",
+		summary: "体积更小，支持全拼、12 种双拼与九宫格，保留斜杠指令与成对包裹",
+		badge: "轻量无声调",
 		active: false,
 	},
 	{
 		name: "万象 LTS 语法模型",
-		summary: "独立增强包，提升长句与同音词候选排序准确度",
+		summary:
+			"独立增强包，提升长句与联想排序；iOS 26+ 支持 Apple 托管资源高速下载",
 		badge: "排序增强",
 		active: false,
 	},
@@ -240,30 +294,75 @@ const swipePresets = [
 	{ label: "YAML 导入导出", accent: false },
 ] as const;
 
-const details = [
+const swipeDetails = [
+	{
+		title: "直达符号面板",
+		summary: "26 键上划表情键直达符号页，常用标点与符号无需层层切换",
+	},
+	{
+		title: "光标与删键手势",
+		summary:
+			"双击空格出句号、长按空格移光标；退格长按连删，上划清空、下划多步撤回",
+	},
+	{
+		title: "九宫格手势与自定义短语",
+		summary:
+			"九宫格支持四向划动 / 长按横条与空格上划 0；按方案包本地维护自定义短语",
+	},
+] as const;
+
+const yujiBadgeSpecs: ReadonlyArray<{
+	name: YujiBadgeName;
+	title: string;
+	meta: string;
+}> = [
+	{ name: "chars-1k", title: "初毫", meta: "青白瓷 · 1 千字" },
+	{ name: "chars-10k", title: "万言", meta: "拉丝银 · 1 万字" },
+	{ name: "chars-50k", title: "铸字", meta: "古铜 · 5 万字" },
+	{ name: "chars-100k", title: "朱印", meta: "朱砂漆 · 10 万字" },
+	{ name: "streak-100", title: "百日长明", meta: "黑曜金 · 连续 100 天" },
+	{ name: "chars-1m", title: "传世", meta: "羊脂玉 · 100 万字" },
+];
+
+const yujiBadges = await Promise.all(
+	yujiBadgeSpecs.map(async (spec) => ({
+		...spec,
+		media: await getYujiBadgeMedia(spec.name),
+	})),
+);
+
+// Deterministic 18×5 (90-day) decorative heatmap pattern for the Yuji preview card.
+const yujiHeatmapLevels: readonly number[] = [
+	0, 1, 2, 1, 0, 2, 3, 2, 1, 2, 3, 4, 2, 1, 2, 3, 2, 1, 1, 2, 3, 2, 1, 3, 4, 3,
+	2, 1, 2, 3, 3, 2, 1, 4, 3, 2, 2, 1, 2, 3, 2, 2, 3, 4, 3, 2, 0, 2, 4, 3, 2, 2,
+	4, 3, 1, 0, 2, 2, 3, 1, 2, 3, 2, 3, 2, 1, 3, 4, 3, 3, 2, 4, 2, 1, 1, 2, 2, 0,
+	1, 2, 3, 2, 3, 2, 2, 3, 4, 2, 3, 4,
+];
+
+const trustDetails = [
+	{
+		title: "键盘不联网，权限边界清晰",
+		description:
+			"键盘扩展没有网络权限，基础中文打字、方案包读取、空间纠错与基础联想均不要求「允许完全访问」。开启后按需解锁按键音、触感、词典与触点校准持久保存、羽迹统计及键盘快启主 App，数据随时可在设置一键重置或删除。",
+		icon: "shield",
+	},
 	{
 		title: "一次往返，配好系统键盘",
 		description:
-			"六屏首启把添加键盘与可选的完全访问收进同一次系统设置往返，每步配有实时键面演示与手感试打，几分钟即可上手。",
+			"首启引导按拼音与五笔分流，把添加键盘与可选的完全访问收进同一次系统设置往返，每步配有实时键面演示与手感试打，几分钟即可上手。",
 		icon: "spark",
 	},
 	{
-		title: "本地持久学习，换包不丢设置",
+		title: "原子换包与灵动岛实况进度",
 		description:
-			"用户词典按方案包本地持久记录常用词；后台暂存就绪后原子换入新词库，升级或切包不中断当前输入，也不丢失全局偏好。",
+			"方案包下载校验并在后台暂存就绪后原子换入，切换或升级不中断输入，也不丢已学词典与全局偏好；下载与部署进度全程同步灵动岛与锁屏实况活动。",
 		icon: "layers",
 	},
 	{
-		title: "顺手的光标与删键手势",
+		title: "开源透明，尊重每一份上游词库",
 		description:
-			"长按退格键上划清空光标前文本、下划多步撤回；配合划动符号中的光标跳转与成对括号包裹，移动编辑同样利落。",
-		icon: "gesture",
-	},
-	{
-		title: "克制的权限边界",
-		description:
-			"键盘扩展不请求网络，核心中文打字不要求开启「允许完全访问」。震感、按键音、本地持久词典学习与仅存本机的输入统计完全按需决定。",
-		icon: "shield",
+			"内嵌开源 Rime（librime）引擎，内置与按需下载的方案包、语法模型及实录轴体音色均在 App 内「署名与许可」页完整列出作者、来源与许可全文。",
+		icon: "book",
 	},
 ] as const;
 ---
@@ -295,7 +394,7 @@ const details = [
 				<h1 id="hero-heading" class="hero-title">顺手的 Rime，装好就能打。</h1>
 
 				<p class="hero-subtitle">
-					内置万象标准版词库，支持九宫格与 26 键全拼、9 种双拼。日常输入全程留在本地。
+					内置万象标准版与蜻蜓五笔，覆盖全拼、15 种双拼、九宫格、五笔与笔画。纠错、联想与日常输入全程留在本地。
 				</p>
 
 				<AppStoreAction />
@@ -309,15 +408,146 @@ const details = [
 		</div>
 	</section>
 
-	<!-- Chapter 1: Packages & Offline (Asymmetric Split with V2 Grouped List) -->
+	<!-- Chapter 1: 4 Layouts & Input Methods -->
+	<section id="input" class="editorial-section editorial-section--tinted" aria-labelledby="input-heading">
+		<div class="container-editorial">
+			<div class="chapter-header" data-motion="chapter">
+				<span class="section-eyebrow">拼音 26 键 · 九宫格 · 五笔 · 笔画</span>
+				<h2 id="input-heading" class="chapter-title">拼音、双拼、九宫格与五笔，各记各的习惯。</h2>
+				<p class="chapter-lead">
+					每套布局独立绑定方案包与偏好，随手切换互不干扰。iPhone 支持全部四种布局，iPad 支持拼音 26 键与五笔。
+				</p>
+			</div>
+
+			<ul class="layout-grid" data-motion="card-stagger">
+				{layouts.map((item) => (
+					<li class="layout-card">
+						<div class="layout-card__head">
+							<h3 class="layout-card__title">{item.title}</h3>
+							<span class:list={["v2-row-badge", item.active && "v2-row-badge--active"]}>
+								{item.badge}
+							</span>
+						</div>
+						<p class="layout-card__desc">{item.description}</p>
+					</li>
+				))}
+			</ul>
+
+			<div class="layout-stage-frame showcase-figure">
+				<div class="showcase-frame">
+					<SubjectScene id="input-ninekey" variant="duo" subjects={nineKeyDuoSubjects} />
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Chapter 2: Local Smart Input Engine -->
+	<section id="engine" class="editorial-section" aria-labelledby="engine-heading">
+		<div class="container-editorial">
+			<div class="chapter-header" data-motion="chapter">
+				<span class="section-eyebrow">时空纠错 · 离线联想 · 模糊音 · 大字集</span>
+				<h2 id="engine-heading" class="chapter-title">打得准，接得顺，全在本地算。</h2>
+				<p class="chapter-lead">
+					把快打滚键纠偏、触点自校准、上屏联想与模糊音做进本地键盘引擎，日常敲击顺手跟指，输入内容始终留在设备里。
+				</p>
+			</div>
+
+			<ul class="engine-grid" data-motion="card-stagger">
+				<li class="engine-card">
+					<div class="engine-demo" aria-hidden="true">
+						<div class="engine-demo__row">
+							<span class="mini-key">q</span>
+							<span class="mini-key">i</span>
+							<span class="mini-key">n</span>
+							<span class="mini-key">g</span>
+							<span class="engine-demo__arrow">→</span>
+							<span class="mini-cand mini-cand--active">蜻蜓</span>
+						</div>
+						<div class="engine-demo__row">
+							<span class="mini-pill mini-pill--muted">helpo</span>
+							<span class="engine-demo__arrow">→</span>
+							<span class="mini-pill mini-pill--accent">hello</span>
+							<span class="mini-pill">⌫ 撤销</span>
+						</div>
+					</div>
+					<h3 class="engine-card__title">26 键时空概率纠错与双指滚键</h3>
+					<p class="engine-card__desc">
+						显式互斥触摸引擎承接高速双指滚键，减少吞字与乱序；中英文 26 键均支持空间概率纠错，纯英文自动纠错按退格即可一键撤销。
+					</p>
+				</li>
+
+				<li class="engine-card">
+					<div class="engine-demo" aria-hidden="true">
+						<div class="engine-demo__row">
+							<span class="mini-slot">
+								<span class="mini-slot__dot"></span>
+								<span>竖屏触点 · 在线校准</span>
+							</span>
+						</div>
+						<div class="engine-demo__row">
+							<span class="mini-slot">
+								<span class="mini-slot__dot"></span>
+								<span>横屏触点 · 在线校准</span>
+							</span>
+							<span class="mini-pill">仅存本机</span>
+						</div>
+					</div>
+					<h3 class="engine-card__title">横竖屏个性化触点校准</h3>
+					<p class="engine-card__desc">
+						按横竖屏分槽在线学习你的按键偏移习惯，在日常输入中逐步收紧误触范围；数据仅保存在本机，随时可在设置中一键重置。
+					</p>
+				</li>
+
+				<li class="engine-card">
+					<div class="engine-demo" aria-hidden="true">
+						<div class="engine-demo__row">
+							<span class="mini-pill">你好</span>
+							<span class="engine-demo__arrow">→</span>
+							<span class="mini-bar">
+								<span class="mini-cand mini-cand--active">吗</span>
+								<span class="mini-cand">呀</span>
+								<span class="mini-cand">世界</span>
+								<span class="mini-cand">👋</span>
+							</span>
+						</div>
+					</div>
+					<h3 class="engine-card__title">离线联想词与上下文重排</h3>
+					<p class="engine-card__desc">
+						文字上屏后在候选栏即时联想下一词与 Emoji，支持时间衰减学习、负反馈降权与自定义短语联动；装入语法模型后还可结合上下文本地重排。
+					</p>
+				</li>
+
+				<li class="engine-card">
+					<div class="engine-demo" aria-hidden="true">
+						<div class="engine-demo__row">
+							<span class="mini-pill">z = zh</span>
+							<span class="mini-pill">n = l</span>
+							<span class="mini-pill">an = ang</span>
+							<span class="mini-pill">fei = hui</span>
+						</div>
+						<div class="engine-demo__row">
+							<span class="mini-cand mini-cand--active">𠥴</span>
+							<span class="mini-pill">扩展 B–J</span>
+						</div>
+					</div>
+					<h3 class="engine-card__title">16 组全局模糊音与大字集显示</h3>
+					<p class="engine-card__desc">
+						声母 8 组、韵母 5 组、音节 3 组共 16 组双向规则一次配置，全系拼音方案包的 26 键与九宫格统一生效；内置大字集兜底字体，扩展 B–J 生僻字在候选栏清晰可辨（上屏后显示取决于宿主 App 字体）。
+					</p>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<!-- Chapter 3: Rime Package Ecosystem (Asymmetric Split with V2 Grouped List) -->
 	<section id="packages" class="editorial-section editorial-section--tinted" aria-labelledby="packages-heading">
 		<div class="container-editorial">
 			<div class="split-grid">
 				<div class="split-copy" data-motion="chapter">
-					<span class="section-eyebrow">内置词库 · 全程离线</span>
+					<span class="section-eyebrow">双包内置 · 按需扩展 · 选包指南</span>
 					<h2 id="packages-heading" class="chapter-title">开箱即打，词库随你换。</h2>
 					<p class="chapter-lead">
-						万象标准版随 App 自带，打开就能打中文，不用折腾 YAML。需要其他词库或辅助码时，在主 App 里按需安装，装好即离线运行。
+						万象标准版与蜻蜓五笔随 App 自带，装好就能打中文，不用折腾 YAML。需要现代热词、中英互译、9 套辅助码或语法排序时，按需下载并在后台原子换入；App 内置「选包指南与 Rime 玩法」图解，按习惯对号入座。
 					</p>
 
 					<ul class="v2-group-list" data-motion="group-stagger">
@@ -344,33 +574,14 @@ const details = [
 		</div>
 	</section>
 
-	<!-- Chapter 2: Layouts & Shuangpin (Wide Stage) -->
-	<section id="layouts" class="editorial-section" aria-labelledby="layouts-heading">
+	<!-- Chapter 4: Appearance, Haptics & Sound (Wide Stage + Dual-Theme Keyboard Strip) -->
+	<section id="feel" class="editorial-section" aria-labelledby="feel-heading">
 		<div class="container-editorial">
 			<div class="chapter-header" data-motion="chapter">
-				<span class="section-eyebrow">九宫格 · 全拼 · 9 种双拼</span>
-				<h2 id="layouts-heading" class="chapter-title">九宫格与 26 键，各记各的习惯。</h2>
-				<p class="chapter-lead">
-					iPhone 九宫格提供顶栏分词与侧栏分词两种外形；26 键支持全拼及自然码、小鹤、微软、搜狗、智能 ABC、紫光、拼音加加、首道、国标 9 种双拼。两种布局独立保存方案与设置，随手切换互不干扰。
-				</p>
-			</div>
-
-			<div class="showcase-figure">
-				<div class="showcase-frame">
-					<SubjectScene id="layouts" subjects={layoutsSubjects} />
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- Chapter 3: Appearance, Haptics & Sound (Wide Stage + Dual-Theme Keyboard Strip) -->
-	<section id="feel" class="editorial-section editorial-section--tinted" aria-labelledby="feel-heading">
-		<div class="container-editorial">
-			<div class="chapter-header" data-motion="chapter">
-				<span class="section-eyebrow">主题 · 震感 · 10 款轴体音色</span>
+				<span class="section-eyebrow">双主题 · 高度缩放 · 10 款轴体音色</span>
 				<h2 id="feel-heading" class="chapter-title">看得清，按下去也有回响。</h2>
 				<p class="chapter-lead">
-					暖白与深褐自适应的蜻蜓主题，与贴近原生的经典主题随时切换。所有高度、编码位置与手感档位即调即看，按起来清脆利落。
+					暖白与深褐自适应的蜻蜓主题，与明暗自适应的经典主题随时切换。5 档键盘高度与基准字号联动缩放，搭配按键气泡开关、实时示例预览与异步音色触感，即调即看。
 				</p>
 			</div>
 
@@ -383,20 +594,24 @@ const details = [
 			<div class="feel-meta-bar" data-motion="card-stagger">
 				<div class="feel-card">
 					<div class="feel-card__head">
-						<h3 class="feel-card__title">5 档键盘高度</h3>
+						<h3 class="feel-card__title">5 档高度与字号缩放</h3>
 						<span class="step-ramp" aria-hidden="true">
 							<span></span><span></span><span></span><span></span><span></span>
 						</span>
 					</div>
-					<p class="feel-card__desc">从最矮到最高五档可调，搭配输入框内或候选区编码显示，实时预览零猜测。</p>
+					<p class="feel-card__desc">
+						从最矮到最高五档联动缩放基准字号，支持输入框内 / 候选区编码显示与按键气泡开关，跨布局实时预览。
+					</p>
 				</div>
 
 				<div class="feel-card">
 					<div class="feel-card__head">
-						<h3 class="feel-card__title">10 款轴体按键音</h3>
+						<h3 class="feel-card__title">10 款机械轴实录音色</h3>
 						<span class="v2-row-badge v2-row-badge--active">Oreo · MX · Topre</span>
 					</div>
-					<p class="feel-card__desc">内置 Oreo classic、Cherry MX 红/茶/黑/青轴（ABS/PBT）、水晶紫与 Topre 静电容音色。</p>
+					<p class="feel-card__desc">
+						收录 Oreo classic、Cherry MX 红/茶/黑/青轴（ABS/PBT）、水晶紫与 Topre 静电容采样，音频异步触发不阻塞打字。
+					</p>
 				</div>
 
 				<div class="feel-card">
@@ -404,7 +619,9 @@ const details = [
 						<h3 class="feel-card__title">4 档触感反馈</h3>
 						<span class="v2-row-badge">关 · 弱 · 中 · 强</span>
 					</div>
-					<p class="feel-card__desc">轻重反馈独立控制，主 App 内轻点即试；开启系统完全访问后自动在键盘生效。</p>
+					<p class="feel-card__desc">
+						轻重反馈独立控制，主 App 内轻点即试；开启系统完全访问后自动在键盘生效。
+					</p>
 				</div>
 			</div>
 
@@ -416,21 +633,32 @@ const details = [
 		</div>
 	</section>
 
-	<!-- Chapter 4: Swipe Symbols (Reversed Asymmetric Split) -->
-	<section id="swipe" class="editorial-section" aria-labelledby="swipe-heading">
+	<!-- Chapter 5: Swipe Symbols & Editing Gestures (Reversed Asymmetric Split) -->
+	<section id="swipe" class="editorial-section editorial-section--tinted" aria-labelledby="swipe-heading">
 		<div class="container-editorial">
 			<div class="split-grid split-grid--reversed">
 				<div class="split-copy" data-motion="chapter">
-					<span class="section-eyebrow">7 套内置预设 · YAML 可编</span>
-					<h2 id="swipe-heading" class="chapter-title">符号一划即出，不用反复切面板。</h2>
+					<span class="section-eyebrow">7 套内置预设 · YAML 可编 · 编辑手势</span>
+					<h2 id="swipe-heading" class="chapter-title">符号一划即出，编辑不离指尖。</h2>
 					<p class="chapter-lead">
-						26 键支持字母键上划与下划符号、成对括号包裹、快捷文本与引擎指令。写 Markdown 文档下划直出标题与代码块，连终端也能顺手输入常用命令；想细调时，可视化编辑或直接导出 YAML。
+						26 键支持字母键上划与下划符号、成对括号包裹、快捷文本、光标自动落位与引擎指令。Markdown 预设按频率编排，写文档与敲终端都少切面板；想细调时，可视化编辑或直接导入导出 YAML。
 					</p>
 
 					<ul class="preset-chips" aria-label="内置划动预设">
 						{swipePresets.map((item) => (
 							<li class:list={["preset-chip", item.accent && "preset-chip--accent"]}>
 								{item.label}
+							</li>
+						))}
+					</ul>
+
+					<ul class="v2-group-list v2-group-list--compact" data-motion="group-stagger">
+						{swipeDetails.map((item) => (
+							<li class="v2-group-row">
+								<div class="v2-group-row__main">
+									<span class="v2-group-row__title">{item.title}</span>
+									<span class="v2-group-row__sub">{item.summary}</span>
+								</div>
 							</li>
 						))}
 					</ul>
@@ -445,18 +673,81 @@ const details = [
 		</div>
 	</section>
 
-	<!-- Chapter 5: Crisp Shipped Details (Zero fluff, zero disclaimers) -->
-	<section id="details" class="editorial-section editorial-section--tinted" aria-labelledby="details-heading">
+	<!-- Chapter 6: Yuji — Local Typing Journal & Milestone Badges -->
+	<section id="yuji" class="editorial-section" aria-labelledby="yuji-heading">
+		<div class="container-editorial">
+			<div class="yuji-card">
+				<div class="yuji-copy" data-motion="chapter">
+					<span class="section-eyebrow">羽迹 · 纯本地记录</span>
+					<h2 id="yuji-heading" class="chapter-title">每一行字，皆有迹可循。</h2>
+					<p class="chapter-lead">
+						开启系统完全访问后，蜻蜓会在本机默默记下累计上屏字数与连续书写天数，绘成 90 天朱砂热力图，点亮 12 枚器物材质里程碑印记，支持 3D 翻面赏玩与纪念卡分享。全部数据留在设备里，不上传云端。
+					</p>
+
+					<ul class="preset-chips" aria-label="羽迹特性">
+						<li class="preset-chip preset-chip--accent">90 天朱砂热力图</li>
+						<li class="preset-chip">8 枚字数 + 4 枚节律印记</li>
+						<li class="preset-chip">需完全访问 · 可随时关闭</li>
+					</ul>
+				</div>
+
+				<div class="yuji-visual">
+					<ul class="yuji-badges" data-motion="card-stagger">
+						{yujiBadges.map((badge) => (
+							<li class="yuji-badge">
+								<picture class="yuji-badge__media">
+									<source
+										srcset={badge.media.avifSrcSet}
+										sizes="(max-width: 479px) 38vw, 120px"
+										type="image/avif"
+									/>
+									<img
+										class="yuji-badge__img"
+										src={badge.media.webpSrc}
+										srcset={badge.media.webpSrcSet}
+										sizes="(max-width: 479px) 38vw, 120px"
+										alt={`${badge.title}徽章（${badge.meta}）`}
+										width={badge.media.width}
+										height={badge.media.height}
+										loading="lazy"
+										decoding="async"
+									/>
+								</picture>
+								<span class="yuji-badge__title">{badge.title}</span>
+								<span class="yuji-badge__meta">{badge.meta}</span>
+							</li>
+						))}
+					</ul>
+
+					<div class="yuji-heatmap-wrap" aria-hidden="true">
+						<div class="yuji-heatmap">
+							{yujiHeatmapLevels.map((level) => (
+								<span class="yuji-heatmap__cell" data-level={level}></span>
+							))}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Chapter 7: Offline Boundary & Engineering Craft -->
+	<section id="trust" class="editorial-section editorial-section--tinted" aria-labelledby="trust-heading">
 		<div class="container-editorial">
 			<div class="chapter-header" data-motion="chapter">
-				<span class="section-eyebrow">细处见顺手</span>
-				<h2 id="details-heading" class="chapter-title">把每天都会碰到的细节做好</h2>
+				<span class="section-eyebrow">本地离线 · 细处见克制</span>
+				<h2 id="trust-heading" class="chapter-title">把边界和细节都讲清楚</h2>
 			</div>
 
 			<ul class="details-grid" data-motion="card-stagger">
-				{details.map((item) => (
+				{trustDetails.map((item) => (
 					<li class="detail-card">
 						<span class="detail-card__icon" aria-hidden="true">
+							{item.icon === "shield" && (
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+								</svg>
+							)}
 							{item.icon === "spark" && (
 								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 									<path d="M12 3v3" /><path d="M12 18v3" /><path d="m4.93 4.93 2.12 2.12" /><path d="m16.95 16.95 2.12 2.12" /><path d="M3 12h3" /><path d="M18 12h3" /><path d="m4.93 19.07 2.12-2.12" /><path d="m16.95 7.05 2.12-2.12" />
@@ -467,14 +758,10 @@ const details = [
 									<polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" />
 								</svg>
 							)}
-							{item.icon === "gesture" && (
+							{item.icon === "book" && (
 								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-									<path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" /><line x1="18" y1="9" x2="12" y2="15" /><line x1="12" y1="9" x2="18" y2="15" />
-								</svg>
-							)}
-							{item.icon === "shield" && (
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-									<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+									<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+									<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
 								</svg>
 							)}
 						</span>
@@ -674,7 +961,7 @@ const details = [
 		}
 
 		const lazyImgs = document.querySelectorAll<HTMLImageElement>(
-			'[data-motion="subject"] img[loading="lazy"]',
+			'[data-motion="subject"] img[loading="lazy"], .yuji-badge__img[loading="lazy"]',
 		);
 		for (const img of lazyImgs) {
 			if (img.complete) continue;
