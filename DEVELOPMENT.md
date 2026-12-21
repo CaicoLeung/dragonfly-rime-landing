@@ -105,7 +105,7 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 现在拆成两层：
 
 - **背景**：`.subject-scene` 用 `radial-gradient` + `linear-gradient` 绘制，四翼水印是独立的 `<picture>`。颜色全部来自 `tokens.css` 的 `--scene-*` 变量，浅色与深色各一套。任意尺寸、任意 DPR 下都平滑。
-- **主体**：`src/assets/subjects/*.webp` 是透明底 PNG 导出的独立素材，明暗各一套。构建时经 `src/media.ts` 与 Astro Sharp 管道按容器几何尺寸生成多档响应式 **AVIF + WebP**（带内容哈希 `/_astro/` URL），用 `drop-shadow` 做接触阴影和环境阴影，与背景分层。
+- **主体**：`src/assets/subjects/*.webp` 是透明底 PNG 导出的独立素材，明暗各一套。构建时经 `src/media.ts` 与 Astro Sharp 管道按容器几何尺寸生成多档响应式 **AVIF + WebP**（带内容哈希 `/_astro/` URL），用圆角盒子的 `box-shadow` 画接触阴影和环境阴影（见下文「主体阴影用 box-shadow，不用 filter」），与背景分层。
 - **羽迹徽章**：`src/assets/badges/*.webp` 为源自 App `YujiBadges` 的 6 枚精选器物徽章（512×512 WebP，无损 alpha），经 `getYujiBadgeMedia()` 编译为 `160` / `280` 两档响应式 AVIF + WebP。
 
 主体的宽度不写死，由 CSS `aspect-ratio` 从图片自身比例推算——这样无论场景容器是什么形状，主体都不会被拉伸。水平居中用负 margin 而不是 `transform`，因为 `transform` 要留给 GSAP。
@@ -128,7 +128,17 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 
 - 首屏：文案逐条入场，两个主体从左右滑入。
 - 章节标题、场景卡片：滚动到视口 86% 时入场，`once: true`。
-- 章节主体：容器从各自方向滑入，后面的主体位移更大以形成纵深；内层图片随滚动做按比例的轻微视差漂移（`scrub`），与容器入场位移分离互不冲突。
+- 章节主体：容器从各自方向滑入，后面的主体位移更大以形成纵深；同一个 `<picture>` 再随滚动做按比例的轻微视差漂移（`scrub`）。视差用 `yPercent`、入场用 `x`/`y`，GSAP 把二者当作独立的变换分量，共存于一个 `transform` 互不冲突。
+
+合成层约定（改动前先用 DevTools 的 Layers 面板对照）：
+
+- 样式表里不写常驻 `will-change`。每个被提升的元素在存活期间都占一张 GPU 纹理，所以只在场景靠近视口时由脚本提升（`promoteWhileNear`），滚出视口半个屏后再释放；只动一次的元素在动画结束时 `clearProps`。入场全部结束后，页面的合成层从 13–32 个降到 5 个，加载时首屏之外的场景一个都不提升。
+- 主体比视差范围提前半个视口提升（`top bottom+=50%`）：带模糊阴影的图层光栅更慢，要赶在入场动画开始前画好。
+- 视差位移放在主体 wrapper（`.subject-scene__item`，内含阴影伪元素和 `<picture>`）上：一个主体只占一个合成层，阴影随图层一起只光栅一次。
+- `ScrollTrigger.config({ ignoreMobileResize: true })`：移动端地址栏收起会触发 `resize`，不忽略的话每次都要在滚动途中重新测量全部触发器。
+- 不要用 `img.decode()` 做「预解码」：合成器光栅走的是另一套解码缓存，实测只是把解码次数翻倍。
+
+**每帧开销**：主体阴影原先的实时 `drop-shadow` 约占稳定视差滚动时 GPU 主线程时间的一半，已改为 `box-shadow`（见「主体阴影用 box-shadow，不用 filter」）。导航栏毛玻璃实测不是瓶颈。
 
 无障碍：
 
@@ -137,6 +147,21 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 - 导航是唯一使用毛玻璃的层，内容层保持实色。
 
 **一个坑**：GSAP 的 `gsap.utils.toArray("> *", scope)` 会抛 `'> *' is not a valid selector`——它把字符串直接交给 `element.querySelectorAll`，而原生 API 不接受以 `>` 开头的相对选择器。而且这个错误不会出现在浏览器控制台（被 Vite 的模块加载器吞了），只表现为后续初始化全部静默失效。用 `:scope > *`。
+
+### 主体阴影用 box-shadow，不用 filter
+
+主体原先用 `filter: drop-shadow()` 画接触阴影和环境阴影。滤镜作用在合成层上时，GPU 每帧都要重跑一遍模糊；无头 Chrome trace 显示它约占稳定视差滚动时 GPU 主线程时间的一半。改成圆角盒子的 `box-shadow` 后，阴影在图层光栅时画进纹理，滚动时只是平移。同一脚本实测（1440×900 @2x 与 390×844 @3x，各 3 次均值）：稳定视差阶段 GPU 主线程忙碌时间桌面 −47%、移动端 −39%。
+
+视觉为什么能保持不变：
+
+- 所有主体素材的 alpha 轮廓都是纯圆角矩形（6 台手机共用同一份 alpha，两张键盘共用一份，四边平直、无凸起），模糊一个圆角矩形和模糊素材轮廓是同一件事。
+- 圆角半径是从源素材 alpha 拟合出来的：手机 `15% / 7.25%`，键盘 `3.6% / 4.7%`（由 `data-shape` 选择）。
+- **`drop-shadow()` 的长度是标准差，`box-shadow` 的长度是半径（σ = 半径 / 2）**，所以数值要翻倍：`drop-shadow(0 10px 14px …)` 对应 `box-shadow: 0 10px 28px …`。偏移和颜色沿用原有 token。
+- 在 1440 / 1024 / 820 / 744 / 390 五个视口、明暗两套下与旧滤镜逐像素对比：阴影光晕平均差 0.3–0.4/255，最大 6/255；剩余差别只在主体轮廓那一像素宽的抗锯齿边上。
+
+没有采用「把阴影烘焙进位图」：阴影是固定的 CSS 像素，而位图里的模糊会随主体缩放。实测各主体的渲染高度随视口在 0.68–2 倍之间变化（iPad mini 竖屏是手机的 2 倍，分栏场景在 760–879px 单栏时 1.6 倍），烘焙后 iPad 上会明显偏离现状；要压到 ±10% 需要约 7 档尺寸 × 角色 × 主题的贴图。
+
+换素材时注意：如果新的主体轮廓不再是圆角矩形（例如带侧键、异形卡片），要重新拟合 `--subject-radius`；差得太多就回到 `drop-shadow` 或改用烘焙贴图。羽迹徽章形状不规则，仍用 `drop-shadow`——它揭示后不再单独成层，滤镜只在光栅时算一次。
 
 ### 为什么不用 React
 

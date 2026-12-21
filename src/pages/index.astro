@@ -302,6 +302,11 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 
 	gsap.registerPlugin(ScrollTrigger);
 
+	// Mobile browsers fire `resize` whenever the address bar collapses mid-scroll; each one would
+	// re-measure every trigger during the gesture. Only a real width change (or a > 25% height
+	// change) is worth a refresh.
+	ScrollTrigger.config({ ignoreMobileResize: true });
+
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 	document.documentElement.removeAttribute("data-motion-pending");
 
@@ -313,6 +318,23 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 					? { x: 72, y: 20 }
 					: { x: 0, y: 54 };
 
+		/**
+		 * `will-change: transform` is deliberately absent from the stylesheet: every promoted element
+		 * costs a GPU texture for as long as it lives. A scene's subjects are promoted half a viewport
+		 * before their parallax range begins — early enough for the rasteriser to draw their blurred
+		 * shadows ahead of the entrance — and released only once the scene has scrolled well past.
+		 */
+		const promoteWhileNear = (frame: HTMLElement, subjects: HTMLElement[]) =>
+			ScrollTrigger.create({
+				trigger: frame,
+				start: "top bottom+=50%",
+				end: "bottom top-=50%",
+				onToggle: (self) => {
+					const value = self.isActive ? "transform" : "";
+					for (const el of subjects) el.style.willChange = value;
+				},
+			});
+
 		// ---- Hero: V2 four-wing lift + shadow bloom, copy stagger, then dual subjects ----
 		const wing = document.querySelector<HTMLElement>("[data-motion=\"hero-mark\"] .hero-mark__wing");
 		const wingShadow = document.querySelector<HTMLElement>("[data-motion=\"hero-mark\"] .hero-mark__shadow");
@@ -320,33 +342,46 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 		const heroFrame = document.querySelector<HTMLElement>("[data-motion=\"hero-figure\"] .showcase-frame");
 		const heroSubjects = gsap.utils.toArray<HTMLElement>("[data-motion=\"hero-figure\"] [data-motion=\"subject\"]");
 
-		if (wing) gsap.set(wing, { opacity: 0, y: 12, scale: 0.96 });
-		if (wingShadow) gsap.set(wingShadow, { opacity: 0, scaleX: 0.78 });
+		if (wing) gsap.set(wing, { opacity: 0, y: 12, scale: 0.96, willChange: "transform, opacity" });
+		if (wingShadow) gsap.set(wingShadow, { opacity: 0, scaleX: 0.78, willChange: "transform, opacity" });
 		gsap.set(heroItems, { opacity: 0, y: 18 });
 		if (heroFrame) gsap.set(heroFrame, { opacity: 0, y: 32, scale: 0.985 });
 		heroSubjects.forEach((el) => {
 			gsap.set(el, { ...offsetFor(el.dataset.from ?? "down"), opacity: 0 });
 		});
 
+		// Each tween clears its transform (and hint) on landing, so nothing that animates only once
+		// keeps a compositor layer for the rest of the session.
 		const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
 		if (wing) {
-			heroTl.to(wing, { opacity: 1, y: 0, scale: 1, duration: 0.62 }, 0.06);
+			heroTl.to(
+				wing,
+				{ opacity: 1, y: 0, scale: 1, duration: 0.62, clearProps: "transform,opacity,willChange" },
+				0.06,
+			);
 		}
 		if (wingShadow) {
-			heroTl.to(wingShadow, { opacity: 1, scaleX: 1, duration: 0.66 }, 0.14);
+			heroTl.to(
+				wingShadow,
+				{ opacity: 1, scaleX: 1, duration: 0.66, clearProps: "transform,opacity,willChange" },
+				0.14,
+			);
 		}
 		heroTl
-			.to(heroItems, { opacity: 1, y: 0, duration: 0.68, stagger: 0.08 }, 0.16)
-			.to(heroFrame, { opacity: 1, y: 0, scale: 1, duration: 0.85 }, 0.34)
+			.to(heroItems, { opacity: 1, y: 0, duration: 0.68, stagger: 0.08, clearProps: "transform" }, 0.16)
+			.to(heroFrame, { opacity: 1, y: 0, scale: 1, duration: 0.85, clearProps: "transform" }, 0.34)
 			.to(
 				heroSubjects,
-				{ opacity: 1, x: 0, y: 0, duration: 1.0, stagger: 0.14 },
+				{ opacity: 1, x: 0, y: 0, duration: 1.0, stagger: 0.14, clearProps: "transform" },
 				0.42,
 			);
 
 		// Subtle scroll parallax on V2 hero keycap grid (static when idle)
 		const heroGrid = document.querySelector<HTMLElement>("[data-motion=\"hero-grid\"]");
 		if (heroGrid) {
+			// Promoted from the start because the grid is on screen at load. The trigger reports
+			// progress 0 (inactive) at the very top, so it is released only once the hero scrolls away.
+			heroGrid.style.willChange = "transform";
 			gsap.to(heroGrid, {
 				y: 52,
 				ease: "none",
@@ -355,6 +390,12 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 					start: "top top",
 					end: "bottom top",
 					scrub: 0.6,
+					onLeave: () => {
+						heroGrid.style.willChange = "";
+					},
+					onEnterBack: () => {
+						heroGrid.style.willChange = "transform";
+					},
 				},
 			});
 		}
@@ -414,24 +455,31 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 				gsap.set(el, { x: base.x * depth, y: base.y * depth, opacity: 0 });
 			});
 
+			// Promoted ahead of the parallax range so the blurred shadows are rasterised before the entrance.
+			// Scenes that start far down the page are left unpromoted until they come near.
+			const layer = promoteWhileNear(frame, subjects);
+			const current = layer.scroll();
+			const initial = current >= layer.start && current <= layer.end ? "transform" : "";
+			for (const el of subjects) el.style.willChange = initial;
+
 			gsap
 				.timeline({
 					scrollTrigger: { trigger: frame, start: "top 84%", once: true },
 					defaults: { ease: "power3.out" },
 				})
-				.to(frame, { opacity: 1, y: 0, scale: 1, duration: 0.82 }, 0)
+				.to(frame, { opacity: 1, y: 0, scale: 1, duration: 0.82, clearProps: "transform" }, 0)
 				.to(
 					subjects,
 					{ x: 0, y: 0, opacity: 1, duration: 1.02, stagger: { each: 0.14, from: "end" } },
 					0.08,
 				);
 
-			// Differential depth parallax on scroll (on inner <img> to avoid colliding with entrance `y`)
+			// Depth parallax. `yPercent` is tracked separately from the entrance `x`/`y`, so both share one
+			// transform without colliding. It moves the whole subject wrapper, so each subject is a single
+			// compositor layer and its box-shadow is re-used as-is instead of being redrawn.
 			subjects.forEach((el, i) => {
-				const img = el.querySelector<HTMLImageElement>("img");
-				if (!img) return;
 				gsap.fromTo(
-					img,
+					el,
 					{ yPercent: 0 },
 					{
 						yPercent: i === 0 ? -3 : -1.5,

@@ -96,77 +96,81 @@ const placement = (s: Subject) => {
 				subject.z === maxZ && "subject-scene__item--front",
 			];
 			return (
-				<picture
+				<div
 					class={classes.filter(Boolean).join(" ")}
 					data-motion="subject"
 					data-from={subject.from}
+					data-shape={subject.name.startsWith("phone") ? "phone" : "keyboard"}
 					style={placementVars}
 				>
-					{subject.theme === undefined ? (
-						<>
-							<source
-								srcset={media.darkAvifSrcSet}
-								sizes={sizes}
-								media="(prefers-color-scheme: dark)"
-								type="image/avif"
-							/>
-							<source
-								srcset={media.darkWebpSrcSet}
-								sizes={sizes}
-								media="(prefers-color-scheme: dark)"
-								type="image/webp"
-							/>
-							<source
-								srcset={media.lightAvifSrcSet}
-								sizes={sizes}
-								type="image/avif"
-							/>
-							<img
-								src={media.lightWebpSrc}
-								srcset={media.lightWebpSrcSet}
-								sizes={sizes}
-								alt={subject.alt}
-								width={subject.width}
-								height={subject.heightPx}
-								loading={subject.priority ? "eager" : "lazy"}
-								fetchpriority={subject.priority ? "high" : "auto"}
-								decoding="async"
-							/>
-						</>
-					) : (
-						<>
-							<source
-								srcset={
-									subject.theme === "dark"
-										? media.darkAvifSrcSet
-										: media.lightAvifSrcSet
-								}
-								sizes={sizes}
-								type="image/avif"
-							/>
-							<img
-								src={
-									subject.theme === "dark"
-										? media.darkWebpSrc
-										: media.lightWebpSrc
-								}
-								srcset={
-									subject.theme === "dark"
-										? media.darkWebpSrcSet
-										: media.lightWebpSrcSet
-								}
-								sizes={sizes}
-								alt={subject.alt}
-								width={subject.width}
-								height={subject.heightPx}
-								loading={subject.priority ? "eager" : "lazy"}
-								fetchpriority={subject.priority ? "high" : "auto"}
-								decoding="async"
-							/>
-						</>
-					)}
-				</picture>
-			);
-		})
+					{/* The shadow is a ::before box-shadow on the wrapper; the picture carries only the pixels. */}
+					<picture class="subject-scene__figure">
+						{subject.theme === undefined ? (
+								<>
+									<source
+										srcset={media.darkAvifSrcSet}
+										sizes={sizes}
+										media="(prefers-color-scheme: dark)"
+										type="image/avif"
+									/>
+									<source
+										srcset={media.darkWebpSrcSet}
+										sizes={sizes}
+										media="(prefers-color-scheme: dark)"
+										type="image/webp"
+									/>
+									<source
+										srcset={media.lightAvifSrcSet}
+										sizes={sizes}
+										type="image/avif"
+									/>
+									<img
+										src={media.lightWebpSrc}
+										srcset={media.lightWebpSrcSet}
+										sizes={sizes}
+										alt={subject.alt}
+										width={subject.width}
+										height={subject.heightPx}
+										loading={subject.priority ? "eager" : "lazy"}
+										fetchpriority={subject.priority ? "high" : "auto"}
+										decoding="async"
+									/>
+								</>
+							) : (
+								<>
+									<source
+										srcset={
+											subject.theme === "dark"
+												? media.darkAvifSrcSet
+												: media.lightAvifSrcSet
+										}
+										sizes={sizes}
+										type="image/avif"
+									/>
+									<img
+										src={
+											subject.theme === "dark"
+												? media.darkWebpSrc
+												: media.lightWebpSrc
+										}
+										srcset={
+											subject.theme === "dark"
+												? media.darkWebpSrcSet
+												: media.lightWebpSrcSet
+										}
+										sizes={sizes}
+										alt={subject.alt}
+										width={subject.width}
+										height={subject.heightPx}
+										loading={subject.priority ? "eager" : "lazy"}
+										fetchpriority={subject.priority ? "high" : "auto"}
+										decoding="async"
+									/>
+								</>
+							)}
+						</picture>
+					</div>
+				);
+			})
 	}
 </div>
