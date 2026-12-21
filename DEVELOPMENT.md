@@ -21,6 +21,7 @@
 astro.config.mjs              站点配置：base 路径、site、Tailwind 插件
 src/
   config/site.ts              品牌名、描述、App Store 链接等唯一配置位
+  data/home.ts                首页章节文案、方案列表、徽章元数据与场景几何配置
   media.ts                    统一媒体管道：响应式 AVIF/WebP 尺寸映射（含主体、羽迹徽章）、sizes 计算与首屏 preload 描述符
   sitePath.ts                 资源路径助手，自动加 base 前缀
   assets/
@@ -39,6 +40,8 @@ src/
     HeroAtmosphere.astro      V2 页面级暖光场、光场底图与渐变键帽方格背景
     WingMark.astro            明暗自适应四翼标识
     SubjectScene.astro        一个章节的「V2 暖色舞台 + 若干主体」容器（支持 wide / portrait / duo）
+    EngineSection.astro       第 2 章本地智能输入内核（含扩展 B 矢量字形微演示）
+    YujiSection.astro         第 6 章羽迹（6 枚器物徽章与 90 天朱砂热力图）
     SiteHeader.astro          浮动导航（唯一使用毛玻璃的层）
     SiteFooter.astro
     AppStoreAction.astro      按 appStoreUrl → testFlightUrl → 即将上线三态自动切换
@@ -137,7 +140,7 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 
 ### 为什么不用 React
 
-第一版用了 React islands 做交互式键盘演示。后来方向改为「让访客去装 App 体验」，页面上不再有任何客户端状态，React、Motion、react-icons 全部移除。好处是构建产物只有 GSAP 一个依赖，首页 JS 约 116 KB（含 GSAP 与 ScrollTrigger），CSS 约 31 KB。
+第一版用了 React islands 做交互式键盘演示。后来方向改为「让访客去装 App 体验」，页面上不再有任何客户端状态，React、Motion、react-icons 全部移除。好处是构建产物只有 GSAP 一个依赖，首页 JS 约 117 KB（含 GSAP 与 ScrollTrigger），CSS 约 37 KB。
 
 ## 上架前要改的地方
 

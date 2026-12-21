@@ -1,0 +1,68 @@
+---
+import { yujiBadgeSpecs, yujiHeatmapLevels } from "@/data/home";
+import { getYujiBadgeMedia } from "@/media";
+
+const yujiBadges = await Promise.all(
+	yujiBadgeSpecs.map(async (spec) => ({
+		...spec,
+		media: await getYujiBadgeMedia(spec.name),
+	})),
+);
+---
+
+<section id="yuji" class="editorial-section" aria-labelledby="yuji-heading">
+	<div class="container-editorial">
+		<div class="yuji-card">
+			<div class="yuji-copy" data-motion="chapter">
+				<span class="section-eyebrow">羽迹 · 纯本地记录</span>
+				<h2 id="yuji-heading" class="chapter-title">每一行字，皆有迹可循。</h2>
+				<p class="chapter-lead">
+					开启系统完全访问后，蜻蜓会在本机默默记下累计上屏字数与连续书写天数，绘成 90 天朱砂热力图，点亮 12 枚器物材质里程碑印记，支持 3D 翻面赏玩与纪念卡分享。全部数据留在设备里，不上传云端。
+				</p>
+
+				<ul class="preset-chips" aria-label="羽迹特性">
+					<li class="preset-chip preset-chip--accent">90 天朱砂热力图</li>
+					<li class="preset-chip">8 枚字数 + 4 枚节律印记</li>
+					<li class="preset-chip">需完全访问 · 可随时关闭</li>
+				</ul>
+			</div>
+
+			<div class="yuji-visual">
+				<ul class="yuji-badges" data-motion="card-stagger">
+					{yujiBadges.map((badge) => (
+						<li class="yuji-badge">
+							<picture class="yuji-badge__media">
+								<source
+									srcset={badge.media.avifSrcSet}
+									sizes={badge.media.sizes}
+									type="image/avif"
+								/>
+								<img
+									class="yuji-badge__img"
+									src={badge.media.webpSrc}
+									srcset={badge.media.webpSrcSet}
+									sizes={badge.media.sizes}
+									alt={`${badge.title}徽章（${badge.meta}）`}
+									width={badge.media.width}
+									height={badge.media.height}
+									loading="lazy"
+									decoding="async"
+								/>
+							</picture>
+							<span class="yuji-badge__title">{badge.title}</span>
+							<span class="yuji-badge__meta">{badge.meta}</span>
+						</li>
+					))}
+				</ul>
+
+				<div class="yuji-heatmap-wrap" aria-hidden="true">
+					<div class="yuji-heatmap">
+						{yujiHeatmapLevels.map((level) => (
+							<span class="yuji-heatmap__cell" data-level={level}></span>
+						))}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

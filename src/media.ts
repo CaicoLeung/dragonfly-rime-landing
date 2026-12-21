@@ -49,6 +49,7 @@ export interface YujiBadgeMedia {
 	avifSrcSet: string;
 	webpSrc: string;
 	webpSrcSet: string;
+	sizes: string;
 	width: number;
 	height: number;
 }
@@ -114,6 +115,9 @@ const LIGHT_FIELD_WEBP_QUALITY = 80;
 const PHONE_WIDTHS = [420, 600, 860];
 const KEYBOARD_WIDTHS = [500, 1000, 1220];
 const YUJI_BADGE_WIDTHS = [160, 280];
+/** Matches `.yuji-badge__media` CSS `width: clamp(4.25rem, 11vw, 5.25rem)` (68px–84px). */
+export const YUJI_BADGE_SIZES =
+	"(max-width: 618px) 68px, (max-width: 764px) 11vw, 84px";
 const WING_WIDTH = 320;
 const WING_HEIGHT = 162;
 const LIGHT_FIELD_WIDTH = 760;
@@ -260,6 +264,7 @@ export async function getYujiBadgeMedia(
 		avifSrcSet: avif.srcSet.attribute,
 		webpSrc: webp.src,
 		webpSrcSet: webp.srcSet.attribute,
+		sizes: YUJI_BADGE_SIZES,
 		width: maxWidth,
 		height: maxWidth,
 	};
