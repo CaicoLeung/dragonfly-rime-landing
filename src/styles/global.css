@@ -566,8 +566,9 @@ a.cta-button:active {
  * composited element a filter makes the GPU re-run its blur on every frame the layer is drawn; a
  * box-shadow is rasterised once into the layer's texture. Both are the same Gaussian: every subject
  * asset has a plain rounded-rectangle alpha silhouette, and the radii above were fitted to that alpha.
- * Measured against the old filter in Chrome at five viewports in both themes, the halo differs by
- * 0.3–0.4/255 on average and 6/255 at most.
+ * Measured against the old filter in Chrome at five viewports in both themes, the shadow halo
+ * differs by 0.3–0.4/255 on average and 6/255 at most. Only the subject's own 1px anti-aliased
+ * outline differs more (up to ~25/255), which is invisible.
  *
  * `drop-shadow()` lengths are standard deviations while `box-shadow` lengths are radii (σ = radius / 2),
  * so the former `drop-shadow(0 10px 14px …)` is `0 10px 28px …` here. Offsets and colours are the

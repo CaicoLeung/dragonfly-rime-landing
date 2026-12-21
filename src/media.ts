@@ -56,9 +56,16 @@ export interface YujiBadgeMedia {
 
 export type SceneVariant = "wide" | "portrait" | "duo";
 
+/**
+ * Silhouette families shared by the subject assets. Selects the corner radius of the box-shadow that
+ * stands in for a `drop-shadow`, so it has to match the real outline of the asset.
+ */
+export type SubjectShape = "phone" | "keyboard";
+
 export interface Subject {
 	/** Subject asset stem under `src/assets/subjects/`, without `-light`/`-dark` and extension. */
 	name: SubjectName;
+	shape: SubjectShape;
 	/** Horizontal position of the subject's centre, as a percentage of the scene width. */
 	x: number;
 	/** Vertical offset from the scene's bottom edge, as a percentage of the scene height. */

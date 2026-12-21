@@ -457,10 +457,10 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 
 			// Promoted ahead of the parallax range so the blurred shadows are rasterised before the entrance.
 			// Scenes that start far down the page are left unpromoted until they come near.
-			const layer = promoteWhileNear(frame, subjects);
-			const current = layer.scroll();
-			const initial = current >= layer.start && current <= layer.end ? "transform" : "";
-			for (const el of subjects) el.style.willChange = initial;
+			const trigger = promoteWhileNear(frame, subjects);
+			const at = trigger.scroll();
+			const hint = at >= trigger.start && at <= trigger.end ? "transform" : "";
+			for (const el of subjects) el.style.willChange = hint;
 
 			gsap
 				.timeline({

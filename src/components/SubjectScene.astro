@@ -100,7 +100,7 @@ const placement = (s: Subject) => {
 					class={classes.filter(Boolean).join(" ")}
 					data-motion="subject"
 					data-from={subject.from}
-					data-shape={subject.name.startsWith("phone") ? "phone" : "keyboard"}
+					data-shape={subject.shape}
 					style={placementVars}
 				>
 					{/* The shadow is a ::before box-shadow on the wrapper; the picture carries only the pixels. */}
