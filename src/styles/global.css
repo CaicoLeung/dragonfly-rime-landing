@@ -863,6 +863,12 @@ a.cta-button:active {
 	}
 }
 
+@media (min-width: 1024px) {
+	.layout-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
 .layout-card,
 .engine-card,
 .detail-card {
@@ -880,7 +886,7 @@ a.cta-button:active {
 }
 
 /* ============================================================================
- * Chapter 1: 4-Layout Bento Grid (#input)
+ * Chapter 1: 6-Layout Bento Grid (#input)
  * ========================================================================== */
 .layout-card {
 	border-radius: var(--radius-group);

@@ -14,7 +14,7 @@ export const siteConfig = {
 	brandEnglish: "Dragonfly",
 	title: "蜻蜓输入法 — 顺手的 iPhone 与 iPad 本地离线 Rime 中文输入法",
 	description:
-		"内置万象标准版与蜻蜓五笔的 iPhone 与 iPad 本地离线 Rime 中文输入法，覆盖全拼、15 种双拼、九宫格、五笔与笔画，支持时空纠错、离线联想、10 款轴体按键音与 7 套划动符号预设。",
+		"内置万象标准版与蜻蜓五笔的 iPhone 与 iPad 本地离线 Rime 中文输入法，覆盖九宫格、26 键、18 键、14 键、五笔与笔画，支持全拼与 15 种双拼、时空纠错、离线联想、空格触控板、全方案词频记忆与 10 款轴体按键音。",
 	statusLabel: "iPhone 与 iPad · 本地离线 Rime",
 
 	/**
