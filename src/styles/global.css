@@ -658,14 +658,17 @@ a.cta-button:active {
 .section-eyebrow {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	gap: 0.4375rem;
+	max-width: 100%;
 	min-height: 1.875rem;
-	padding: 0.1875rem 0.8125rem;
+	padding: 0.3125rem 0.875rem;
 	margin-bottom: 1rem;
-	border-radius: var(--radius-pill);
+	border-radius: 1.125rem;
 	background-color: var(--accent-wash);
 	color: var(--accent-text);
 	font-size: 0.8125rem;
+	line-height: 1.4;
 	font-weight: 600;
 	letter-spacing: 0.01em;
 }
@@ -863,6 +866,12 @@ a.cta-button:active {
 	}
 }
 
+@media (min-width: 1024px) {
+	.layout-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
 .layout-card,
 .engine-card,
 .detail-card {
@@ -880,7 +889,7 @@ a.cta-button:active {
 }
 
 /* ============================================================================
- * Chapter 1: 4-Layout Bento Grid (#input)
+ * Chapter 1: 6-Layout Bento Grid (#input)
  * ========================================================================== */
 .layout-card {
 	border-radius: var(--radius-group);

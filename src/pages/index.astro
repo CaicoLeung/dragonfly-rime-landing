@@ -54,7 +54,7 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 				<h1 id="hero-heading" class="hero-title">顺手的 Rime，装好就能打。</h1>
 
 				<p class="hero-subtitle">
-					内置万象标准版与蜻蜓五笔，覆盖全拼、15 种双拼、九宫格、五笔与笔画。纠错、联想与日常输入全程留在本地。
+					内置万象标准版与蜻蜓五笔，覆盖九宫格、26 键、18 键、14 键、五笔与笔画，支持全拼与 15 种双拼。纠错、联想与日常输入全程留在本地。
 				</p>
 
 				<AppStoreAction />
@@ -68,14 +68,14 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 		</div>
 	</section>
 
-	<!-- Chapter 1: 4 Layouts & Input Methods -->
+	<!-- Chapter 1: 6 Layouts & Input Methods -->
 	<section id="input" class="editorial-section editorial-section--tinted" aria-labelledby="input-heading">
 		<div class="container-editorial">
 			<div class="chapter-header" data-motion="chapter">
-				<span class="section-eyebrow">拼音 26 键 · 九宫格 · 五笔 · 笔画</span>
-				<h2 id="input-heading" class="chapter-title">拼音、双拼、九宫格与五笔，各记各的习惯。</h2>
+				<span class="section-eyebrow">九宫格 · 26 键 · 笔画 · 五笔 · 18 键 · 14 键</span>
+				<h2 id="input-heading" class="chapter-title">六种布局全端齐备，各记各的习惯。</h2>
 				<p class="chapter-lead">
-					每套布局独立绑定方案包与偏好，随手切换互不干扰。iPhone 支持全部四种布局，iPad 支持拼音 26 键与五笔。
+					iPhone 与 iPad 均支持全部六种布局，每套独立绑定方案包与偏好。主 App 统一管理启用与排序，长按「中/英」键即刻热切；宽屏与横屏支持对称分体与左右双栏。
 				</p>
 			</div>
 
@@ -112,7 +112,7 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 					<span class="section-eyebrow">双包内置 · 按需扩展 · 选包指南</span>
 					<h2 id="packages-heading" class="chapter-title">开箱即打，词库随你换。</h2>
 					<p class="chapter-lead">
-						万象标准版与蜻蜓五笔随 App 自带，装好就能打中文，不用折腾 YAML。需要现代热词、中英互译、9 套辅助码或语法排序时，按需下载并在后台原子换入；App 内置「选包指南与 Rime 玩法」图解，按习惯对号入座。
+						万象标准版与蜻蜓五笔随 App 自带，装好就能打中文，不用折腾 YAML。需要现代热词、中英互译、9 套辅助码或语法排序时，按需下载并在后台原子换入，也可随时在「存储占用」单独删除释放空间；App 内置「选包指南与 Rime 玩法」图解，按习惯对号入座。
 					</p>
 
 					<ul class="v2-group-list" data-motion="group-stagger">
@@ -165,7 +165,7 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 						</span>
 					</div>
 					<p class="feel-card__desc">
-						从最矮到最高五档联动缩放基准字号，支持输入框内 / 候选区编码显示与按键气泡开关，跨布局实时预览。
+						从最矮到最高五档联动缩放基准字号，支持输入框内 / 候选区编码显示、按键气泡、长按字母弹层、横屏分体/双栏设置与多布局实时预览，覆盖全部已启用布局。
 					</p>
 				</div>
 
@@ -185,7 +185,7 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 						<span class="v2-row-badge">关 · 弱 · 中 · 强</span>
 					</div>
 					<p class="feel-card__desc">
-						轻重反馈独立控制，主 App 内轻点即试；开启系统完全访问后自动在键盘生效。
+						轻重反馈独立控制，同步支持空格触控板逐字逐行震感；主 App 内轻点即试，开启系统完全访问后自动在键盘生效。
 					</p>
 				</div>
 			</div>
@@ -203,13 +203,13 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 		<div class="container-editorial">
 			<div class="split-grid split-grid--reversed">
 				<div class="split-copy" data-motion="chapter">
-					<span class="section-eyebrow">7 套内置预设 · YAML 可编 · 编辑手势</span>
+					<span class="section-eyebrow">三档划动 · 多布局适配 · 空格触控板</span>
 					<h2 id="swipe-heading" class="chapter-title">符号一划即出，编辑不离指尖。</h2>
 					<p class="chapter-lead">
-						26 键支持字母键上划与下划符号、成对括号包裹、快捷文本、光标自动落位与引擎指令。Markdown 预设按频率编排，写文档与敲终端都少切面板；想细调时，可视化编辑或直接导入导出 YAML。
+						26 键、18 键与 14 键均支持「关闭 / 仅上划 / 上下划」三档划动模式：26 键内置 7 套预设（万象拼音补齐数字与运算符号，Markdown 按频率编排），18 键与 14 键亦配备独立划动方案；均支持成对括号包裹、光标落位、可视化编辑与 YAML 导入导出。
 					</p>
 
-					<ul class="preset-chips" aria-label="内置划动预设">
+					<ul class="preset-chips" aria-label="划动符号方案与能力">
 						{swipePresets.map((item) => (
 							<li class:list={["preset-chip", item.accent && "preset-chip--accent"]}>
 								{item.label}
