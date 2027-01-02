@@ -1,6 +1,10 @@
 ---
 import WingMark from "@/components/WingMark.astro";
-import { siteConfig } from "@/config/site";
+import {
+	hasLiveAppStoreUrl,
+	hasLiveTestFlightUrl,
+	siteConfig,
+} from "@/config/site";
 import { sitePath } from "@/sitePath";
 
 interface Props {
@@ -12,26 +16,55 @@ const isHome = currentPath === "/";
 const anchor = (hash: string) => (isHome ? hash : sitePath(`/${hash}`));
 
 const navItems = [
+	{ label: "AI 工坊", href: anchor("#workshop") },
 	{ label: "输入", href: anchor("#input") },
 	{ label: "词库", href: anchor("#packages") },
 	{ label: "手感", href: anchor("#feel") },
-	{ label: "划动", href: anchor("#swipe") },
+	{ label: "Pro", href: anchor("#pro") },
 ];
+
+const headerAction = hasLiveAppStoreUrl
+	? { href: siteConfig.appStoreUrl, label: "获取 App" }
+	: hasLiveTestFlightUrl
+		? { href: siteConfig.testFlightUrl, label: "公测体验" }
+		: null;
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
 	<div class="container-editorial site-header-inner">
 		<a class="brand-link" href={sitePath("/")} aria-label={`${siteConfig.brandName} 首页`}>
 			<WingMark class="brand-wing" eager sync />
 			<span>{siteConfig.brandName}</span>
 		</a>
 
-		<nav class="nav-links" aria-label="主导航">
-			{navItems.map((item) => (
-				<a class="nav-link" href={item.href}>
-					{item.label}
+		<div class="header-right">
+			<nav class="nav-links" aria-label="主导航">
+				{navItems.map((item) => (
+					<a class="nav-link" href={item.href}>
+						{item.label}
+					</a>
+				))}
+			</nav>
+
+			{headerAction && (
+				<a
+					class="header-cta"
+					href={headerAction.href}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<span>{headerAction.label}</span>
+					<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M7 17 17 7" />
+						<path d="M7 7h10v10" />
+					</svg>
 				</a>
-			))}
-		</nav>
+			)}
+		</div>
 	</div>
+	{isHome && (
+		<div class="header-progress" aria-hidden="true">
+			<div class="header-progress__bar" data-scroll-progress></div>
+		</div>
+	)}
 </header>

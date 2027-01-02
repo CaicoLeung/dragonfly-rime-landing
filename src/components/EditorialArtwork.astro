@@ -1,0 +1,50 @@
+---
+import { type EditorialArtName, getEditorialArtMedia } from "@/media";
+
+interface Props {
+	name: EditorialArtName;
+	alt: string;
+	sizes?: string;
+	class?: string;
+	priority?: boolean;
+	parallax?: boolean;
+}
+
+const {
+	name,
+	alt,
+	sizes,
+	class: className = "",
+	priority = false,
+	parallax = true,
+} = Astro.props;
+
+const media = await getEditorialArtMedia(name, sizes);
+---
+
+<div
+	class:list={["editorial-art", className]}
+	data-motion={parallax ? "art-reveal" : undefined}
+>
+	<div class="editorial-art__inner" data-motion={parallax ? "art-media" : undefined}>
+		<picture>
+			<source
+				srcset={media.avifSrcSet}
+				sizes={media.sizes}
+				type="image/avif"
+			/>
+			<img
+				src={media.webpSrc}
+				srcset={media.webpSrcSet}
+				sizes={media.sizes}
+				alt={alt}
+				width={media.width}
+				height={media.height}
+				loading={priority ? "eager" : "lazy"}
+				fetchpriority={priority ? "high" : "auto"}
+				decoding="async"
+			/>
+		</picture>
+	</div>
+	<div class="editorial-art__glaze" aria-hidden="true"></div>
+</div>

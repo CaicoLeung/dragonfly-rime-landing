@@ -1,0 +1,104 @@
+---
+import WingMark from "@/components/WingMark.astro";
+import { getLightFieldMedia, getSubjectMedia } from "@/media";
+
+/**
+ * Interactive Light <-> Dark Adaptive Keyboard Curtain Comparison.
+ * Uses the real Dragonfly light and dark 26-key keyboard renders in exact
+ * registration so visitors experience adaptive light/dark polish directly.
+ */
+const [media, lightField] = await Promise.all([
+	getSubjectMedia("keyboard-26"),
+	getLightFieldMedia(),
+]);
+
+const sizes = "(max-width: 760px) 88vw, 760px";
+---
+
+<div
+	class="theme-curtain"
+	data-theme-curtain
+	style="--split: 50%;"
+>
+	<!-- Base Layer: Dark Mode Stage -->
+	<div class="theme-curtain__layer theme-curtain__layer--dark" aria-hidden="true">
+		<div class="theme-curtain__backdrop theme-curtain__backdrop--dark"></div>
+		<img
+			class="theme-curtain__lf"
+			src={lightField.darkWebp.src}
+			alt=""
+			width={lightField.width}
+			height={lightField.height}
+			loading="lazy"
+			decoding="async"
+		/>
+		<WingMark class="theme-curtain__wing" eager={false} />
+		<div class="theme-curtain__kb">
+			<picture>
+				<source srcset={media.darkAvifSrcSet} sizes={sizes} type="image/avif" />
+				<img
+					src={media.darkWebpSrc}
+					srcset={media.darkWebpSrcSet}
+					sizes={sizes}
+					alt="深色外观下的蜻蜓主题 26 键键盘"
+					width="1220"
+					height="924"
+					loading="lazy"
+					decoding="async"
+				/>
+			</picture>
+		</div>
+		<span class="theme-curtain__tag theme-curtain__tag--right">深褐暗色</span>
+	</div>
+
+	<!-- Clipped Layer: Light Mode Stage -->
+	<div class="theme-curtain__layer theme-curtain__layer--light">
+		<div class="theme-curtain__backdrop theme-curtain__backdrop--light"></div>
+		<img
+			class="theme-curtain__lf"
+			src={lightField.lightWebp.src}
+			alt=""
+			width={lightField.width}
+			height={lightField.height}
+			loading="lazy"
+			decoding="async"
+		/>
+		<WingMark class="theme-curtain__wing" eager={false} />
+		<div class="theme-curtain__kb">
+			<picture>
+				<source srcset={media.lightAvifSrcSet} sizes={sizes} type="image/avif" />
+				<img
+					src={media.lightWebpSrc}
+					srcset={media.lightWebpSrcSet}
+					sizes={sizes}
+					alt="浅色外观下的蜻蜓主题 26 键键盘"
+					width="1220"
+					height="924"
+					loading="lazy"
+					decoding="async"
+				/>
+			</picture>
+		</div>
+		<span class="theme-curtain__tag theme-curtain__tag--left">暖白浅色</span>
+	</div>
+
+	<!-- Interactive Divider Handle -->
+	<div
+		class="theme-curtain__divider"
+		role="slider"
+		tabindex="0"
+		aria-label="左右拖动对比蜻蜓浅色与深色主题键盘"
+		aria-valuemin="8"
+		aria-valuemax="92"
+		aria-valuenow="50"
+		data-curtain-handle
+	>
+		<span class="theme-curtain__line" aria-hidden="true"></span>
+		<span class="theme-curtain__knob" aria-hidden="true">
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="m9 18-6-6 6-6" />
+				<path d="m15 6 6 6-6 6" />
+			</svg>
+		</span>
+	</div>
+</div>

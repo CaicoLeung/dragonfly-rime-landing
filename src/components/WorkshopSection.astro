@@ -1,0 +1,274 @@
+---
+import EditorialArtwork from "@/components/EditorialArtwork.astro";
+import {
+	aiSecurityBoundaries,
+	aiServicePresets,
+	builtinExtensions,
+	workshopSlashCommands,
+	workshopTopics,
+	workshopWorkflowCapabilities,
+} from "@/data/home";
+
+const defaultTopic = workshopTopics[0];
+const defaultRecipe = defaultTopic.recipes[0];
+---
+
+<!-- Chapter 1: #1 Hero Showpiece — Dragonfly AI Workshop & Extensions Platform -->
+<section id="workshop" class="workshop-gallery" aria-labelledby="workshop-heading">
+	<div class="workshop-gallery__aura" aria-hidden="true"></div>
+	<div class="workshop-gallery__aura workshop-gallery__aura--right" aria-hidden="true"></div>
+
+	<div class="container-editorial workshop-gallery__inner">
+		<!-- Header -->
+		<div class="workshop-header" data-motion="chapter">
+			<span class="workshop-seal-tag">蜻蜓 AI 工坊 · 拓展平台 Runtime 1.3.0</span>
+			<h2 id="workshop-heading" class="workshop-title">
+				说一句话，让键盘<span class="workshop-title__accent">随你生长。</span>
+			</h2>
+			<p class="workshop-subtitle">
+				不用写代码，用自然语言或 <code>/斜杠指令</code> 打造键盘内原生交互面板与脚本，开箱即含 5 款官方拓展与 24 套场景配方。
+			</p>
+		</div>
+
+		<!-- Hero Museum Diorama Artwork -->
+		<div class="workshop-stage-art">
+			<EditorialArtwork
+				name="workshop-forge"
+				alt="深漆黑曜展台上的朱砂晶棱与悬浮瓷面交互模块，象征蜻蜓 AI 工坊将自然语言铸造成键盘专属拓展"
+				sizes="(max-width: 760px) 94vw, (max-width: 1248px) 92vw, 1200px"
+			/>
+		</div>
+
+		<!-- Interactive 6 User Groups × 24 Recipes Prompt-to-Keyboard Stage -->
+		<div class="workshop-workbench" data-workshop-explorer>
+			<div class="workshop-workbench__top">
+				<div class="workshop-workbench__meta">
+					<span class="workshop-kicker">6 大人群场景 × 24 个工坊配方</span>
+					<p class="workshop-kicker-note">点选任意场景与配方，预览键盘内原生交互面板</p>
+				</div>
+
+				<div class="workshop-tabs" role="tablist" aria-label="蜻蜓工坊六大人群场景">
+					{workshopTopics.map((topic, index) => (
+						<button
+							type="button"
+							role="tab"
+							class:list={["workshop-tab", index === 0 && "is-active"]}
+							aria-selected={index === 0 ? "true" : "false"}
+							data-workshop-tab={topic.id}
+						>
+							<span class="workshop-tab__num">{topic.order}</span>
+							<span>{topic.badge}</span>
+						</button>
+					))}
+				</div>
+			</div>
+
+			<div class="workshop-workbench__grid">
+				<!-- Left: 4 Recipes of Active Topic + Slash Command Constraint Bar -->
+				<div class="workshop-recipes-col">
+					{workshopTopics.map((topic, topicIdx) => (
+						<div
+							class:list={["workshop-topic-panel", topicIdx === 0 && "is-active"]}
+							role="tabpanel"
+							data-workshop-panel={topic.id}
+							hidden={topicIdx !== 0}
+						>
+							<div class="workshop-topic-head">
+								<h3 class="workshop-topic-title">{topic.title}</h3>
+								<span class="workshop-topic-count">4 套实景配方</span>
+							</div>
+
+							<ul class="workshop-recipe-list">
+								{topic.recipes.map((recipe, rIdx) => (
+									<li>
+										<button
+											type="button"
+											class:list={[
+												"workshop-recipe-btn",
+												topicIdx === 0 && rIdx === 0 && "is-selected",
+											]}
+											aria-pressed={topicIdx === 0 && rIdx === 0 ? "true" : "false"}
+											data-workshop-recipe
+											data-recipe-prompt={recipe.prompt}
+											data-recipe-slash={recipe.slashTags.join("|")}
+											data-recipe-panel-title={recipe.panelTitle}
+											data-recipe-permission={recipe.permission}
+											data-recipe-chips={recipe.panelChips.join("|")}
+											data-recipe-headline={recipe.resultHeadline}
+											data-recipe-detail={recipe.resultDetail}
+											data-recipe-action={recipe.primaryAction}
+										>
+											<span class="workshop-recipe-btn__top">
+												<span class="workshop-recipe-btn__title">{recipe.title}</span>
+												<span class="workshop-recipe-btn__kind">{recipe.kind}</span>
+											</span>
+											<span class="workshop-recipe-btn__perm">{recipe.permission}</span>
+										</button>
+									</li>
+								))}
+							</ul>
+						</div>
+					))}
+				</div>
+
+				<!-- Right: Live Simulated Prompt -> Native Keyboard Extension Surface -->
+				<div class="workshop-preview-col" aria-live="polite">
+					<div class="workshop-prompt-bubble">
+						<div class="workshop-prompt-bubble__bar">
+							<span class="workshop-prompt-dot" aria-hidden="true"></span>
+							<span class="workshop-prompt-label">自然语言需求</span>
+							<div class="workshop-prompt-tags" data-preview-slash-tags>
+								{defaultRecipe.slashTags.map((tag) => (
+									<span class="workshop-slash-pill">{tag}</span>
+								))}
+							</div>
+						</div>
+						<p class="workshop-prompt-text" data-preview-prompt>
+							「{defaultRecipe.prompt}」
+						</p>
+					</div>
+
+					<div class="workshop-preview-arrow" aria-hidden="true">
+						<span></span>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M12 5v14" />
+							<path d="m19 12-7 7-7-7" />
+						</svg>
+						<span></span>
+					</div>
+
+					<div class="workshop-kb-surface">
+						<div class="workshop-kb-surface__head">
+							<div class="workshop-kb-surface__brand">
+								<span class="workshop-kb-surface__icon" aria-hidden="true">
+									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+										<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+									</svg>
+								</span>
+								<div>
+									<div class="workshop-kb-surface__title" data-preview-panel-title>
+										{defaultRecipe.panelTitle}
+									</div>
+									<div class="workshop-kb-surface__perm" data-preview-permission>
+										{defaultRecipe.permission}
+									</div>
+								</div>
+							</div>
+
+							<div class="workshop-kb-surface__chips" data-preview-chips>
+								{defaultRecipe.panelChips.map((chip, idx) => (
+									<span class:list={["workshop-kb-chip", idx === 0 && "is-hot"]}>
+										{chip}
+									</span>
+								))}
+							</div>
+						</div>
+
+						<div class="workshop-kb-surface__card">
+							<div class="workshop-kb-surface__headline" data-preview-headline>
+								{defaultRecipe.resultHeadline}
+							</div>
+							<p class="workshop-kb-surface__detail" data-preview-detail>
+								{defaultRecipe.resultDetail}
+							</p>
+						</div>
+
+						<div class="workshop-kb-surface__foot">
+							<span class="workshop-kb-surface__runtime">键盘内原生交互面板 · 沙盒试运行</span>
+							<span class="workshop-kb-surface__cta" data-preview-action>
+								{defaultRecipe.primaryAction}
+							</span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Slash Commands & Full Build Lifecycle Strip -->
+			<div class="workshop-rail">
+				<div class="workshop-slash-row" aria-label="工坊斜杠指令">
+					{workshopSlashCommands.map((cmd) => (
+						<span class:list={["workshop-cmd-chip", cmd.accent && "workshop-cmd-chip--accent"]}>
+							<code>{cmd.trigger}</code>
+							<span>{cmd.label}</span>
+						</span>
+					))}
+				</div>
+
+				<ul class="workshop-cap-list" aria-label="工坊构建能力">
+					{workshopWorkflowCapabilities.map((item) => (
+						<li class="workshop-cap-item">
+							<strong>{item.title}</strong>
+							<span>{item.meta}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+
+		<!-- 5 Official Built-in Extensions Dock -->
+		<div class="workshop-builtins">
+			<div class="workshop-builtins__art">
+				<EditorialArtwork
+					name="extensions-dock"
+					alt="深漆黑曜底座上的五枚温润白瓷、磨砂晶玻与朱砂漆模块化拓展方块，象征五款官方开箱内置拓展"
+					sizes="(max-width: 900px) 92vw, 560px"
+				/>
+			</div>
+
+			<div class="workshop-builtins__content">
+				<div class="workshop-builtins__head" data-motion="chapter">
+					<span class="workshop-kicker">5 款官方开箱内置 · 键盘顶栏一键呼出</span>
+					<h3 class="workshop-sub-heading">高频顺手工具，装好就位。</h3>
+				</div>
+
+				<ul class="workshop-builtin-list" data-motion="group-stagger" aria-label="五款官方内置拓展">
+					{builtinExtensions.map((ext, idx) => (
+						<li class:list={["workshop-builtin-row", ext.accent && "workshop-builtin-row--accent"]}>
+							<span class="workshop-builtin-row__idx" aria-hidden="true">0{idx + 1}</span>
+							<div class="workshop-builtin-row__body">
+								<div class="workshop-builtin-row__top">
+									<span class="workshop-builtin-row__name">{ext.name}</span>
+									<span class:list={["workshop-mini-badge", ext.accent && "workshop-mini-badge--hot"]}>
+										{ext.badge}
+									</span>
+								</div>
+								<p class="workshop-builtin-row__spec">{ext.spec}</p>
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+
+		<!-- Unified AI Services (10 Presets + Custom) & Security Boundary -->
+		<div class="workshop-ai-panel" data-motion="chapter">
+			<div class="workshop-ai-panel__providers">
+				<div class="workshop-ai-panel__head">
+					<h3 class="workshop-ai-panel__title">AI 服务统一配置 · 10 套预设随切</h3>
+					<span class="workshop-ai-panel__sub">端侧优先 / 仅端侧 / 指定云端 · 自带 Key 零月费</span>
+				</div>
+
+				<ul class="workshop-provider-chips" aria-label="支持的 AI 服务预设">
+					{aiServicePresets.map((item) => (
+						<li class:list={["workshop-provider-chip", item.accent && "workshop-provider-chip--apple"]}>
+							<span>{item.name}</span>
+							<small>{item.tag}</small>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<ul class="workshop-boundary-list" aria-label="AI 与拓展安全边界">
+				{aiSecurityBoundaries.map((b) => (
+					<li class="workshop-boundary-item">
+						<span class="workshop-boundary-item__dot" aria-hidden="true"></span>
+						<div>
+							<strong>{b.title}</strong>
+							<p>{b.detail}</p>
+						</div>
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+</section>
