@@ -70,22 +70,17 @@
 		rgba(116, 40, 32, 0.05) 100%
 	);
 
-	/* Ceremonial Deep Cinnabar-Obsidian Lacquer Gallery (Yuji centerpiece) */
+	/* Ceremonial Deep Cinnabar-Obsidian Lacquer Gallery (AI Workshop centerpiece) */
 	--lacquer-bg: #1e1311;
 	--lacquer-bg-deep: #140c0a;
 	--lacquer-surface: rgba(255, 240, 234, 0.055);
 	--lacquer-surface-hover: rgba(255, 240, 234, 0.095);
 	--lacquer-border: rgba(255, 186, 168, 0.14);
-	--lacquer-border-hot: rgba(255, 164, 142, 0.42);
+	--lacquer-border-hot: rgba(255, 164, 142, 0.44);
 	--lacquer-label: #fff5f0;
 	--lacquer-label-2: #d6bdb4;
 	--lacquer-accent: #ffa48e;
 	--lacquer-glow: rgba(196, 68, 55, 0.34);
-	--lacquer-heat-0: rgba(255, 224, 214, 0.09);
-	--lacquer-heat-1: #5a2a22;
-	--lacquer-heat-2: #8a3629;
-	--lacquer-heat-3: #c44839;
-	--lacquer-heat-4: #ffa48e;
 
 	/* V2 Page-level warm light field & keycap grid atmosphere (HomeAtmosphere.swift) */
 	--home-top: #fdeae5;

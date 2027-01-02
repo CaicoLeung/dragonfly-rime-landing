@@ -1,11 +1,5 @@
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import badgeChars1k from "./assets/badges/chars-1k.webp";
-import badgeChars1m from "./assets/badges/chars-1m.webp";
-import badgeChars10k from "./assets/badges/chars-10k.webp";
-import badgeChars50k from "./assets/badges/chars-50k.webp";
-import badgeChars100k from "./assets/badges/chars-100k.webp";
-import badgeStreak100 from "./assets/badges/streak-100.webp";
 import lightFieldDark from "./assets/brand/light-field-dark.webp";
 import lightFieldLight from "./assets/brand/light-field-light.webp";
 import wingDark from "./assets/brand/wing-dark.webp";
@@ -13,11 +7,14 @@ import wingLight from "./assets/brand/wing-light.webp";
 import editorialEngineGlyphs from "./assets/editorial/engine-glyphs.webp";
 import editorialEngineLocalFlow from "./assets/editorial/engine-local-flow.webp";
 import editorialEngineSpatial from "./assets/editorial/engine-spatial.webp";
+import editorialExtensionsDock from "./assets/editorial/extensions-dock.webp";
 import editorialFeelSwitches from "./assets/editorial/feel-switches.webp";
 import editorialLayoutsCraft from "./assets/editorial/layouts-craft.webp";
 import editorialOfflineSanctuary from "./assets/editorial/offline-sanctuary.webp";
 import editorialPackagesModules from "./assets/editorial/packages-modules.webp";
+import editorialProAtelier from "./assets/editorial/pro-atelier.webp";
 import editorialSwipeTrackpad from "./assets/editorial/swipe-trackpad.webp";
+import editorialWorkshopForge from "./assets/editorial/workshop-forge.webp";
 import keyboard26Dark from "./assets/subjects/keyboard-26-dark.webp";
 import keyboard26Light from "./assets/subjects/keyboard-26-light.webp";
 import keyboardNinekeyDark from "./assets/subjects/keyboard-ninekey-dark.webp";
@@ -45,15 +42,10 @@ export type SubjectName =
 	| "phone-swipe-markdown"
 	| "phone-swipe-picker";
 
-export type YujiBadgeName =
-	| "chars-1k"
-	| "chars-10k"
-	| "chars-50k"
-	| "chars-100k"
-	| "streak-100"
-	| "chars-1m";
-
 export type EditorialArtName =
+	| "workshop-forge"
+	| "extensions-dock"
+	| "pro-atelier"
 	| "layouts-craft"
 	| "engine-spatial"
 	| "engine-local-flow"
@@ -64,15 +56,6 @@ export type EditorialArtName =
 	| "offline-sanctuary";
 
 export interface EditorialArtMedia {
-	avifSrcSet: string;
-	webpSrc: string;
-	webpSrcSet: string;
-	sizes: string;
-	width: number;
-	height: number;
-}
-
-export interface YujiBadgeMedia {
 	avifSrcSet: string;
 	webpSrc: string;
 	webpSrcSet: string;
@@ -152,25 +135,15 @@ const PHONE_WIDTHS = [420, 600, 860];
 const KEYBOARD_WIDTHS = [500, 1000, 1220];
 const EDITORIAL_WIDE_WIDTHS = [640, 960, 1344];
 const EDITORIAL_CARD_WIDTHS = [560, 840, 1152];
-const YUJI_BADGE_WIDTHS = [160, 280, 384];
-/** Matches `.yuji-badge__media` CSS `width: clamp(5.5rem, 11vw, 7.25rem)` (88px–116px). */
-export const YUJI_BADGE_SIZES =
-	"(max-width: 618px) 92px, (max-width: 960px) 13vw, 116px";
 const WING_WIDTH = 320;
 const WING_HEIGHT = 162;
 const LIGHT_FIELD_WIDTH = 760;
 const LIGHT_FIELD_HEIGHT = 440;
 
-const YUJI_BADGE_ASSETS: Record<YujiBadgeName, ImageMetadata> = {
-	"chars-1k": badgeChars1k,
-	"chars-10k": badgeChars10k,
-	"chars-50k": badgeChars50k,
-	"chars-100k": badgeChars100k,
-	"streak-100": badgeStreak100,
-	"chars-1m": badgeChars1m,
-};
-
 const EDITORIAL_ART_ASSETS: Record<EditorialArtName, ImageMetadata> = {
+	"workshop-forge": editorialWorkshopForge,
+	"extensions-dock": editorialExtensionsDock,
+	"pro-atelier": editorialProAtelier,
 	"layouts-craft": editorialLayoutsCraft,
 	"engine-spatial": editorialEngineSpatial,
 	"engine-local-flow": editorialEngineLocalFlow,
@@ -284,38 +257,6 @@ export async function getLightFieldMedia() {
 		darkWebp,
 		width: LIGHT_FIELD_WIDTH,
 		height: LIGHT_FIELD_HEIGHT,
-	};
-}
-
-/** Resolve responsive AVIF and WebP srcsets for a Yuji badge render. */
-export async function getYujiBadgeMedia(
-	name: YujiBadgeName,
-): Promise<YujiBadgeMedia> {
-	const src = YUJI_BADGE_ASSETS[name];
-	const maxWidth = YUJI_BADGE_WIDTHS[YUJI_BADGE_WIDTHS.length - 1];
-	const [avif, webp] = await Promise.all([
-		getImage({
-			src,
-			widths: YUJI_BADGE_WIDTHS,
-			format: "avif",
-			quality: AVIF_QUALITY,
-		}),
-		getImage({
-			src,
-			width: maxWidth,
-			widths: YUJI_BADGE_WIDTHS,
-			format: "webp",
-			quality: WEBP_QUALITY,
-		}),
-	]);
-
-	return {
-		avifSrcSet: avif.srcSet.attribute,
-		webpSrc: webp.src,
-		webpSrcSet: webp.srcSet.attribute,
-		sizes: YUJI_BADGE_SIZES,
-		width: maxWidth,
-		height: maxWidth,
 	};
 }
 

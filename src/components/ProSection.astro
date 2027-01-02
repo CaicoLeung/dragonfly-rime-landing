@@ -1,0 +1,158 @@
+---
+import EditorialArtwork from "@/components/EditorialArtwork.astro";
+import { proBenefits, themeSwatches } from "@/data/home";
+
+const defaultSwatch = themeSwatches[3]; // 蜻蜓·绯瓷 highlighted initially
+---
+
+<!-- Chapter 5: 6 Themes, Pro Collection, Terminal Keyboard & One-Time Unlock -->
+<section id="pro" class="editorial-section" aria-labelledby="pro-heading">
+	<div class="container-editorial">
+		<div class="chapter-header chapter-header--wide" data-motion="chapter">
+			<span class="section-eyebrow">六款主题 · Terminal 终端键盘 · 蜻蜓 Pro</span>
+			<h2 id="pro-heading" class="chapter-title">
+				典藏材质与终端利器，<span class="text-cinnabar">一次买断永久拥有。</span>
+			</h2>
+			<p class="chapter-lead">
+				免费「素白」「蜻蜓」「经典」三款随装可用；升级蜻蜓 Pro 无订阅无续费，解锁工坊拓展、三款典藏皮肤与 Terminal 键盘。
+			</p>
+		</div>
+
+		<!-- Hero Macro Artwork: 3 Pro Collection Luxury Material Keycap Plinths -->
+		<div class="art-stage art-stage--panoramic">
+			<EditorialArtwork
+				name="pro-atelier"
+				alt="温润釉瓷「绯瓷」、深红双色微立面「曜红」与液态折光「琉璃」三套 Pro 典藏材质键帽群组微距摄影"
+				sizes="(max-width: 760px) 94vw, (max-width: 1248px) 92vw, 1200px"
+			/>
+		</div>
+
+		<!-- Interactive 6-Theme Swatch Selector (3 Free + 3 Pro Collection) -->
+		<div class="theme-gallery-panel" data-theme-swatch-gallery>
+			<div class="theme-gallery-panel__head">
+				<div>
+					<span class="theme-gallery-panel__title">6 款主题双分组选择器</span>
+					<span class="theme-gallery-panel__note">设置页支持全部皮肤 1:1 实时预览</span>
+				</div>
+				<div class="theme-gallery-panel__readout" aria-live="polite">
+					<span class="v2-row-badge v2-row-badge--active" data-swatch-tier>
+						{defaultSwatch.tier} · {defaultSwatch.tag}
+					</span>
+					<span class="theme-gallery-panel__desc" data-swatch-desc>
+						{defaultSwatch.name} — {defaultSwatch.subtitle}
+					</span>
+				</div>
+			</div>
+
+			<div class="theme-swatch-grid" role="group" aria-label="六款键盘主题材质预览">
+				{themeSwatches.map((swatch) => (
+					<button
+						type="button"
+						class:list={[
+							"theme-swatch-card",
+							swatch.id === defaultSwatch.id && "is-active",
+						]}
+						aria-pressed={swatch.id === defaultSwatch.id ? "true" : "false"}
+						data-swatch-btn
+						data-swatch-tier-text={`${swatch.tier} · ${swatch.tag}`}
+						data-swatch-desc-text={`${swatch.name} — ${swatch.subtitle}`}
+					>
+						<div class:list={["theme-swatch-stage", swatch.styleClass]} aria-hidden="true">
+							<span class="swatch-key">Q</span>
+							<span class="swatch-key">W</span>
+							<span class="swatch-key">E</span>
+							<span class="swatch-key swatch-key--fn">中</span>
+							<span class="swatch-key swatch-key--space"></span>
+							<span class="swatch-key swatch-key--enter">⏎</span>
+						</div>
+						<div class="theme-swatch-card__meta">
+							<span class="theme-swatch-card__name">{swatch.shortName}</span>
+							<span class:list={["theme-swatch-card__tier", swatch.pro && "is-pro"]}>
+								{swatch.pro ? "Pro" : "免费"}
+							</span>
+						</div>
+					</button>
+				))}
+			</div>
+		</div>
+
+		<!-- Asymmetric Showcase: Terminal Keyboard (Pro) + StoreKit 2 One-Time Pro Unlock -->
+		<div class="pro-bento-grid" data-motion="card-stagger">
+			<!-- Left: Terminal Keyboard Architectural Miniature -->
+			<article class="terminal-card">
+				<div class="terminal-card__head">
+					<span class="v2-row-badge v2-row-badge--active">Pro 专属布局</span>
+					<h3 class="terminal-card__title">Terminal 终端键盘</h3>
+					<p class="terminal-card__lead">
+						专为移动端 Claude Code、Codex 与 SSH 会话打造的 4 行左右分栏控制布局，竖屏、横屏与宽屏自适应排布。
+					</p>
+				</div>
+
+				<div class="terminal-deck" aria-label="Terminal 终端键盘布局示意">
+					<div class="terminal-deck__pane">
+						<span class="t-key t-key--accent">Esc</span>
+						<span class="t-key">Tab</span>
+						<span class="t-key">⇧Tab</span>
+						<span class="t-key">⌃C</span>
+						<span class="t-key">⌃A</span>
+						<span class="t-key">⌃E</span>
+						<span class="t-key">⌃R</span>
+						<span class="t-key">⌃L</span>
+						<span class="t-key">⌃D</span>
+					</div>
+					<div class="terminal-deck__divider" aria-hidden="true"></div>
+					<div class="terminal-deck__pane terminal-deck__pane--right">
+						<span class="t-key">清空</span>
+						<span class="t-key">↑</span>
+						<span class="t-key">⌫</span>
+						<span class="t-key">←</span>
+						<span class="t-key">↓</span>
+						<span class="t-key">→</span>
+						<span class="t-key t-key--enter">⏎ 换行 · 长按 Esc+Enter</span>
+					</div>
+				</div>
+
+				<div class="terminal-card__chips">
+					<span class="visual-chip">Esc 长按翻页/首尾</span>
+					<span class="visual-chip">四向加速连发</span>
+					<span class="visual-chip">设置页 1:1 实时试按</span>
+				</div>
+			</article>
+
+			<!-- Right: Dragonfly Pro StoreKit 2 One-Time Purchase Card -->
+			<article class="pro-unlock-card">
+				<div class="pro-unlock-card__glow" aria-hidden="true"></div>
+				<div class="pro-unlock-card__head">
+					<div class="pro-unlock-card__badges">
+						<span class="pro-pill">蜻蜓 Pro</span>
+						<span class="pro-pill-ghost">StoreKit 2 一次性买断</span>
+					</div>
+					<h3 class="pro-unlock-card__title">无订阅、无续费，一次买断永久解锁。</h3>
+					<p class="pro-unlock-card__sub">
+						主 App 与键盘扩展实时同步 Pro 权益，换机或重装随时通过 Apple 账户「恢复购买」。
+					</p>
+				</div>
+
+				<ul class="pro-benefit-list">
+					{proBenefits.map((benefit) => (
+						<li class="pro-benefit-item">
+							<span class="pro-benefit-item__check" aria-hidden="true">
+								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M20 6 9 17l-5-5" />
+								</svg>
+							</span>
+							<div>
+								<strong>{benefit.title}</strong>
+								<p>{benefit.detail}</p>
+							</div>
+						</li>
+					))}
+				</ul>
+
+				<p class="pro-unlock-card__note">
+					基础 Rime 打字、双内置方案包、全端六布局与离线智能内核永久免费可用。
+				</p>
+			</article>
+		</div>
+	</div>
+</section>

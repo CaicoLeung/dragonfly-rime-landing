@@ -21,11 +21,11 @@
 astro.config.mjs              站点配置：base 路径、site、Tailwind 插件
 src/
   config/site.ts              品牌名、描述、App Store 链接等唯一配置位
-  data/home.ts                首页章节文案、方案列表、徽章元数据与场景几何配置
-  media.ts                    统一媒体管道：响应式 AVIF/WebP 尺寸映射（含主体、羽迹徽章）、sizes 计算与首屏 preload 描述符
+  data/home.ts                首页章节文案、工坊 6×4 配方、内置拓展、方案列表、6 款主题与场景几何配置
+  media.ts                    统一媒体管道：响应式 AVIF/WebP 尺寸映射（含主体、定制工业设计配图）、sizes 计算与首屏 preload 描述符
   sitePath.ts                 资源路径助手，自动加 base 前缀
   assets/
-    badges/                   羽迹里程碑徽章精选素材（6 枚，512×512 WebP）；构建时由 Sharp 编译为响应式 AVIF/WebP（/_astro/）
+    editorial/                定制工业设计配图（11 张 WebP，含 AI 工坊、拓展工具栏与 Pro 材质）；构建时由 Sharp 编译为响应式 AVIF/WebP（/_astro/）
     subjects/                 透明底产品主体（手机、26 键与九宫格键盘卡片），明暗各一套；构建时由 Sharp 编译为响应式 AVIF/WebP（/_astro/）
     brand/                    四翼标识与 V2 光场底图（wing-*、light-field-*），由 Sharp 编译为带内容哈希的 AVIF/WebP
   layouts/BaseLayout.astro    <head>、首屏关键图 preload、跳转链接、主题色
@@ -40,8 +40,11 @@ src/
     HeroAtmosphere.astro      V2 页面级暖光场、光场底图与渐变键帽方格背景
     WingMark.astro            明暗自适应四翼标识
     SubjectScene.astro        一个章节的「V2 暖色舞台 + 若干主体」容器（支持 wide / portrait / duo）
-    EngineSection.astro       第 2 章本地智能输入内核（含扩展 B 矢量字形微演示）
-    YujiSection.astro         第 6 章羽迹（6 枚器物徽章与 90 天朱砂热力图）
+    WorkshopSection.astro     第 1 章蜻蜓 AI 工坊与拓展平台（深漆黑曜展厅、6×4 配方交互台、5 款官方拓展与 10 套 AI 服务）
+    EngineSection.astro       第 2B 章 DFPR v3 本地智能输入内核（含扩展 B 矢量字形微演示）
+    ProSection.astro          第 5 章 6 款皮肤色板交互、Terminal 终端键盘与蜻蜓 Pro StoreKit 2 买断制
+    ThemeCurtain.astro        第 4 章明暗自适应键盘卷帘对比组件
+    EditorialArtwork.astro    定制工业设计配图统一容器（响应式 AVIF/WebP + 视差）
     SiteHeader.astro          浮动导航（唯一使用毛玻璃的层）
     SiteFooter.astro
     AppStoreAction.astro      按 appStoreUrl → testFlightUrl → 即将上线三态自动切换
@@ -106,7 +109,7 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 
 - **背景**：`.subject-scene` 用 `radial-gradient` + `linear-gradient` 绘制，四翼水印是独立的 `<picture>`。颜色全部来自 `tokens.css` 的 `--scene-*` 变量，浅色与深色各一套。任意尺寸、任意 DPR 下都平滑。
 - **主体**：`src/assets/subjects/*.webp` 是透明底 PNG 导出的独立素材，明暗各一套。构建时经 `src/media.ts` 与 Astro Sharp 管道按容器几何尺寸生成多档响应式 **AVIF + WebP**（带内容哈希 `/_astro/` URL），用圆角盒子的 `box-shadow` 画接触阴影和环境阴影（见下文「主体阴影用 box-shadow，不用 filter」），与背景分层。
-- **羽迹徽章**：`src/assets/badges/*.webp` 为源自 App `YujiBadges` 的 6 枚精选器物徽章（512×512 WebP，无损 alpha），经 `getYujiBadgeMedia()` 编译为 `160` / `280` 两档响应式 AVIF + WebP。
+- **定制工业设计配图**：`src/assets/editorial/*.webp` 为 11 张同系列工业设计微距摄影（1344×756 宽幅 / 1152×864 卡片 WebP），经 `getEditorialArtMedia()` 编译为多档响应式 AVIF + WebP。
 
 主体的宽度不写死，由 CSS `aspect-ratio` 从图片自身比例推算——这样无论场景容器是什么形状，主体都不会被拉伸。水平居中用负 margin 而不是 `transform`，因为 `transform` 要留给 GSAP。
 
@@ -161,7 +164,7 @@ BASE_PATH=/dragonfly-rime-landing pnpm preview
 
 没有采用「把阴影烘焙进位图」：阴影是固定的 CSS 像素，而位图里的模糊会随主体缩放。实测各主体的渲染高度随视口在 0.68–2 倍之间变化（iPad mini 竖屏是手机的 2 倍，分栏场景在 760–879px 单栏时 1.6 倍），烘焙后 iPad 上会明显偏离现状；要压到 ±10% 需要约 7 档尺寸 × 角色 × 主题的贴图。
 
-换素材时注意：如果新的主体轮廓不再是圆角矩形（例如带侧键、异形卡片），要重新拟合 `--subject-radius`；新增一类轮廓时同时加 `SubjectShape` 成员和对应的半径，不要借用现有类型；差得太多就回到 `drop-shadow` 或改用烘焙贴图。羽迹徽章形状不规则，仍用 `drop-shadow`——它揭示后不再单独成层，滤镜只在光栅时算一次。
+换素材时注意：如果新的主体轮廓不再是圆角矩形（例如带侧键、异形卡片），要重新拟合 `--subject-radius`；新增一类轮廓时同时加 `SubjectShape` 成员和对应的半径，不要借用现有类型；差得太多就回到 `drop-shadow` 或改用烘焙贴图。
 
 ### 为什么不用 React
 
