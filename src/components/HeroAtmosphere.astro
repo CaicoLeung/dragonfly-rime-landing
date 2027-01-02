@@ -2,18 +2,17 @@
 import { getLightFieldMedia } from "@/media";
 
 /**
- * Page-level warm light field + gradient keycap grid atmosphere.
- * Mirrors Dragonfly iOS App V2 `HomeAtmosphere.swift`:
+ * Flagship V2 Page-Level Warm Light Field + Gradient Keycap Grid Atmosphere.
+ * Mirrors Dragonfly iOS App V2 `HomeAtmosphere.swift` with elevated brand aura:
  * 1. Warm vertical gradient (homeTop -> homeMid -> canvas)
  * 2. Official light-field texture gently faded downward
- * 3. 9×6 gradient keycap grid with central elliptical spotlight mask & warm blush keycaps
- * 4. Top-left (30%, 18%) warm radial highlight
+ * 3. Layered cinnabar-coral radial aura blooms
+ * 4. 9×6 sculpted keycap grid with central elliptical spotlight mask & living blush keys
  */
 const cols = 9;
 const rows = 6;
 const total = cols * rows;
-// Indices flanking the central hero brand stage (echoing HomeAtmosphereMetrics.hotKeyIndices)
-const hotIndices = new Set([11, 15, 29, 34]);
+const hotIndices = new Set([11, 15, 29, 34, 22]);
 const cells = Array.from({ length: total }, (_, i) => hotIndices.has(i));
 const lightField = await getLightFieldMedia();
 ---
@@ -37,10 +36,16 @@ const lightField = await getLightFieldMedia();
 		/>
 	</picture>
 
+	<div class="hero-atmosphere__aura hero-atmosphere__aura--left"></div>
+	<div class="hero-atmosphere__aura hero-atmosphere__aura--right"></div>
+
 	<div class="hero-atmosphere__grid-wrap">
 		<div class="hero-atmosphere__grid" data-motion="hero-grid">
-			{cells.map((isHot) => (
-				<span class:list={["hero-keycap", isHot && "hero-keycap--hot"]} />
+			{cells.map((isHot, idx) => (
+				<span
+					class:list={["hero-keycap", isHot && "hero-keycap--hot"]}
+					style={isHot ? `--pulse-delay: ${(idx % 5) * 0.9}s` : undefined}
+				/>
 			))}
 		</div>
 	</div>

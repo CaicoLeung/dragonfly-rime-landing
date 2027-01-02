@@ -10,6 +10,14 @@ import lightFieldDark from "./assets/brand/light-field-dark.webp";
 import lightFieldLight from "./assets/brand/light-field-light.webp";
 import wingDark from "./assets/brand/wing-dark.webp";
 import wingLight from "./assets/brand/wing-light.webp";
+import editorialEngineGlyphs from "./assets/editorial/engine-glyphs.webp";
+import editorialEngineLocalFlow from "./assets/editorial/engine-local-flow.webp";
+import editorialEngineSpatial from "./assets/editorial/engine-spatial.webp";
+import editorialFeelSwitches from "./assets/editorial/feel-switches.webp";
+import editorialLayoutsCraft from "./assets/editorial/layouts-craft.webp";
+import editorialOfflineSanctuary from "./assets/editorial/offline-sanctuary.webp";
+import editorialPackagesModules from "./assets/editorial/packages-modules.webp";
+import editorialSwipeTrackpad from "./assets/editorial/swipe-trackpad.webp";
 import keyboard26Dark from "./assets/subjects/keyboard-26-dark.webp";
 import keyboard26Light from "./assets/subjects/keyboard-26-light.webp";
 import keyboardNinekeyDark from "./assets/subjects/keyboard-ninekey-dark.webp";
@@ -44,6 +52,25 @@ export type YujiBadgeName =
 	| "chars-100k"
 	| "streak-100"
 	| "chars-1m";
+
+export type EditorialArtName =
+	| "layouts-craft"
+	| "engine-spatial"
+	| "engine-local-flow"
+	| "engine-glyphs"
+	| "packages-modules"
+	| "feel-switches"
+	| "swipe-trackpad"
+	| "offline-sanctuary";
+
+export interface EditorialArtMedia {
+	avifSrcSet: string;
+	webpSrc: string;
+	webpSrcSet: string;
+	sizes: string;
+	width: number;
+	height: number;
+}
 
 export interface YujiBadgeMedia {
 	avifSrcSet: string;
@@ -118,13 +145,17 @@ export const SCENE_AR: Record<
 
 const AVIF_QUALITY = 65;
 const WEBP_QUALITY = 82;
+const EDITORIAL_AVIF_QUALITY = 72;
+const EDITORIAL_WEBP_QUALITY = 86;
 const LIGHT_FIELD_WEBP_QUALITY = 80;
 const PHONE_WIDTHS = [420, 600, 860];
 const KEYBOARD_WIDTHS = [500, 1000, 1220];
-const YUJI_BADGE_WIDTHS = [160, 280];
-/** Matches `.yuji-badge__media` CSS `width: clamp(4.25rem, 11vw, 5.25rem)` (68px–84px). */
+const EDITORIAL_WIDE_WIDTHS = [640, 960, 1344];
+const EDITORIAL_CARD_WIDTHS = [560, 840, 1152];
+const YUJI_BADGE_WIDTHS = [160, 280, 384];
+/** Matches `.yuji-badge__media` CSS `width: clamp(5.5rem, 11vw, 7.25rem)` (88px–116px). */
 export const YUJI_BADGE_SIZES =
-	"(max-width: 618px) 68px, (max-width: 764px) 11vw, 84px";
+	"(max-width: 618px) 92px, (max-width: 960px) 13vw, 116px";
 const WING_WIDTH = 320;
 const WING_HEIGHT = 162;
 const LIGHT_FIELD_WIDTH = 760;
@@ -137,6 +168,17 @@ const YUJI_BADGE_ASSETS: Record<YujiBadgeName, ImageMetadata> = {
 	"chars-100k": badgeChars100k,
 	"streak-100": badgeStreak100,
 	"chars-1m": badgeChars1m,
+};
+
+const EDITORIAL_ART_ASSETS: Record<EditorialArtName, ImageMetadata> = {
+	"layouts-craft": editorialLayoutsCraft,
+	"engine-spatial": editorialEngineSpatial,
+	"engine-local-flow": editorialEngineLocalFlow,
+	"engine-glyphs": editorialEngineGlyphs,
+	"packages-modules": editorialPackagesModules,
+	"feel-switches": editorialFeelSwitches,
+	"swipe-trackpad": editorialSwipeTrackpad,
+	"offline-sanctuary": editorialOfflineSanctuary,
 };
 
 const SUBJECT_ASSETS: Record<
@@ -274,6 +316,42 @@ export async function getYujiBadgeMedia(
 		sizes: YUJI_BADGE_SIZES,
 		width: maxWidth,
 		height: maxWidth,
+	};
+}
+
+/** Resolve responsive AVIF and WebP srcsets for a bespoke studio editorial artwork. */
+export async function getEditorialArtMedia(
+	name: EditorialArtName,
+	sizes = "(max-width: 760px) 94vw, (max-width: 1248px) 90vw, 1180px",
+): Promise<EditorialArtMedia> {
+	const src = EDITORIAL_ART_ASSETS[name];
+	const isWide = src.width / src.height > 1.5;
+	const widths = isWide ? EDITORIAL_WIDE_WIDTHS : EDITORIAL_CARD_WIDTHS;
+	const maxWidth = widths[widths.length - 1];
+
+	const [avif, webp] = await Promise.all([
+		getImage({
+			src,
+			widths,
+			format: "avif",
+			quality: EDITORIAL_AVIF_QUALITY,
+		}),
+		getImage({
+			src,
+			width: maxWidth,
+			widths,
+			format: "webp",
+			quality: EDITORIAL_WEBP_QUALITY,
+		}),
+	]);
+
+	return {
+		avifSrcSet: avif.srcSet.attribute,
+		webpSrc: webp.src,
+		webpSrcSet: webp.srcSet.attribute,
+		sizes,
+		width: src.width,
+		height: src.height,
 	};
 }
 

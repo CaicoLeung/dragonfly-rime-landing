@@ -1,25 +1,28 @@
 ---
 import AppStoreAction from "@/components/AppStoreAction.astro";
+import EditorialArtwork from "@/components/EditorialArtwork.astro";
 import EngineSection from "@/components/EngineSection.astro";
 import HeroAtmosphere from "@/components/HeroAtmosphere.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import SubjectScene from "@/components/SubjectScene.astro";
+import ThemeCurtain from "@/components/ThemeCurtain.astro";
 import WingMark from "@/components/WingMark.astro";
 import YujiSection from "@/components/YujiSection.astro";
 import { siteConfig } from "@/config/site";
 import {
+	feelHeightSteps,
 	feelSubjects,
 	heroSubjects,
 	layouts,
 	nineKeyDuoSubjects,
 	packageList,
 	packagesSubjects,
-	swipeDetails,
+	swipeGestureTiles,
 	swipePresets,
 	swipeSubjects,
-	themeDuoSubjects,
-	trustDetails,
+	switchSoundChips,
+	trustPillars,
 } from "@/data/home";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getHeroSubjectPreloads } from "@/media";
@@ -35,13 +38,14 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 >
 	<SiteHeader slot="header" currentPath="/" />
 
-	<!-- Hero: V2 Page-Level Warm Light Field + Keycap Grid -->
+	<!-- Hero: Flagship Warm Cinnabar Light Field & Floating Product Stage -->
 	<section class="hero-section" aria-labelledby="hero-heading">
 		<HeroAtmosphere />
 
 		<div class="container-editorial">
 			<div class="hero-copy" data-motion="hero-copy">
 				<div class="hero-mark" data-motion="hero-mark">
+					<span class="hero-mark__halo" aria-hidden="true"></span>
 					<WingMark class="hero-mark__wing" eager sync />
 					<span class="hero-mark__shadow" aria-hidden="true"></span>
 				</div>
@@ -51,44 +55,58 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 					<span>{siteConfig.statusLabel}</span>
 				</p>
 
-				<h1 id="hero-heading" class="hero-title">顺手的 Rime，装好就能打。</h1>
+				<h1 id="hero-heading" class="hero-title">
+					顺手的 Rime，<span class="hero-title__accent">装好就能打。</span>
+				</h1>
 
 				<p class="hero-subtitle">
-					内置万象标准版与蜻蜓五笔，覆盖九宫格、26 键、18 键、14 键、五笔与笔画，支持全拼与 15 种双拼。纠错、联想与日常输入全程留在本地。
+					六种布局 · 全拼与 15 种双拼 · 全程本地离线
 				</p>
 
 				<AppStoreAction />
 			</div>
 
 			<div class="hero-figure" data-motion="hero-figure">
-				<div class="showcase-frame">
+				<div class="showcase-frame showcase-frame--hero">
 					<SubjectScene id="hero" subjects={heroSubjects} />
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- Chapter 1: 6 Layouts & Input Methods -->
-	<section id="input" class="editorial-section editorial-section--tinted" aria-labelledby="input-heading">
+	<!-- Chapter 1: 6 Layouts — Sculptural Visual Gallery + Real 9-Key Duo -->
+	<section id="input" class="editorial-section" aria-labelledby="input-heading">
 		<div class="container-editorial">
-			<div class="chapter-header" data-motion="chapter">
-				<span class="section-eyebrow">九宫格 · 26 键 · 笔画 · 五笔 · 18 键 · 14 键</span>
-				<h2 id="input-heading" class="chapter-title">六种布局全端齐备，各记各的习惯。</h2>
-				<p class="chapter-lead">
-					iPhone 与 iPad 均支持全部六种布局，每套独立绑定方案包与偏好。主 App 统一管理启用与排序，长按「中/英」键即刻热切；宽屏与横屏支持对称分体与左右双栏。
+			<div class="editorial-split-head" data-motion="chapter">
+				<h2 id="input-heading" class="chapter-title">
+					六种布局，各记各的习惯。
+				</h2>
+				<p class="editorial-split-head__note">
+					iPhone 与 iPad 全端齐备 · 长按「中/英」键即刻热切
 				</p>
 			</div>
 
-			<ul class="layout-grid" data-motion="card-stagger">
+			<div class="art-stage art-stage--panoramic">
+				<EditorialArtwork
+					name="layouts-craft"
+					alt="九宫格、全键盘与横屏对称分体等六种布局的温润瓷感键帽工业设计群组"
+					sizes="(max-width: 760px) 94vw, (max-width: 1248px) 92vw, 1200px"
+				/>
+			</div>
+
+			<ul class="layout-ribbon" data-motion="card-stagger" aria-label="六种内置键盘布局">
 				{layouts.map((item) => (
-					<li class="layout-card">
-						<div class="layout-card__head">
-							<h3 class="layout-card__title">{item.title}</h3>
-							<span class:list={["v2-row-badge", item.active && "v2-row-badge--active"]}>
-								{item.badge}
-							</span>
+					<li class:list={["layout-tile", item.active && "layout-tile--accent"]}>
+						<span class="layout-tile__code" aria-hidden="true">{item.code}</span>
+						<div class="layout-tile__text">
+							<div class="layout-tile__head">
+								<h3 class="layout-tile__title">{item.title}</h3>
+								<span class:list={["v2-row-badge", item.active && "v2-row-badge--active"]}>
+									{item.tag}
+								</span>
+							</div>
+							<p class="layout-tile__spec">{item.spec}</p>
 						</div>
-						<p class="layout-card__desc">{item.description}</p>
 					</li>
 				))}
 			</ul>
@@ -101,26 +119,36 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 		</div>
 	</section>
 
-	<!-- Chapter 2: Local Smart Input Engine -->
+	<!-- Chapter 2: Local Smart Input Engine — Bespoke 3-Pillar Macro Art Showcase -->
 	<EngineSection />
 
-	<!-- Chapter 3: Rime Package Ecosystem (Asymmetric Split with V2 Grouped List) -->
-	<section id="packages" class="editorial-section editorial-section--tinted" aria-labelledby="packages-heading">
+	<!-- Chapter 3: Rime Package Ecosystem — Modular Cartridges + Real App Directory -->
+	<section id="packages" class="editorial-section" aria-labelledby="packages-heading">
 		<div class="container-editorial">
-			<div class="split-grid">
-				<div class="split-copy" data-motion="chapter">
-					<span class="section-eyebrow">双包内置 · 按需扩展 · 选包指南</span>
-					<h2 id="packages-heading" class="chapter-title">开箱即打，词库随你换。</h2>
-					<p class="chapter-lead">
-						万象标准版与蜻蜓五笔随 App 自带，装好就能打中文，不用折腾 YAML。需要现代热词、中英互译、9 套辅助码或语法排序时，按需下载并在后台原子换入，也可随时在「存储占用」单独删除释放空间；App 内置「选包指南与 Rime 玩法」图解，按习惯对号入座。
-					</p>
+			<div class="packages-grid">
+				<div class="packages-left">
+					<div class="packages-intro" data-motion="chapter">
+						<span class="section-eyebrow">双包内置 · 随换随清</span>
+						<h2 id="packages-heading" class="chapter-title">开箱即打，词库随你换。</h2>
+						<p class="chapter-lead">
+							万象与五笔随包自带，零 YAML 配置；后台原子换装，随时单独释放空间。
+						</p>
+					</div>
 
-					<ul class="v2-group-list" data-motion="group-stagger">
+					<div class="packages-art">
+						<EditorialArtwork
+							name="packages-modules"
+							alt="朱砂漆与古铜内置核心词库模块，以及磁吸悬浮按需扩展方案包器物陈列"
+							sizes="(max-width: 880px) 92vw, 580px"
+						/>
+					</div>
+
+					<ul class="pkg-matrix" data-motion="group-stagger" aria-label="内置与可扩展方案包">
 						{packageList.map((pkg) => (
-							<li class="v2-group-row">
-								<div class="v2-group-row__main">
-									<span class="v2-group-row__title">{pkg.name}</span>
-									<span class="v2-group-row__sub">{pkg.summary}</span>
+							<li class:list={["pkg-pill-row", pkg.active && "pkg-pill-row--core"]}>
+								<div class="pkg-pill-row__info">
+									<span class="pkg-pill-row__name">{pkg.name}</span>
+									<span class="pkg-pill-row__spec">{pkg.spec}</span>
 								</div>
 								<span class:list={["v2-row-badge", pkg.active && "v2-row-badge--active"]}>
 									{pkg.badge}
@@ -130,7 +158,7 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 					</ul>
 				</div>
 
-				<div class="split-visual showcase-figure">
+				<div class="packages-right showcase-figure">
 					<div class="showcase-frame">
 						<SubjectScene id="packages" variant="portrait" subjects={packagesSubjects} />
 					</div>
@@ -139,154 +167,215 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 		</div>
 	</section>
 
-	<!-- Chapter 4: Appearance, Haptics & Sound (Wide Stage + Dual-Theme Keyboard Strip) -->
-	<section id="feel" class="editorial-section" aria-labelledby="feel-heading">
+	<!-- Chapter 4: Sight, Touch & Sound — Exploded Switch Macro + App Screens + Interactive Theme Curtain -->
+	<section id="feel" class="editorial-section editorial-section--tinted" aria-labelledby="feel-heading">
 		<div class="container-editorial">
-			<div class="chapter-header" data-motion="chapter">
-				<span class="section-eyebrow">双主题 · 高度缩放 · 10 款轴体音色</span>
-				<h2 id="feel-heading" class="chapter-title">看得清，按下去也有回响。</h2>
+			<div class="chapter-header chapter-header--wide" data-motion="chapter">
+				<h2 id="feel-heading" class="chapter-title">
+					看得清，按下去<span class="text-cinnabar">也有回响。</span>
+				</h2>
 				<p class="chapter-lead">
-					暖白与深褐自适应的蜻蜓主题，与明暗自适应的经典主题随时切换。5 档键盘高度与基准字号联动缩放，搭配按键气泡开关、实时示例预览与异步音色触感，即调即看。
+					10 款机械与静电容轴体实录 · 4 档触感震动 · 5 档高度联动缩放
 				</p>
 			</div>
 
-			<div class="showcase-figure">
+			<!-- Hero Macro Artwork: Artisanal Mechanical Switches & Acoustic Ripples -->
+			<div class="feel-macro-stage">
+				<div class="art-stage art-stage--panoramic">
+					<EditorialArtwork
+						name="feel-switches"
+						alt="朱砂水晶轴心、精工黄铜弹簧与瓷面声波涟漪的机械轴体微观解剖工艺图"
+						sizes="(max-width: 760px) 94vw, (max-width: 1248px) 92vw, 1200px"
+					/>
+				</div>
+
+				<!-- Interactive Sensory Tactile Control Strip -->
+				<div class="sensory-strip" data-motion="card-stagger">
+					<div class="sensory-panel">
+						<div class="sensory-panel__head">
+							<span class="sensory-panel__label">5 档键盘高度 · 联动字号</span>
+							<span class="sensory-panel__value" data-height-readout>标准</span>
+						</div>
+						<div class="height-selector" role="group" aria-label="键盘高度档位示意" data-height-selector>
+							{feelHeightSteps.map((step, index) => (
+								<button
+									type="button"
+									class:list={["height-step", index === 2 && "is-active"]}
+									data-step-label={step}
+									data-step-index={index}
+									aria-pressed={index === 2 ? "true" : "false"}
+								>
+									<span class="height-step__bar" aria-hidden="true"></span>
+									<span class="height-step__name">{step}</span>
+								</button>
+							))}
+						</div>
+					</div>
+
+					<div class="sensory-panel">
+						<div class="sensory-panel__head">
+							<span class="sensory-panel__label">10 款轴体实录音色</span>
+							<span class="v2-row-badge v2-row-badge--active">异步零阻塞</span>
+						</div>
+						<div class="switch-chips">
+							{switchSoundChips.map((chip) => (
+								<span class:list={["visual-chip", chip.active && "visual-chip--accent"]}>
+									{chip.label}
+								</span>
+							))}
+						</div>
+					</div>
+
+					<div class="sensory-panel">
+						<div class="sensory-panel__head">
+							<span class="sensory-panel__label">4 档触感反馈</span>
+							<span class="v2-row-badge">关 · 弱 · 中 · 强</span>
+						</div>
+						<div class="haptic-waves" aria-hidden="true">
+							<span></span><span></span><span></span><span></span>
+						</div>
+						<p class="sensory-panel__micro">支持空格触控板逐字逐行微震</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Real iOS Appearance & Feel Screens -->
+			<div class="feel-screens showcase-figure">
 				<div class="showcase-frame">
 					<SubjectScene id="feel" subjects={feelSubjects} />
 				</div>
 			</div>
 
-			<div class="feel-meta-bar" data-motion="card-stagger">
-				<div class="feel-card">
-					<div class="feel-card__head">
-						<h3 class="feel-card__title">5 档高度与字号缩放</h3>
-						<span class="step-ramp" aria-hidden="true">
-							<span></span><span></span><span></span><span></span><span></span>
-						</span>
-					</div>
-					<p class="feel-card__desc">
-						从最矮到最高五档联动缩放基准字号，支持输入框内 / 候选区编码显示、按键气泡、长按字母弹层、横屏分体/双栏设置与多布局实时预览，覆盖全部已启用布局。
-					</p>
+			<!-- Interactive Light <-> Dark Adaptive Theme Curtain -->
+			<div class="curtain-block">
+				<div class="curtain-block__head" data-motion="chapter">
+					<span class="curtain-block__title">暖白与深褐，随系统流转</span>
+					<span class="curtain-block__hint">左右拖动对比明暗外观</span>
 				</div>
-
-				<div class="feel-card">
-					<div class="feel-card__head">
-						<h3 class="feel-card__title">10 款机械轴实录音色</h3>
-						<span class="v2-row-badge v2-row-badge--active">Oreo · MX · Topre</span>
-					</div>
-					<p class="feel-card__desc">
-						收录 Oreo classic、Cherry MX 红/茶/黑/青轴（ABS/PBT）、水晶紫与 Topre 静电容采样，音频异步触发不阻塞打字。
-					</p>
-				</div>
-
-				<div class="feel-card">
-					<div class="feel-card__head">
-						<h3 class="feel-card__title">4 档触感反馈</h3>
-						<span class="v2-row-badge">关 · 弱 · 中 · 强</span>
-					</div>
-					<p class="feel-card__desc">
-						轻重反馈独立控制，同步支持空格触控板逐字逐行震感；主 App 内轻点即试，开启系统完全访问后自动在键盘生效。
-					</p>
-				</div>
-			</div>
-
-			<div class="theme-duo-frame showcase-figure">
-				<div class="showcase-frame">
-					<SubjectScene id="theme-duo" variant="duo" subjects={themeDuoSubjects} />
+				<div class="showcase-frame showcase-frame--curtain" data-motion="curtain-reveal">
+					<ThemeCurtain />
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- Chapter 5: Swipe Symbols & Editing Gestures (Reversed Asymmetric Split) -->
-	<section id="swipe" class="editorial-section editorial-section--tinted" aria-labelledby="swipe-heading">
+	<!-- Chapter 5: Swipe Symbols & Glass Spacebar Trackpad -->
+	<section id="swipe" class="editorial-section" aria-labelledby="swipe-heading">
 		<div class="container-editorial">
-			<div class="split-grid split-grid--reversed">
-				<div class="split-copy" data-motion="chapter">
-					<span class="section-eyebrow">三档划动 · 多布局适配 · 空格触控板</span>
-					<h2 id="swipe-heading" class="chapter-title">符号一划即出，编辑不离指尖。</h2>
-					<p class="chapter-lead">
-						26 键、18 键与 14 键均支持「关闭 / 仅上划 / 上下划」三档划动模式：26 键内置 7 套预设（万象拼音补齐数字与运算符号，Markdown 按频率编排），18 键与 14 键亦配备独立划动方案；均支持成对括号包裹、光标落位、可视化编辑与 YAML 导入导出。
-					</p>
+			<div class="swipe-grid">
+				<div class="swipe-visual showcase-figure">
+					<div class="showcase-frame">
+						<SubjectScene id="swipe" variant="portrait" subjects={swipeSubjects} />
+					</div>
+				</div>
 
-					<ul class="preset-chips" aria-label="划动符号方案与能力">
+				<div class="swipe-right">
+					<div class="swipe-intro" data-motion="chapter">
+						<span class="section-eyebrow">三档划动 · 空格触控板</span>
+						<h2 id="swipe-heading" class="chapter-title">符号一划即出，编辑不离指尖。</h2>
+						<p class="chapter-lead">
+							26 / 18 / 14 键独立划动与 7 套预设，长按空格化作全向触控板。
+						</p>
+					</div>
+
+					<div class="swipe-art">
+						<EditorialArtwork
+							name="swipe-trackpad"
+							alt="雾面晶透玻璃空格触控板与朱砂流光划动手势弧线"
+							sizes="(max-width: 880px) 92vw, 560px"
+						/>
+					</div>
+
+					<ul class="gesture-tiles" data-motion="card-stagger" aria-label="快捷编辑手势">
+						{swipeGestureTiles.map((tile) => (
+							<li class="gesture-tile">
+								<span class="gesture-tile__key" aria-hidden="true">{tile.glyph}</span>
+								<div class="gesture-tile__info">
+									<span class="gesture-tile__title">{tile.title}</span>
+									<span class="gesture-tile__meta">{tile.meta}</span>
+								</div>
+							</li>
+						))}
+					</ul>
+
+					<ul class="preset-chips" aria-label="内置划动方案">
 						{swipePresets.map((item) => (
 							<li class:list={["preset-chip", item.accent && "preset-chip--accent"]}>
 								{item.label}
 							</li>
 						))}
 					</ul>
-
-					<ul class="v2-group-list v2-group-list--compact" data-motion="group-stagger">
-						{swipeDetails.map((item) => (
-							<li class="v2-group-row">
-								<div class="v2-group-row__main">
-									<span class="v2-group-row__title">{item.title}</span>
-									<span class="v2-group-row__sub">{item.summary}</span>
-								</div>
-							</li>
-						))}
-					</ul>
-				</div>
-
-				<div class="split-visual showcase-figure">
-					<div class="showcase-frame">
-						<SubjectScene id="swipe" variant="portrait" subjects={swipeSubjects} />
-					</div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- Chapter 6: Yuji — Local Typing Journal & Milestone Badges -->
+	<!-- Chapter 6: Ceremonial Deep Lacquer Gallery — Yuji Local Journal & 3D Badges -->
 	<YujiSection />
 
-	<!-- Chapter 7: Offline Boundary & Engineering Craft -->
-	<section id="trust" class="editorial-section editorial-section--tinted" aria-labelledby="trust-heading">
+	<!-- Chapter 7: Local Offline Sanctuary — Monumental Visual Proof & Quiet Boundary Pillars -->
+	<section id="trust" class="editorial-section" aria-labelledby="trust-heading">
 		<div class="container-editorial">
-			<div class="chapter-header" data-motion="chapter">
-				<span class="section-eyebrow">本地离线 · 细处见克制</span>
-				<h2 id="trust-heading" class="chapter-title">把边界和细节都讲清楚</h2>
+			<div class="chapter-header chapter-header--wide" data-motion="chapter">
+				<h2 id="trust-heading" class="chapter-title">把边界与克制，封在设备里。</h2>
+				<p class="chapter-lead">
+					键盘扩展不申请网络权限，打字记录与词频始终留在你的设备中。
+				</p>
 			</div>
 
-			<ul class="details-grid" data-motion="card-stagger">
-				{trustDetails.map((item) => (
-					<li class="detail-card">
-						<span class="detail-card__icon" aria-hidden="true">
-							{item.icon === "shield" && (
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-									<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-								</svg>
-							)}
-							{item.icon === "spark" && (
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-									<path d="M12 3v3" /><path d="M12 18v3" /><path d="m4.93 4.93 2.12 2.12" /><path d="m16.95 16.95 2.12 2.12" /><path d="M3 12h3" /><path d="M18 12h3" /><path d="m4.93 19.07 2.12-2.12" /><path d="m16.95 7.05 2.12-2.12" />
-								</svg>
-							)}
-							{item.icon === "layers" && (
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-									<polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" />
-								</svg>
-							)}
-							{item.icon === "book" && (
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-									<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-									<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-								</svg>
-							)}
-						</span>
-						<h3 class="detail-card__title">{item.title}</h3>
-						<p class="detail-card__desc">{item.description}</p>
+			<div class="art-stage art-stage--sanctuary">
+				<EditorialArtwork
+					name="offline-sanctuary"
+					alt="朱砂漆与羊脂玉底座上的晶透玻璃钟罩，静静守护悬浮的蜻蜓四翼与三枚白瓷键帽，象征本地离线安全边界"
+					sizes="(max-width: 760px) 94vw, (max-width: 1248px) 90vw, 1140px"
+				/>
+			</div>
+
+			<ul class="trust-pillars" data-motion="card-stagger">
+				{trustPillars.map((item) => (
+					<li class="trust-pillar">
+						<div class="trust-pillar__top">
+							<span class="trust-pillar__icon" aria-hidden="true">
+								{item.icon === "shield" && (
+									<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+										<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+									</svg>
+								)}
+								{item.icon === "spark" && (
+									<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+										<path d="M12 3v3" /><path d="M12 18v3" /><path d="m4.93 4.93 2.12 2.12" /><path d="m16.95 16.95 2.12 2.12" /><path d="M3 12h3" /><path d="M18 12h3" /><path d="m4.93 19.07 2.12-2.12" /><path d="m16.95 7.05 2.12-2.12" />
+									</svg>
+								)}
+								{item.icon === "layers" && (
+									<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+										<polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" />
+									</svg>
+								)}
+								{item.icon === "book" && (
+									<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+										<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+										<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+									</svg>
+								)}
+							</span>
+							<span class="trust-pillar__stat">{item.stat}</span>
+						</div>
+						<h3 class="trust-pillar__title">{item.title}</h3>
+						<p class="trust-pillar__sub">{item.sub}</p>
 					</li>
 				))}
 			</ul>
 		</div>
 	</section>
 
-	<!-- Closing Warm CTA Band -->
+	<!-- Closing Radiant Cinnabar Brand Finale -->
 	<section class="closing-section" aria-labelledby="closing-heading">
+		<div class="closing-aura" aria-hidden="true"></div>
 		<div class="container-editorial closing-inner" data-motion="chapter">
-			<WingMark class="closing-wing" eager={false} />
+			<div class="closing-mark">
+				<span class="closing-mark__halo" aria-hidden="true"></span>
+				<WingMark class="closing-wing" eager={false} />
+			</div>
 			<h2 id="closing-heading" class="closing-title">顺手、轻快、留在本地。</h2>
 			<p class="closing-sub">为 iPhone 与 iPad 打造的 Rime 中文输入法。</p>
 			<AppStoreAction />
@@ -301,15 +390,116 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 	import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 	gsap.registerPlugin(ScrollTrigger);
-
-	// Mobile browsers fire `resize` whenever the address bar collapses mid-scroll; each one would
-	// re-measure every trigger during the gesture. Only a real width change (or a > 25% height
-	// change) is worth a refresh.
 	ScrollTrigger.config({ ignoreMobileResize: true });
 
-	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const reducedMotion = window.matchMedia(
+		"(prefers-reduced-motion: reduce)",
+	).matches;
 	document.documentElement.removeAttribute("data-motion-pending");
 
+	// =========================================================================
+	// 1. Interactive Light <-> Dark Theme Curtain (works with & without motion)
+	// =========================================================================
+	const curtain = document.querySelector<HTMLElement>("[data-theme-curtain]");
+	const curtainHandle = document.querySelector<HTMLElement>(
+		"[data-curtain-handle]",
+	);
+	let curtainInteracted = false;
+	let curtainSplit = 50;
+
+	const setCurtainSplit = (pct: number) => {
+		if (!curtain || !curtainHandle) return;
+		const clamped = Math.min(92, Math.max(8, pct));
+		curtainSplit = clamped;
+		curtain.style.setProperty("--split", `${clamped.toFixed(2)}%`);
+		curtainHandle.setAttribute("aria-valuenow", String(Math.round(clamped)));
+	};
+
+	if (curtain && curtainHandle) {
+		const updateFromClientX = (clientX: number) => {
+			const rect = curtain.getBoundingClientRect();
+			if (rect.width <= 0) return;
+			const pct = ((clientX - rect.left) / rect.width) * 100;
+			setCurtainSplit(pct);
+		};
+
+		let dragging = false;
+
+		const onPointerDown = (event: PointerEvent) => {
+			if (event.button !== 0 && event.pointerType === "mouse") return;
+			curtainInteracted = true;
+			dragging = true;
+			curtain.classList.add("is-dragging");
+			curtain.setPointerCapture(event.pointerId);
+			updateFromClientX(event.clientX);
+		};
+
+		const onPointerMove = (event: PointerEvent) => {
+			if (!dragging) return;
+			updateFromClientX(event.clientX);
+		};
+
+		const onPointerUp = (event: PointerEvent) => {
+			if (!dragging) return;
+			dragging = false;
+			curtain.classList.remove("is-dragging");
+			if (curtain.hasPointerCapture(event.pointerId)) {
+				curtain.releasePointerCapture(event.pointerId);
+			}
+		};
+
+		curtain.addEventListener("pointerdown", onPointerDown);
+		curtain.addEventListener("pointermove", onPointerMove);
+		curtain.addEventListener("pointerup", onPointerUp);
+		curtain.addEventListener("pointercancel", onPointerUp);
+
+		curtainHandle.addEventListener("keydown", (event: KeyboardEvent) => {
+			curtainInteracted = true;
+			if (event.key === "ArrowLeft") {
+				event.preventDefault();
+				setCurtainSplit(curtainSplit - 5);
+			} else if (event.key === "ArrowRight") {
+				event.preventDefault();
+				setCurtainSplit(curtainSplit + 5);
+			} else if (event.key === "Home") {
+				event.preventDefault();
+				setCurtainSplit(8);
+			} else if (event.key === "End") {
+				event.preventDefault();
+				setCurtainSplit(92);
+			}
+		});
+	}
+
+	// =========================================================================
+	// 2. Interactive 5-Step Keyboard Height Selector Micro-Feedback
+	// =========================================================================
+	const heightSelector = document.querySelector<HTMLElement>(
+		"[data-height-selector]",
+	);
+	const heightReadout = document.querySelector<HTMLElement>(
+		"[data-height-readout]",
+	);
+	if (heightSelector && heightReadout) {
+		const buttons = Array.from(
+			heightSelector.querySelectorAll<HTMLButtonElement>(".height-step"),
+		);
+		for (const btn of buttons) {
+			btn.addEventListener("click", () => {
+				for (const item of buttons) {
+					const active = item === btn;
+					item.classList.toggle("is-active", active);
+					item.setAttribute("aria-pressed", active ? "true" : "false");
+				}
+				const label = btn.dataset.stepLabel;
+				if (label) heightReadout.textContent = label;
+			});
+		}
+	}
+
+	// =========================================================================
+	// 3. GSAP Scroll Choreography & 3D Tactile Micro-Interactions
+	// =========================================================================
 	if (!reducedMotion) {
 		const offsetFor = (from: string) =>
 			from === "left"
@@ -318,12 +508,6 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 					? { x: 72, y: 20 }
 					: { x: 0, y: 54 };
 
-		/**
-		 * `will-change: transform` is deliberately absent from the stylesheet: every promoted element
-		 * costs a GPU texture for as long as it lives. A scene's subjects are promoted half a viewport
-		 * before their parallax range begins — early enough for the rasteriser to draw their blurred
-		 * shadows ahead of the entrance — and released only once the scene has scrolled well past.
-		 */
 		const promoteWhileNear = (frame: HTMLElement, subjects: HTMLElement[]) =>
 			ScrollTrigger.create({
 				trigger: frame,
@@ -335,55 +519,150 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 				},
 			});
 
-		// ---- Hero: V2 four-wing lift + shadow bloom, copy stagger, then dual subjects ----
-		const wing = document.querySelector<HTMLElement>("[data-motion=\"hero-mark\"] .hero-mark__wing");
-		const wingShadow = document.querySelector<HTMLElement>("[data-motion=\"hero-mark\"] .hero-mark__shadow");
-		const heroItems = gsap.utils.toArray<HTMLElement>("[data-motion=\"hero-copy\"] > :not([data-motion=\"hero-mark\"])");
-		const heroFrame = document.querySelector<HTMLElement>("[data-motion=\"hero-figure\"] .showcase-frame");
-		const heroSubjects = gsap.utils.toArray<HTMLElement>("[data-motion=\"hero-figure\"] [data-motion=\"subject\"]");
+		// ---- Scroll progress cinnabar silk thread + header polish ----
+		const progressBar = document.querySelector<HTMLElement>(
+			"[data-scroll-progress]",
+		);
+		const siteHeader = document.querySelector<HTMLElement>(
+			"[data-site-header]",
+		);
 
-		if (wing) gsap.set(wing, { opacity: 0, y: 12, scale: 0.96, willChange: "transform, opacity" });
-		if (wingShadow) gsap.set(wingShadow, { opacity: 0, scaleX: 0.78, willChange: "transform, opacity" });
-		gsap.set(heroItems, { opacity: 0, y: 18 });
-		if (heroFrame) gsap.set(heroFrame, { opacity: 0, y: 32, scale: 0.985 });
-		heroSubjects.forEach((el) => {
+		if (progressBar) {
+			gsap.to(progressBar, {
+				scaleX: 1,
+				ease: "none",
+				scrollTrigger: {
+					trigger: document.documentElement,
+					start: "top top",
+					end: "bottom bottom",
+					scrub: 0.2,
+				},
+			});
+		}
+
+		if (siteHeader) {
+			ScrollTrigger.create({
+				start: 28,
+				end: "max",
+				onToggle: (self) => {
+					siteHeader.classList.toggle("site-header--scrolled", self.isActive);
+				},
+			});
+		}
+
+		// ---- Hero: V2 four-wing bloom + halo + copy stagger + dual subjects ----
+		const wing = document.querySelector<HTMLElement>(
+			'[data-motion="hero-mark"] .hero-mark__wing',
+		);
+		const wingHalo = document.querySelector<HTMLElement>(
+			'[data-motion="hero-mark"] .hero-mark__halo',
+		);
+		const wingShadow = document.querySelector<HTMLElement>(
+			'[data-motion="hero-mark"] .hero-mark__shadow',
+		);
+		const heroItems = gsap.utils.toArray<HTMLElement>(
+			'[data-motion="hero-copy"] > :not([data-motion="hero-mark"])',
+		);
+		const heroFrame = document.querySelector<HTMLElement>(
+			'[data-motion="hero-figure"] .showcase-frame',
+		);
+		const heroSubjects = gsap.utils.toArray<HTMLElement>(
+			'[data-motion="hero-figure"] [data-motion="subject"]',
+		);
+
+		if (wing) {
+			gsap.set(wing, {
+				opacity: 0,
+				y: 14,
+				scale: 0.94,
+				willChange: "transform, opacity",
+			});
+		}
+		if (wingHalo) gsap.set(wingHalo, { opacity: 0, scale: 0.72 });
+		if (wingShadow) {
+			gsap.set(wingShadow, {
+				opacity: 0,
+				scaleX: 0.74,
+				willChange: "transform, opacity",
+			});
+		}
+		gsap.set(heroItems, { opacity: 0, y: 22 });
+		if (heroFrame) gsap.set(heroFrame, { opacity: 0, y: 36, scale: 0.98 });
+		for (const el of heroSubjects) {
 			gsap.set(el, { ...offsetFor(el.dataset.from ?? "down"), opacity: 0 });
-		});
+		}
 
-		// Each tween clears its transform (and hint) on landing, so nothing that animates only once
-		// keeps a compositor layer for the rest of the session.
 		const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+		if (wingHalo) {
+			heroTl.to(
+				wingHalo,
+				{ opacity: 1, scale: 1, duration: 0.9, clearProps: "transform" },
+				0.02,
+			);
+		}
 		if (wing) {
 			heroTl.to(
 				wing,
-				{ opacity: 1, y: 0, scale: 1, duration: 0.62, clearProps: "transform,opacity,willChange" },
+				{
+					opacity: 1,
+					y: 0,
+					scale: 1,
+					duration: 0.7,
+					clearProps: "transform,opacity,willChange",
+				},
 				0.06,
 			);
 		}
 		if (wingShadow) {
 			heroTl.to(
 				wingShadow,
-				{ opacity: 1, scaleX: 1, duration: 0.66, clearProps: "transform,opacity,willChange" },
+				{
+					opacity: 1,
+					scaleX: 1,
+					duration: 0.72,
+					clearProps: "transform,opacity,willChange",
+				},
 				0.14,
 			);
 		}
 		heroTl
-			.to(heroItems, { opacity: 1, y: 0, duration: 0.68, stagger: 0.08, clearProps: "transform" }, 0.16)
-			.to(heroFrame, { opacity: 1, y: 0, scale: 1, duration: 0.85, clearProps: "transform" }, 0.34)
+			.to(
+				heroItems,
+				{
+					opacity: 1,
+					y: 0,
+					duration: 0.72,
+					stagger: 0.08,
+					clearProps: "transform",
+				},
+				0.16,
+			)
+			.to(
+				heroFrame,
+				{ opacity: 1, y: 0, scale: 1, duration: 0.88, clearProps: "transform" },
+				0.32,
+			)
 			.to(
 				heroSubjects,
-				{ opacity: 1, x: 0, y: 0, duration: 1.0, stagger: 0.14, clearProps: "transform" },
-				0.42,
+				{
+					opacity: 1,
+					x: 0,
+					y: 0,
+					duration: 1.05,
+					stagger: 0.14,
+					clearProps: "transform",
+				},
+				0.4,
 			);
 
-		// Subtle scroll parallax on V2 hero keycap grid (static when idle)
-		const heroGrid = document.querySelector<HTMLElement>("[data-motion=\"hero-grid\"]");
+		// Subtle scroll parallax on hero keycap grid
+		const heroGrid = document.querySelector<HTMLElement>(
+			'[data-motion="hero-grid"]',
+		);
 		if (heroGrid) {
-			// Promoted from the start because the grid is on screen at load. The trigger reports
-			// progress 0 (inactive) at the very top, so it is released only once the hero scrolls away.
 			heroGrid.style.willChange = "transform";
 			gsap.to(heroGrid, {
-				y: 52,
+				y: 64,
 				ease: "none",
 				scrollTrigger: {
 					trigger: ".hero-section",
@@ -400,20 +679,67 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 			});
 		}
 
+		// ---- Editorial Artwork: silky frame rise + subtle optical settle & scroll drift ----
+		for (const art of gsap.utils.toArray<HTMLElement>(
+			'[data-motion="art-reveal"]',
+		)) {
+			const media = art.querySelector<HTMLElement>('[data-motion="art-media"]');
+			gsap.set(art, { opacity: 0, y: 30 });
+			if (media) {
+				gsap.set(media, { scale: 1.12 });
+				const mediaTrigger = promoteWhileNear(art, [media]);
+				const at = mediaTrigger.scroll();
+				media.style.willChange =
+					at >= mediaTrigger.start && at <= mediaTrigger.end ? "transform" : "";
+			}
+
+			const tl = gsap.timeline({
+				scrollTrigger: { trigger: art, start: "top 86%", once: true },
+				defaults: { ease: "power3.out" },
+			});
+			tl.to(art, { opacity: 1, y: 0, duration: 0.82, clearProps: "transform" }, 0);
+			if (media) {
+				tl.to(media, { scale: 1.06, duration: 1.15, ease: "power2.out" }, 0);
+
+				gsap.fromTo(
+					media,
+					{ yPercent: -2.2 },
+					{
+						yPercent: 2.2,
+						ease: "none",
+						scrollTrigger: {
+							trigger: art,
+							start: "top bottom",
+							end: "bottom top",
+							scrub: 0.8,
+						},
+					},
+				);
+			}
+		}
+
 		// ---- Chapter headers & closing band ----
-		for (const chapter of gsap.utils.toArray<HTMLElement>("[data-motion=\"chapter\"]")) {
+		for (const chapter of gsap.utils.toArray<HTMLElement>(
+			'[data-motion="chapter"]',
+		)) {
 			const parts = gsap.utils.toArray<HTMLElement>(":scope > *", chapter);
-			gsap.set(parts, { opacity: 0, y: 20 });
+			gsap.set(parts, { opacity: 0, y: 22 });
 			gsap
 				.timeline({
 					scrollTrigger: { trigger: chapter, start: "top 86%", once: true },
-					defaults: { ease: "power3.out", duration: 0.68 },
+					defaults: { ease: "power3.out", duration: 0.72 },
 				})
-				.to(parts, { opacity: 1, y: 0, stagger: 0.085, clearProps: "transform" }, 0);
+				.to(
+					parts,
+					{ opacity: 1, y: 0, stagger: 0.08, clearProps: "transform" },
+					0,
+				);
 		}
 
-		// ---- V2 Grouped rows stagger ----
-		for (const list of gsap.utils.toArray<HTMLElement>("[data-motion=\"group-stagger\"]")) {
+		// ---- Grouped rows stagger ----
+		for (const list of gsap.utils.toArray<HTMLElement>(
+			'[data-motion="group-stagger"]',
+		)) {
 			const rows = gsap.utils.toArray<HTMLElement>(":scope > *", list);
 			gsap.set(rows, { opacity: 0, y: 14 });
 			gsap.to(rows, {
@@ -421,31 +747,167 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 				y: 0,
 				duration: 0.56,
 				ease: "power3.out",
-				stagger: 0.06,
+				stagger: 0.055,
 				clearProps: "transform",
-				scrollTrigger: { trigger: list, start: "top 86%", once: true },
+				scrollTrigger: { trigger: list, start: "top 88%", once: true },
 			});
 		}
 
-		// ---- Feature & detail cards stagger ----
-		for (const grid of gsap.utils.toArray<HTMLElement>("[data-motion=\"card-stagger\"]")) {
+		// ---- Feature, layout, gesture & trust cards stagger ----
+		for (const grid of gsap.utils.toArray<HTMLElement>(
+			'[data-motion="card-stagger"]',
+		)) {
 			const cards = gsap.utils.toArray<HTMLElement>(":scope > *", grid);
 			gsap.set(cards, { opacity: 0, y: 24 });
 			gsap.to(cards, {
 				opacity: 1,
 				y: 0,
-				duration: 0.66,
+				duration: 0.68,
 				ease: "power3.out",
-				stagger: 0.085,
+				stagger: 0.075,
 				clearProps: "transform",
-				scrollTrigger: { trigger: grid, start: "top 85%", once: true },
+				scrollTrigger: { trigger: grid, start: "top 86%", once: true },
+			});
+		}
+
+		// ---- Yuji 3D Pedestals Stagger + Pointer Perspective Tilt ----
+		const yujiList = document.querySelector<HTMLElement>(
+			'[data-motion="badge-stagger"]',
+		);
+		if (yujiList) {
+			const pedestals = gsap.utils.toArray<HTMLElement>(":scope > *", yujiList);
+			gsap.set(pedestals, { opacity: 0, y: 28, scale: 0.96 });
+			gsap.to(pedestals, {
+				opacity: 1,
+				y: 0,
+				scale: 1,
+				duration: 0.72,
+				ease: "power3.out",
+				stagger: 0.08,
+				clearProps: "transform",
+				scrollTrigger: { trigger: yujiList, start: "top 84%", once: true },
+			});
+		}
+
+		const finePointer = window.matchMedia(
+			"(hover: hover) and (pointer: fine)",
+		).matches;
+		if (finePointer) {
+			for (const card of document.querySelectorAll<HTMLElement>(
+				"[data-tilt-card]",
+			)) {
+				card.addEventListener("pointermove", (event: PointerEvent) => {
+					const rect = card.getBoundingClientRect();
+					if (rect.width <= 0 || rect.height <= 0) return;
+					const nx = (event.clientX - rect.left) / rect.width;
+					const ny = (event.clientY - rect.top) / rect.height;
+					const rotY = (nx - 0.5) * 14;
+					const rotX = (0.5 - ny) * 14;
+					card.style.setProperty("--rx", `${rotX.toFixed(2)}deg`);
+					card.style.setProperty("--ry", `${rotY.toFixed(2)}deg`);
+					card.style.setProperty("--sheen-x", `${(nx * 100).toFixed(1)}%`);
+					card.style.setProperty("--sheen-y", `${(ny * 100).toFixed(1)}%`);
+				});
+				card.addEventListener("pointerleave", () => {
+					card.style.setProperty("--rx", "0deg");
+					card.style.setProperty("--ry", "0deg");
+				});
+			}
+		}
+
+		// ---- Yuji Living 90-Day Heatmap Cascade ----
+		const heatmapPanel = document.querySelector<HTMLElement>(
+			'[data-motion="heatmap-panel"]',
+		);
+		if (heatmapPanel) {
+			const cells = gsap.utils.toArray<HTMLElement>(
+				".yuji-heatmap__cell",
+				heatmapPanel,
+			);
+			gsap.set(cells, { opacity: 0, scale: 0.45 });
+			gsap.to(cells, {
+				opacity: 1,
+				scale: 1,
+				duration: 0.45,
+				ease: "back.out(1.6)",
+				stagger: { amount: 0.72, grid: [5, 18], from: "start" },
+				clearProps: "transform",
+				scrollTrigger: { trigger: heatmapPanel, start: "top 86%", once: true },
+			});
+		}
+
+		// ---- Theme Curtain Reveal + Gentle One-Time Discovery Sweep ----
+		const curtainFrame = document.querySelector<HTMLElement>(
+			'[data-motion="curtain-reveal"]',
+		);
+		if (curtainFrame && curtain) {
+			gsap.set(curtainFrame, { opacity: 0, y: 32, scale: 0.985 });
+			ScrollTrigger.create({
+				trigger: curtainFrame,
+				start: "top 82%",
+				once: true,
+				onEnter: () => {
+					gsap.to(curtainFrame, {
+						opacity: 1,
+						y: 0,
+						scale: 1,
+						duration: 0.82,
+						ease: "power3.out",
+						clearProps: "transform",
+					});
+					// Subtle interactive cue sweep so visitors see light/dark smoothly transform
+					const proxy = { split: 50 };
+					const sweep = gsap.timeline({ delay: 0.45 });
+					sweep
+						.to(proxy, {
+							split: 30,
+							duration: 0.75,
+							ease: "power2.inOut",
+							onUpdate: () => {
+								if (curtainInteracted) {
+									sweep.kill();
+									return;
+								}
+								setCurtainSplit(proxy.split);
+							},
+						})
+						.to(proxy, {
+							split: 66,
+							duration: 0.95,
+							ease: "power2.inOut",
+							onUpdate: () => {
+								if (curtainInteracted) {
+									sweep.kill();
+									return;
+								}
+								setCurtainSplit(proxy.split);
+							},
+						})
+						.to(proxy, {
+							split: 50,
+							duration: 0.65,
+							ease: "power2.out",
+							onUpdate: () => {
+								if (curtainInteracted) {
+									sweep.kill();
+									return;
+								}
+								setCurtainSplit(proxy.split);
+							},
+						});
+				},
 			});
 		}
 
 		// ---- Showcase scenes: smooth frame settle + directional subject glide + depth parallax ----
-		for (const scene of gsap.utils.toArray<HTMLElement>(".showcase-figure [data-motion=\"subject-scene\"]")) {
+		for (const scene of gsap.utils.toArray<HTMLElement>(
+			'.showcase-figure [data-motion="subject-scene"]',
+		)) {
 			const frame = scene.closest<HTMLElement>(".showcase-frame");
-			const subjects = gsap.utils.toArray<HTMLElement>("[data-motion=\"subject\"]", scene);
+			const subjects = gsap.utils.toArray<HTMLElement>(
+				'[data-motion="subject"]',
+				scene,
+			);
 			if (!frame) continue;
 
 			gsap.set(frame, { opacity: 0, y: 36, scale: 0.985 });
@@ -455,8 +917,6 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 				gsap.set(el, { x: base.x * depth, y: base.y * depth, opacity: 0 });
 			});
 
-			// Promoted ahead of the parallax range so the blurred shadows are rasterised before the entrance.
-			// Scenes that start far down the page are left unpromoted until they come near.
 			const trigger = promoteWhileNear(frame, subjects);
 			const at = trigger.scroll();
 			const hint = at >= trigger.start && at <= trigger.end ? "transform" : "";
@@ -467,22 +927,29 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 					scrollTrigger: { trigger: frame, start: "top 84%", once: true },
 					defaults: { ease: "power3.out" },
 				})
-				.to(frame, { opacity: 1, y: 0, scale: 1, duration: 0.82, clearProps: "transform" }, 0)
+				.to(
+					frame,
+					{ opacity: 1, y: 0, scale: 1, duration: 0.84, clearProps: "transform" },
+					0,
+				)
 				.to(
 					subjects,
-					{ x: 0, y: 0, opacity: 1, duration: 1.02, stagger: { each: 0.14, from: "end" } },
+					{
+						x: 0,
+						y: 0,
+						opacity: 1,
+						duration: 1.04,
+						stagger: { each: 0.14, from: "end" },
+					},
 					0.08,
 				);
 
-			// Depth parallax. `yPercent` is tracked separately from the entrance `x`/`y`, so both share one
-			// transform without colliding. It moves the whole subject wrapper, so each subject is a single
-			// compositor layer and its box-shadow is re-used as-is instead of being redrawn.
 			subjects.forEach((el, i) => {
 				gsap.fromTo(
 					el,
 					{ yPercent: 0 },
 					{
-						yPercent: i === 0 ? -3 : -1.5,
+						yPercent: i === 0 ? -3.2 : -1.6,
 						ease: "none",
 						scrollTrigger: {
 							trigger: frame,
@@ -496,6 +963,9 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 		}
 	}
 
+	// =========================================================================
+	// 4. Polite Idle Below-Fold Image Warmup
+	// =========================================================================
 	type NetworkInformation = {
 		saveData?: boolean;
 		effectiveType?: string;
@@ -521,7 +991,7 @@ const heroPreloads = await getHeroSubjectPreloads(heroSubjects, "wide");
 		}
 
 		const lazyImgs = document.querySelectorAll<HTMLImageElement>(
-			'[data-motion="subject"] img[loading="lazy"], .yuji-badge__img[loading="lazy"]',
+			'[data-motion="subject"] img[loading="lazy"], .yuji-badge__img[loading="lazy"], .editorial-art img[loading="lazy"]',
 		);
 		for (const img of lazyImgs) {
 			if (img.complete) continue;

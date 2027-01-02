@@ -1,4 +1,4 @@
-import type { Subject, YujiBadgeName } from "@/media";
+import type { EditorialArtName, Subject, YujiBadgeName } from "@/media";
 
 type PhoneSubjectOptions = Omit<Subject, "width" | "heightPx" | "shape">;
 type KeyboardSubjectOptions = Omit<
@@ -32,9 +32,9 @@ const duoKeyboardSubjects = (
 ): Subject[] => [
 	keyboardSubject({
 		name,
-		x: 30,
+		x: 31,
 		bottom: 8,
-		height: 74,
+		height: 76,
 		z: 1,
 		from: "left",
 		alt: lightAlt,
@@ -45,7 +45,7 @@ const duoKeyboardSubjects = (
 		name,
 		x: 70,
 		bottom: 18,
-		height: 74,
+		height: 76,
 		z: 0,
 		from: "right",
 		alt: darkAlt,
@@ -59,7 +59,7 @@ export const heroSubjects: Subject[] = [
 		name: "phone-home",
 		x: 27,
 		bottom: 4,
-		height: 90,
+		height: 91,
 		z: 1,
 		from: "left",
 		alt: "蜻蜓输入法主 App 暖光场首页与试打入口",
@@ -70,7 +70,7 @@ export const heroSubjects: Subject[] = [
 		name: "keyboard-26",
 		x: 68,
 		bottom: 10,
-		height: 58,
+		height: 60,
 		z: 0,
 		from: "right",
 		alt: "蜻蜓主题 26 键键盘与候选栏",
@@ -120,18 +120,12 @@ export const feelSubjects: Subject[] = [
 	}),
 ];
 
-export const themeDuoSubjects: Subject[] = duoKeyboardSubjects(
-	"keyboard-26",
-	"浅色外观下的蜻蜓主题 26 键键盘",
-	"深色外观下的蜻蜓主题 26 键键盘",
-);
-
 export const swipeSubjects: Subject[] = [
 	phoneSubject({
 		name: "phone-swipe-markdown",
 		x: 34,
 		bottom: 4,
-		height: 87,
+		height: 88,
 		z: 1,
 		from: "left",
 		alt: "26 键 Markdown 划动符号实时预览",
@@ -141,7 +135,7 @@ export const swipeSubjects: Subject[] = [
 		name: "phone-swipe-picker",
 		x: 69,
 		bottom: 10,
-		height: 81,
+		height: 82,
 		z: 0,
 		from: "right",
 		alt: "26 键 7 套内置划动符号方案与自定义方案入口",
@@ -149,149 +143,212 @@ export const swipeSubjects: Subject[] = [
 	}),
 ];
 
+/** Concise visual-first layout matrix: graphic key-pattern code + minimal caption. */
 export const layouts = [
 	{
-		title: "九宫格拼音",
-		badge: "顶栏 / 侧栏分词",
+		code: "T9",
+		title: "九宫格",
+		tag: "顶栏 / 侧栏分词",
+		spec: "四向划动 · 横屏双栏",
 		active: true,
-		description:
-			"提供顶栏分词布局与侧栏分词布局两种外形，可选数字优先或字母优先键帽、四向划动或长按横条字母手势，空格上划出 0，横屏自动切为选字 / 码字左右双栏。",
 	},
 	{
-		title: "26 键拼音",
-		badge: "全拼 + 15 种双拼",
+		code: "26",
+		title: "26 键",
+		tag: "全拼 + 15 种双拼",
+		spec: "12 套助记 · 对称分体",
 		active: true,
-		description:
-			"覆盖自然码、小鹤、微软、搜狗、智能 ABC、紫光、拼音加加、首道、国标、万象、自然龙、汉心龙、乱序17、蓝天、大牛；支持 12 套双拼助记、还原全拼显示、数字九宫格与横屏对称分体。",
 	},
 	{
-		title: "笔画键盘",
-		badge: "内置 · 九宫 / 六宫",
-		active: false,
-		description:
-			"内置五笔画，提供九宫格与六宫格两种布局；支持上划直输数字 0–9、九宫格组码态 80 项偏旁动态补全、六宫格 6 号键切通配或分词及横屏双栏。",
-	},
-	{
-		title: "五笔键盘",
-		badge: "随包内置 · 三版",
+		code: "五笔",
+		title: "五笔",
+		tag: "86 / 98 / 新世纪",
+		spec: "混输反查 · 三档字根",
 		active: true,
-		description:
-			"内置蜻蜓五笔，86 / 98 / 新世纪三版码表零部署切换；默认自动调频（可切固定字序），支持混输、z 键拼音反查与万能通配、三档字根键帽及横屏对称分体。",
 	},
 	{
-		title: "18 键拼音",
-		badge: "7+6+5 · 全拼 / 双拼",
+		code: "笔画",
+		title: "笔画",
+		tag: "九宫 / 六宫",
+		spec: "80 项偏旁 · 上划 0–9",
 		active: false,
-		description:
-			"随包万象标准版原生支持全拼与 15 种双拼；大键帽降低单手误触，支持空码 ⇧ 原位拼英文、组码分词、独立划动符号、长按弹层与横屏对称分体。",
 	},
 	{
-		title: "14 键拼音",
-		badge: "5+5+4 · 全拼 / 双拼",
+		code: "18",
+		title: "18 键",
+		tag: "7+6+5 大键帽",
+		spec: "全拼 / 双拼 · 独立划动",
 		active: false,
-		description:
-			"随包万象标准版原生支持全拼与 15 种双拼，白霜拼音另内置 14 键全拼；更宽键面兼顾单手舒适与码效，支持空码 ⇧ / 分词、独立划动符号、长按弹层与横屏对称分体。",
+	},
+	{
+		code: "14",
+		title: "14 键",
+		tag: "5+5+4 宽键面",
+		spec: "全拼 / 双拼 · 舒适单手",
+		active: false,
 	},
 ] as const;
 
+/** Visual-first local engine art cards (artwork leads, minimal crisp callouts). */
+export const engineVisualCards: ReadonlyArray<{
+	art: EditorialArtName;
+	alt: string;
+	title: string;
+	caption: string;
+	tags: readonly string[];
+	accentTag: string;
+	hasRareGlyph?: boolean;
+}> = [
+	{
+		art: "engine-spatial",
+		alt: "温润瓷感键帽与朱砂光学同心校准环，表现 26 键时空概率纠错与横竖屏个性化触点校准",
+		title: "时空纠错 · 触点自校准",
+		caption: "滚键不偏，越打越贴合你的指腹落点",
+		accentTag: "纯本地概率模型",
+		tags: ["双指滚键", "英文直插", "横竖屏分槽校准", "⌫ 一键撤销"],
+	},
+	{
+		art: "engine-local-flow",
+		alt: "朱砂漆与雾面瓷质活字方块由丝带串联，表现全方案词频记忆、常驻联想与文本替换",
+		title: "词频记忆 · 常驻上下文联想",
+		caption: "全方案前缀召回，联动系统文本替换与离线联系人",
+		accentTag: "四级候选优先",
+		tags: ["全方案词频", "空码常驻联想", "系统文本替换", "本机联系人词库"],
+	},
+	{
+		art: "engine-glyphs",
+		alt: "青瓷羊脂玉金线篆刻印章与相扣双环，表现 16 组全局模糊音与扩展 B–J 生僻大字集显示",
+		title: "16 组模糊音 · 扩展 B–J 大字集",
+		caption: "全系拼音一键通配，生僻字候选栏清晰可辨",
+		accentTag: "扩展 B–J 兜底",
+		tags: ["z↔zh", "n↔l", "an↔ang", "fei↔hui"],
+		hasRareGlyph: true,
+	},
+];
+
+/** Compact visual package registry: name + short spec tag + status pill. */
 export const packageList = [
 	{
 		name: "万象标准版",
-		summary:
-			"九宫格、26 键、18 键与 14 键（全拼及 15 种双拼）开箱即用，自带斜杠指令、声调筛词、补码反查与大字集常用优先",
-		badge: "随包自带",
+		spec: "全拼 & 15 双拼 · 声调筛词 · 斜杠指令",
+		badge: "内置",
 		active: true,
 	},
 	{
 		name: "蜻蜓五笔",
-		summary:
-			"86 / 98 / 新世纪三版码表零部署切换，默认自动调频（可切固定字序），支持 z 键拼音反查、万能通配与五笔拼音混输",
-		badge: "随包自带",
+		spec: "86 / 98 / 新世纪 · 混输反查",
+		badge: "内置",
 		active: true,
 	},
 	{
 		name: "雾凇拼音",
-		summary:
-			"每日更新现代热词，支持九宫格与 26 键（全拼及 7 种双拼），附 uU 拼音拆字反查",
-		badge: "按需安装",
+		spec: "现代热词 · uU 拆字反查",
+		badge: "按需",
 		active: false,
 	},
 	{
 		name: "白霜拼音",
-		summary:
-			"精修长句词频，支持九宫格、26 键（全拼及 6 种双拼）与 14 键全拼，独有候选栏中英互译与可选墨奇辅助码",
-		badge: "按需安装",
+		spec: "中英互译 · 墨奇辅助码 · 14 键",
+		badge: "按需",
 		active: false,
 	},
 	{
-		name: "万象 Pro 方案包",
-		summary:
-			"面向 26 键进阶，全拼与 15 种双拼可搭配自然码、小鹤、墨奇、虎码等 9 套直接 / 间接辅助码",
-		badge: "9 套辅助码",
+		name: "万象 Pro",
+		spec: "26 键进阶 · 9 套辅助码",
+		badge: "进阶",
 		active: false,
 	},
 	{
 		name: "万象轻量版",
-		summary:
-			"体积更小，支持九宫格与 26 键（全拼及 12 种双拼），保留斜杠指令与成对包裹",
-		badge: "轻量无声调",
+		spec: "小体积 · 12 种双拼",
+		badge: "轻量",
 		active: false,
 	},
 	{
 		name: "万象 LTS 语法模型",
-		summary:
-			"独立增强包，提升长句与联想排序；iOS 26+ 支持 Apple 托管资源高速下载，随时可单独删除释放空间",
+		spec: "长句重排 · iOS 26+ 高速托管",
 		badge: "排序增强",
 		active: false,
 	},
 ] as const;
 
+export const switchSoundChips = [
+	{ label: "Oreo classic", active: true },
+	{ label: "Cherry MX 红/茶/黑/青", active: false },
+	{ label: "水晶紫", active: false },
+	{ label: "Topre 静电容", active: false },
+] as const;
+
+export const feelHeightSteps = [
+	"最矮",
+	"偏矮",
+	"标准",
+	"偏高",
+	"最高",
+] as const;
+
 export const swipePresets = [
-	{ label: "微信输入法", accent: false },
-	{ label: "搜狗输入法", accent: false },
-	{ label: "百度输入法", accent: false },
-	{ label: "讯飞输入法", accent: false },
 	{ label: "万象拼音", accent: true },
 	{ label: "Markdown", accent: true },
 	{ label: "Terminal", accent: true },
-	{ label: "18 / 14 键方案", accent: false },
+	{ label: "微信", accent: false },
+	{ label: "搜狗", accent: false },
+	{ label: "百度", accent: false },
+	{ label: "讯飞", accent: false },
+	{ label: "18 / 14 键", accent: false },
 	{ label: "YAML 导入导出", accent: false },
 ] as const;
 
-export const swipeDetails = [
+export const swipeGestureTiles = [
 	{
-		title: "长按空格全向光标触控板",
-		summary:
-			"所有含空格布局长按 0.4 秒键面淡成空白触控板，支持全向移动、双指接力、跨行视觉列记忆、横向单行锁界、边缘自动滚移与逐字逐行触感",
+		glyph: "␣",
+		title: "空格触控板",
+		meta: "长按 0.4s 全向移标",
 	},
 	{
-		title: "跨面板退格连删与直达符号",
-		summary:
-			"主键盘、表情与符号面板统一支持长按退格连删，并支持上划清空、下划多步撤回；26 键上划表情键直达符号页",
+		glyph: "⇅",
+		title: "上下划符号",
+		meta: "括号包裹 · 光标落位",
 	},
 	{
-		title: "长按「中/英」键即切布局",
-		summary:
-			"打字途中按主 App 自定义顺序弹出已启用布局，随时在九宫、26 键、18 键、14 键、五笔与笔画间切换",
+		glyph: "⌫",
+		title: "退格手势",
+		meta: "连删 · 上划清空 · 下划撤回",
 	},
 	{
-		title: "九宫格与笔画快捷手势",
-		summary:
-			"九宫格支持四向划动 / 长按横条与空格上划 0；笔画键盘支持键帽上划直输数字 0–9 及九宫格组码动态偏旁补全",
+		glyph: "中/英",
+		title: "长按切布局",
+		meta: "六种布局随时热切",
 	},
 ] as const;
 
 export const yujiBadgeSpecs: ReadonlyArray<{
 	name: YujiBadgeName;
 	title: string;
-	meta: string;
+	material: string;
+	milestone: string;
 }> = [
-	{ name: "chars-1k", title: "初毫", meta: "青白瓷 · 1 千字" },
-	{ name: "chars-10k", title: "万言", meta: "拉丝银 · 1 万字" },
-	{ name: "chars-50k", title: "铸字", meta: "古铜 · 5 万字" },
-	{ name: "chars-100k", title: "朱印", meta: "朱砂漆 · 10 万字" },
-	{ name: "streak-100", title: "百日长明", meta: "黑曜金 · 连续 100 天" },
-	{ name: "chars-1m", title: "传世", meta: "羊脂玉 · 100 万字" },
+	{ name: "chars-1k", title: "初毫", material: "青白瓷", milestone: "1 千字" },
+	{ name: "chars-10k", title: "万言", material: "拉丝银", milestone: "1 万字" },
+	{ name: "chars-50k", title: "铸字", material: "古铜", milestone: "5 万字" },
+	{
+		name: "chars-100k",
+		title: "朱印",
+		material: "朱砂漆",
+		milestone: "10 万字",
+	},
+	{
+		name: "streak-100",
+		title: "百日长明",
+		material: "黑曜金",
+		milestone: "连续 100 天",
+	},
+	{
+		name: "chars-1m",
+		title: "传世",
+		material: "羊脂玉",
+		milestone: "100 万字",
+	},
 ];
 
 // Deterministic 18×5 (90-day) decorative heatmap pattern for the Yuji preview card.
@@ -302,29 +359,30 @@ export const yujiHeatmapLevels: readonly number[] = [
 	1, 2, 3, 2, 3, 2, 2, 3, 4, 2, 3, 4,
 ];
 
-export const trustDetails = [
+/** Concise visual boundary pillars (crisp metric/icon + short statement, no prose walls). */
+export const trustPillars = [
 	{
-		title: "键盘不联网，权限边界清晰",
-		description:
-			"键盘扩展没有网络权限，基础打字、方案包读取、空间纠错、基础联想、空格触控板移光标、系统「文本替换」及可选的本机联系人词库读取均不要求「允许完全访问」。开启后按需解锁按键音、触感、持久词典与词频学习、触点校准持久化、切布局记默认、羽迹统计及键盘快启主 App，数据随时可重置或清除。",
+		stat: "0 联网",
+		title: "键盘不联网",
+		sub: "核心打字无需「完全访问」",
 		icon: "shield",
 	},
 	{
-		title: "一次往返，配好布局与外观",
-		description:
-			"首启引导支持全部六种布局，将布局与输入方式选择、实时外观调校、系统设置一次往返启用、手感试触与试打收成流畅一步；日常可在「键盘布局」页自由启停并拖拽排好切换顺序。",
+		stat: "1 步",
+		title: "一次往返就绪",
+		sub: "六布局首启引导 · 拖拽排序",
 		icon: "spark",
 	},
 	{
-		title: "原子换装、按需清理与实况进度",
-		description:
-			"方案包与语法模型校验就绪后在后台原子换入，换装不中断输入且全程同步灵动岛与锁屏实况活动；已下载的方案包与语法模型随时可在「存储占用」或详情页单独删除释放空间，默认保留本地用户词典。",
+		stat: "原子换装",
+		title: "无感切包与清理",
+		sub: "灵动岛实况 · 保留用户词典",
 		icon: "layers",
 	},
 	{
-		title: "开源透明，尊重每一份上游词库",
-		description:
-			"内嵌开源 Rime（librime）引擎，内置与按需下载的方案包、语法模型及实录轴体音色均在 App 内「署名与许可」页完整列出作者、来源与许可全文。",
+		stat: "Rime",
+		title: "开源透明可溯",
+		sub: "词库与音色完整署名许可",
 		icon: "book",
 	},
 ] as const;

@@ -10,59 +10,70 @@ const yujiBadges = await Promise.all(
 );
 ---
 
-<section id="yuji" class="editorial-section" aria-labelledby="yuji-heading">
-	<div class="container-editorial">
-		<div class="yuji-card">
-			<div class="yuji-copy" data-motion="chapter">
-				<span class="section-eyebrow">羽迹 · 纯本地记录</span>
-				<h2 id="yuji-heading" class="chapter-title">每一行字，皆有迹可循。</h2>
-				<p class="chapter-lead">
-					开启系统完全访问后，蜻蜓会在本机默默记下累计上屏字数与连续书写天数，绘成 90 天朱砂热力图，点亮 12 枚器物材质里程碑印记，支持 3D 翻面赏玩与纪念卡分享。全部数据留在设备里，不上传云端。
-				</p>
+<!-- Chapter 6: Ceremonial Deep Lacquer Gallery — Yuji Local Typing Journal & 3D Badges -->
+<section id="yuji" class="yuji-gallery" aria-labelledby="yuji-heading">
+	<div class="yuji-gallery__aura" aria-hidden="true"></div>
 
-				<ul class="preset-chips" aria-label="羽迹特性">
-					<li class="preset-chip preset-chip--accent">90 天朱砂热力图</li>
-					<li class="preset-chip">8 枚字数 + 4 枚节律印记</li>
-					<li class="preset-chip">需完全访问 · 可随时关闭</li>
-				</ul>
+	<div class="container-editorial yuji-gallery__inner">
+		<div class="yuji-header" data-motion="chapter">
+			<span class="yuji-seal-tag">羽迹 · 纯本机记录</span>
+			<h2 id="yuji-heading" class="yuji-title">每一行字，皆有迹可循。</h2>
+			<p class="yuji-subtitle">
+				90 天朱砂热力图 · 12 枚器物材质印记 · 支持 3D 翻面赏玩
+			</p>
+		</div>
+
+		<ul class="yuji-pedestals" data-motion="badge-stagger">
+			{yujiBadges.map((badge) => (
+				<li class="yuji-pedestal" data-tilt-card>
+					<span class="yuji-pedestal__sheen" aria-hidden="true"></span>
+					<picture class="yuji-badge__media">
+						<source
+							srcset={badge.media.avifSrcSet}
+							sizes={badge.media.sizes}
+							type="image/avif"
+						/>
+						<img
+							class="yuji-badge__img"
+							src={badge.media.webpSrc}
+							srcset={badge.media.webpSrcSet}
+							sizes={badge.media.sizes}
+							alt={`${badge.title}徽章（${badge.material} · ${badge.milestone}）`}
+							width={badge.media.width}
+							height={badge.media.height}
+							loading="lazy"
+							decoding="async"
+						/>
+					</picture>
+					<span class="yuji-pedestal__title">{badge.title}</span>
+					<span class="yuji-pedestal__meta">{badge.material} · {badge.milestone}</span>
+				</li>
+			))}
+		</ul>
+
+		<div class="yuji-heatmap-panel" data-motion="heatmap-panel">
+			<div class="yuji-heatmap-head">
+				<span class="yuji-heatmap-label">90 天朱砂书写节律</span>
+				<span class="yuji-heatmap-legend" aria-hidden="true">
+					<span>少</span>
+					<i class="yuji-legend-dot" data-level="0"></i>
+					<i class="yuji-legend-dot" data-level="1"></i>
+					<i class="yuji-legend-dot" data-level="2"></i>
+					<i class="yuji-legend-dot" data-level="3"></i>
+					<i class="yuji-legend-dot" data-level="4"></i>
+					<span>多</span>
+				</span>
 			</div>
-
-			<div class="yuji-visual">
-				<ul class="yuji-badges" data-motion="card-stagger">
-					{yujiBadges.map((badge) => (
-						<li class="yuji-badge">
-							<picture class="yuji-badge__media">
-								<source
-									srcset={badge.media.avifSrcSet}
-									sizes={badge.media.sizes}
-									type="image/avif"
-								/>
-								<img
-									class="yuji-badge__img"
-									src={badge.media.webpSrc}
-									srcset={badge.media.webpSrcSet}
-									sizes={badge.media.sizes}
-									alt={`${badge.title}徽章（${badge.meta}）`}
-									width={badge.media.width}
-									height={badge.media.height}
-									loading="lazy"
-									decoding="async"
-								/>
-							</picture>
-							<span class="yuji-badge__title">{badge.title}</span>
-							<span class="yuji-badge__meta">{badge.meta}</span>
-						</li>
-					))}
-				</ul>
-
-				<div class="yuji-heatmap-wrap" aria-hidden="true">
-					<div class="yuji-heatmap">
-						{yujiHeatmapLevels.map((level) => (
-							<span class="yuji-heatmap__cell" data-level={level}></span>
-						))}
-					</div>
-				</div>
+			<div class="yuji-heatmap" aria-hidden="true">
+				{yujiHeatmapLevels.map((level, index) => (
+					<span
+						class="yuji-heatmap__cell"
+						data-level={level}
+						data-col={index % 18}
+					></span>
+				))}
 			</div>
+			<p class="yuji-footnote">需开启系统「完全访问」记录 · 数据仅存本机，随时可关</p>
 		</div>
 	</div>
 </section>

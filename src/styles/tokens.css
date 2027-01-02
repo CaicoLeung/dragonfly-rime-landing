@@ -1,5 +1,5 @@
 /*
- * Dragonfly UI V2 semantic design tokens.
+ * Dragonfly UI V2 semantic design tokens + flagship atmospheric craft layer.
  * Synced value-for-value with Dragonfly iOS App (design/redesign/tokens.json
  * and app/Sources/DesignSystem/Tokens/ColorPalette.swift).
  *
@@ -45,19 +45,61 @@
 	--success: #296246;
 	--warning: #785120;
 
+	/* Flagship cinnabar-porcelain atmospheric & bezel elevation tokens */
+	--aura-cinnabar: rgba(164, 52, 43, 0.13);
+	--aura-coral: rgba(245, 177, 157, 0.36);
+	--aura-ivory: rgba(255, 253, 250, 0.9);
+	--bezel-rim: rgba(255, 255, 255, 0.92);
+	--bezel-border: rgba(164, 52, 43, 0.13);
+	--bezel-border-hover: rgba(164, 52, 43, 0.34);
+	--shadow-stage:
+		0 30px 76px -34px rgba(92, 30, 24, 0.24),
+		0 10px 26px -14px rgba(92, 30, 24, 0.12);
+	--shadow-card-soft:
+		0 16px 40px -28px rgba(92, 30, 24, 0.2),
+		0 4px 12px -8px rgba(92, 30, 24, 0.08);
+	--shadow-card-hover:
+		0 26px 56px -26px rgba(132, 38, 30, 0.24),
+		0 8px 20px -10px rgba(92, 30, 24, 0.12);
+	--art-filter: none;
+	--art-glaze: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.22) 0%,
+		transparent 24%,
+		transparent 78%,
+		rgba(116, 40, 32, 0.05) 100%
+	);
+
+	/* Ceremonial Deep Cinnabar-Obsidian Lacquer Gallery (Yuji centerpiece) */
+	--lacquer-bg: #1e1311;
+	--lacquer-bg-deep: #140c0a;
+	--lacquer-surface: rgba(255, 240, 234, 0.055);
+	--lacquer-surface-hover: rgba(255, 240, 234, 0.095);
+	--lacquer-border: rgba(255, 186, 168, 0.14);
+	--lacquer-border-hot: rgba(255, 164, 142, 0.42);
+	--lacquer-label: #fff5f0;
+	--lacquer-label-2: #d6bdb4;
+	--lacquer-accent: #ffa48e;
+	--lacquer-glow: rgba(196, 68, 55, 0.34);
+	--lacquer-heat-0: rgba(255, 224, 214, 0.09);
+	--lacquer-heat-1: #5a2a22;
+	--lacquer-heat-2: #8a3629;
+	--lacquer-heat-3: #c44839;
+	--lacquer-heat-4: #ffa48e;
+
 	/* V2 Page-level warm light field & keycap grid atmosphere (HomeAtmosphere.swift) */
-	--home-top: #fdece8;
-	--home-mid: #fce7e3;
+	--home-top: #fdeae5;
+	--home-mid: #fce5e0;
 	--hero-edge: #fbe6e6;
-	--hero-light: #f5b19d;
-	--hero-light-opacity: 0.24;
-	--home-keycap-top: rgba(255, 255, 255, 0.44);
-	--home-keycap-bottom: rgba(255, 255, 255, 0.06);
-	--home-keycap-stroke: rgba(255, 255, 255, 0.52);
-	--home-keycap-shadow: rgba(164, 52, 43, 0.045);
-	--home-keycap-hot-top: rgba(246, 190, 178, 0.52);
-	--home-keycap-hot-bottom: rgba(246, 190, 178, 0.09);
-	--home-wing-shadow: rgba(164, 52, 43, 0.3);
+	--hero-light: #f3a690;
+	--hero-light-opacity: 0.3;
+	--home-keycap-top: rgba(255, 255, 255, 0.5);
+	--home-keycap-bottom: rgba(255, 255, 255, 0.08);
+	--home-keycap-stroke: rgba(255, 255, 255, 0.62);
+	--home-keycap-shadow: rgba(164, 52, 43, 0.055);
+	--home-keycap-hot-top: rgba(244, 178, 164, 0.62);
+	--home-keycap-hot-bottom: rgba(244, 178, 164, 0.12);
+	--home-wing-shadow: rgba(164, 52, 43, 0.34);
 
 	/* V2 Stepped tactile ramp (used in feel / level accents) */
 	--step-1: #f3e7e4;
@@ -67,28 +109,29 @@
 	--step-5: #a4342b;
 
 	/* Floating translucent navigation chrome (Liquid Glass — nav layer only) */
-	--glass-bg: rgba(255, 251, 251, 0.78);
-	--glass-border: rgba(231, 212, 207, 0.78);
-	--glass-highlight: rgba(255, 255, 255, 0.85);
+	--glass-bg: rgba(255, 251, 251, 0.76);
+	--glass-bg-scrolled: rgba(255, 250, 249, 0.88);
+	--glass-border: rgba(231, 212, 207, 0.72);
+	--glass-highlight: rgba(255, 255, 255, 0.88);
 
 	/* Painted subject-scene stage backdrop */
 	--scene-bg-top: #fdece8;
 	--scene-bg-mid: #fce7e3;
-	--scene-bg-bottom: #f8e5e1;
+	--scene-bg-bottom: #f7e2dd;
 	--scene-glow-top: #fffdfa;
 	--scene-glow-bottom: #f5b19d;
 	--scene-wing-opacity: 0.14;
-	--scene-shadow-contact: rgba(92, 30, 24, 0.14);
-	--scene-shadow-ambient: rgba(92, 30, 24, 0.12);
-	--scene-shadow-contact-front: rgba(92, 30, 24, 0.22);
-	--scene-shadow-ambient-front: rgba(92, 30, 24, 0.18);
+	--scene-shadow-contact: rgba(92, 30, 24, 0.15);
+	--scene-shadow-ambient: rgba(92, 30, 24, 0.13);
+	--scene-shadow-contact-front: rgba(92, 30, 24, 0.24);
+	--scene-shadow-ambient-front: rgba(92, 30, 24, 0.2);
 
 	/* V2 Radii & spacing scale (tokens.json layoutPt) */
 	--radius-sm: 10px;
 	--radius-md: 14px;
-	--radius-group: 16px;
+	--radius-group: 18px;
 	--radius-lg: 24px;
-	--radius-xl: 28px;
+	--radius-xl: 32px;
 	--radius-pill: 999px;
 	--space-1: 0.25rem;
 	--space-2: 0.5rem;
@@ -99,36 +142,40 @@
 	--space-8: 2rem;
 	--space-12: 3rem;
 
-	/* System typography stack */
+	/* System typography stacks (zero external CDN latency, crisp macOS/iOS native) */
 	--font:
 		-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
 		"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei",
 		sans-serif;
+	--font-serif:
+		"Songti SC", "STSong", "Noto Serif CJK SC", "Hiragino Mincho ProN",
+		Georgia, serif;
 	--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
 	/* V2 BrandMotion curves & durations (tokens.json motion) */
 	--ease-v2: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 	--ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
-	--dur-entry: 0.46s;
-	--dur-base: 0.32s;
-	--dur-fast: 0.14s;
+	--dur-entry: 0.52s;
+	--dur-base: 0.34s;
+	--dur-fast: 0.16s;
 	--dur-press: 0.09s;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
-		--bg: #181312;
-		--bg-2: #211917;
-		--bg-grouped: #1f1715;
-		--bg-cell: #231b19;
-		--bg-elevated: #302420;
+		--bg: #161110;
+		--bg-2: #1f1715;
+		--bg-grouped: #1d1513;
+		--bg-cell: #231a18;
+		--bg-elevated: #2e221e;
 
 		--label: #fff4ef;
 		--label-2: #cfb8af;
 		--label-3: rgba(207, 184, 175, 0.56);
 		--placeholder: #cfb8af;
 		--separator: #493632;
-		--outline-subtle: #493632;
+		--outline-subtle: #46332f;
 		--outline-control: #a5776c;
 
 		--fill: rgba(255, 164, 142, 0.18);
@@ -145,22 +192,47 @@
 		--badge-bg: #4a2b24;
 		--badge-fg: #ffa48e;
 		--heatmap-empty: #302420;
-		--shadow-card: rgba(0, 0, 0, 0.42);
+		--shadow-card: rgba(0, 0, 0, 0.48);
 		--success: #a1d6b6;
 		--warning: #f2cd92;
 
-		--home-top: #281b18;
-		--home-mid: #221715;
+		--aura-cinnabar: rgba(196, 74, 58, 0.2);
+		--aura-coral: rgba(168, 67, 52, 0.28);
+		--aura-ivory: rgba(255, 224, 212, 0.08);
+		--bezel-rim: rgba(255, 232, 224, 0.12);
+		--bezel-border: rgba(255, 176, 156, 0.15);
+		--bezel-border-hover: rgba(255, 164, 142, 0.38);
+		--shadow-stage:
+			0 32px 84px -28px rgba(0, 0, 0, 0.72),
+			0 12px 28px -14px rgba(0, 0, 0, 0.5);
+		--shadow-card-soft:
+			0 20px 44px -26px rgba(0, 0, 0, 0.62),
+			0 4px 12px -8px rgba(0, 0, 0, 0.4);
+		--shadow-card-hover:
+			0 28px 60px -24px rgba(0, 0, 0, 0.78),
+			0 0 0 1px rgba(255, 164, 142, 0.14);
+		/* Gently temper bright studio porcelain prints so they feel framed & calm in dark mode */
+		--art-filter: brightness(0.91) contrast(1.04) saturate(1.02);
+		--art-glaze: linear-gradient(
+			180deg,
+			rgba(255, 230, 220, 0.08) 0%,
+			transparent 22%,
+			transparent 76%,
+			rgba(22, 14, 12, 0.22) 100%
+		);
+
+		--home-top: #2a1b18;
+		--home-mid: #211614;
 		--hero-edge: #261e1c;
-		--hero-light: #a84334;
-		--hero-light-opacity: 0.28;
-		--home-keycap-top: rgba(255, 244, 239, 0.04);
-		--home-keycap-bottom: rgba(255, 244, 239, 0.006);
-		--home-keycap-stroke: rgba(255, 244, 239, 0.06);
-		--home-keycap-shadow: rgba(0, 0, 0, 0.24);
-		--home-keycap-hot-top: rgba(255, 164, 142, 0.12);
-		--home-keycap-hot-bottom: rgba(255, 164, 142, 0.018);
-		--home-wing-shadow: rgba(0, 0, 0, 0.62);
+		--hero-light: #b84b3a;
+		--hero-light-opacity: 0.34;
+		--home-keycap-top: rgba(255, 244, 239, 0.05);
+		--home-keycap-bottom: rgba(255, 244, 239, 0.008);
+		--home-keycap-stroke: rgba(255, 244, 239, 0.08);
+		--home-keycap-shadow: rgba(0, 0, 0, 0.28);
+		--home-keycap-hot-top: rgba(255, 164, 142, 0.16);
+		--home-keycap-hot-bottom: rgba(255, 164, 142, 0.025);
+		--home-wing-shadow: rgba(0, 0, 0, 0.68);
 
 		--step-1: #3a231e;
 		--step-2: #5a2e26;
@@ -168,20 +240,21 @@
 		--step-4: #b5403a;
 		--step-5: #ffa48e;
 
-		--glass-bg: rgba(24, 19, 18, 0.78);
+		--glass-bg: rgba(22, 17, 16, 0.76);
+		--glass-bg-scrolled: rgba(22, 17, 16, 0.88);
 		--glass-border: rgba(73, 54, 50, 0.72);
-		--glass-highlight: rgba(255, 232, 224, 0.08);
+		--glass-highlight: rgba(255, 232, 224, 0.09);
 
-		--scene-bg-top: #281b18;
+		--scene-bg-top: #2a1c18;
 		--scene-bg-mid: #221715;
-		--scene-bg-bottom: #1c1412;
-		--scene-glow-top: #3a211b;
-		--scene-glow-bottom: #53261d;
+		--scene-bg-bottom: #1a1210;
+		--scene-glow-top: #3e221b;
+		--scene-glow-bottom: #5a291f;
 		--scene-wing-opacity: 0.18;
-		--scene-shadow-contact: rgba(0, 0, 0, 0.52);
-		--scene-shadow-ambient: rgba(0, 0, 0, 0.44);
-		--scene-shadow-contact-front: rgba(0, 0, 0, 0.64);
-		--scene-shadow-ambient-front: rgba(0, 0, 0, 0.54);
+		--scene-shadow-contact: rgba(0, 0, 0, 0.56);
+		--scene-shadow-ambient: rgba(0, 0, 0, 0.48);
+		--scene-shadow-contact-front: rgba(0, 0, 0, 0.68);
+		--scene-shadow-ambient-front: rgba(0, 0, 0, 0.58);
 	}
 }
 
@@ -190,6 +263,7 @@
 	:root,
 	:root:not([data-theme="light"]) {
 		--glass-bg: var(--bg);
+		--glass-bg-scrolled: var(--bg);
 		--glass-border: var(--separator);
 	}
 }
